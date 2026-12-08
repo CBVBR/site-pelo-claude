@@ -1,0 +1,15 @@
+# Site pelo Claude
+
+Site do Dr. Crysthian de Brida, otorrinolaringologista em Tangará da Serra (MT), feito com o Claude.
+
+## O que tem aqui
+
+- `index.html`: a página do site
+- `articles.json`: os artigos do blog (título, texto e foto de cada um)
+- `img/`: fotos do consultório, do médico e dos artigos (`img/art/`)
+
+## Como ver o site no seu computador
+
+Baixe o repositório (botão verde **Code** > **Download ZIP**), descompacte a pasta e abra o site com um servidor local, porque o navegador não carrega o `articles.json` quando o arquivo é aberto direto com dois cliques.
+
+Este repositório é privado: só você e quem você convidar conseguem ver.
