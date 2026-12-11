@@ -314,6 +314,8 @@ footer b{font-weight:500}
 .logo span{padding-left:14px}
 .top{padding-top:12px;padding-bottom:12px}
 .flogo{height:66px}
+/* Logo sempre ao lado do nome (regra da marca) */
+.fbrand{display:flex;align-items:center;gap:16px}.fbrand .flogo{margin:0;flex:none}
 @media(max-width:600px){.logo img{height:50px}.logo b{font-size:17px}.logo small{font-size:10px}}
 @media(max-width:600px){.hcred{grid-template-columns:1fr}.hcred>*+*{border-left:0;border-top:1px solid var(--line)}}
 
@@ -569,7 +571,7 @@ footer b{font-weight:500}
 </div></section>
 
 <footer class="band" style="padding-block:44px 28px"><div class="wrap">
-  <div><img class="flogo" src="img/marca/simbolo-branco.png" alt="" width="30" height="55"><b>Dr. Crysthian de Brida Vieira</b>Médico otorrinolaringologista<br>CRM-MT 11077 · RQE 8224</div>
+  <div class="fbrand"><img class="flogo" src="img/marca/simbolo-branco.png" alt="" width="30" height="55"><div><b>Dr. Crysthian de Brida Vieira</b>Médico otorrinolaringologista<br>CRM-MT 11077 · RQE 8224</div></div>
   <div><b>Atendimento</b>Av. Mato Grosso, 118 – Centro<br>Tangará da Serra – MT<br>Seg a sex, 8h às 17h30<br>Sáb, 8h30 às 11h30</div>
   <div><b>Contato</b>WhatsApp (65) 99922-3115<br><a data-book href="#">Agendamento online →</a></div>
 </div><div class="wrap legal">Conteúdo informativo. Não substitui a consulta médica.</div></footer>
