@@ -1,5 +1,52 @@
 [
 {
+"id": "surdez-subita",
+"data": "2026-12-11",
+"tema": "Ouvido",
+"titulo": "Surdez súbita: por que não dá para esperar",
+"resumo": "Perder a audição de um ouvido de repente pede avaliação rápida. Entenda o que é e como é tratada.",
+"texto": [
+"A surdez súbita é a perda de audição que se instala de uma vez, em poucas horas ou em até três dias, quase sempre em um ouvido só. Muitas pessoas percebem ao acordar ou ao atender o telefone com o ouvido afetado.",
+"Ela é mais comum entre os 40 e os 60 anos, mas pode acontecer em qualquer idade. Na grande maioria dos casos não se encontra uma causa definida. As explicações mais estudadas são inflamação ou infecção viral do ouvido interno e alterações na circulação de sangue nessa região.",
+"## Como ela costuma aparecer",
+"Sensação de ouvido tampado ou cheio, dificuldade para ouvir de um lado, zumbido e, às vezes, tontura. Como o ouvido tampado também acontece com cera ou depois de uma gripe, muita gente acha que vai passar sozinho e espera. É nessa espera que se perde um tempo precioso.",
+"## Por que a pressa",
+"O tratamento funciona melhor quando começa cedo, de preferência nos primeiros dias e dentro das duas primeiras semanas. Parte das pessoas recupera a audição sozinha, mas não há como saber de antemão quem vai melhorar sem tratamento.",
+"## Como é a avaliação",
+"O otorrino examina o ouvido para afastar causas simples, como rolha de cera ou otite, e pede a audiometria. Ela confirma se a perda vem do ouvido interno (perda neurossensorial) e mostra o seu grau.",
+"Depois, costuma ser pedida uma ressonância magnética para investigar causas menos comuns, como o schwannoma vestibular, um tumor benigno do nervo da audição. Tomografia e exames de sangue de rotina, em geral, não ajudam nesse momento.",
+"## Tratamento",
+"O tratamento mais usado é o corticoide, por via oral ou aplicado dentro do ouvido, atrás do tímpano (injeção intratimpânica). A injeção também é uma opção quando a melhora com o comprimido não é completa. Em alguns casos, a oxigenoterapia hiperbárica pode ser associada.",
+"A escolha depende de cada pessoa, da saúde geral e de condições como diabetes e pressão alta. Não use remédios nem gotas no ouvido por conta própria achando que é só ouvido tampado.",
+"## Depois do tratamento",
+"A audição é acompanhada com novas audiometrias. Quando fica alguma perda, aparelhos auditivos e outras formas de reabilitação ajudam a ouvir melhor, e o zumbido também pode ser tratado.",
+"Se você perdeu a audição de um ouvido de repente, procure um otorrinolaringologista o quanto antes, de preferência no mesmo dia. A avaliação e a conduta são do otorrino."
+]
+},
+{
+"id": "nariz-entope-ao-deitar-de-lado",
+"data": "2026-12-11",
+"tema": "Nariz",
+"titulo": "Por que o nariz entope do lado em que você deita",
+"resumo": "Deitou de lado e a narina de baixo fechou? Entenda o reflexo por trás disso e quando ele passa a incomodar.",
+"texto": [
+"Muita gente percebe isso à noite: ao deitar de lado, a narina de baixo entope e a de cima abre. Quando a pessoa vira para o outro lado, em poucos minutos a situação se inverte. Na maioria das vezes, isso é uma resposta normal do corpo, e não sinal de doença.",
+"## O ciclo nasal",
+"Dentro do nariz existem as conchas nasais, também chamadas de cornetos. Elas são cobertas por uma mucosa cheia de pequenos vasos, que enchem e esvaziam de sangue. Ao longo do dia, um lado fica um pouco mais inchado enquanto o outro fica mais aberto, e depois eles trocam. Isso se chama ciclo nasal.",
+"Num estudo clássico com 50 adultos, 72% tinham esse ciclo bem definido. Como a soma dos dois lados quase não muda, a pessoa normalmente nem percebe.",
+"## O que acontece ao deitar de lado",
+"Quando deitamos de lado, a pressão do corpo contra o colchão, no tronco, no ombro e no braço, ativa um reflexo do sistema nervoso. Esse reflexo enche os vasos do corneto do lado de baixo, que entope, e esvazia os do lado de cima, que abre.",
+"Pesquisadores mostraram que só apertar a lateral do tronco de quem está deitado de barriga para cima já produz o mesmo efeito. Ou seja, não é só a gravidade puxando sangue para baixo: é um reflexo de pressão. A mudança costuma aparecer em poucos minutos. Algumas pessoas chamam essa resposta de reflexo nasopulmonar; nos estudos, ela é descrita como um reflexo postural, ou de pressão.",
+"Ainda não se sabe ao certo para que ele serve. Uma das ideias é que ele ajude a pessoa a mudar de posição durante a noite, mas isso não está comprovado.",
+"## Quando passa a incomodar",
+"Em quem tem o nariz saudável, o lado de cima compensa o de baixo e a respiração segue tranquila. Já em quem tem rinite, desvio de septo, cornetos aumentados ou pólipos, o espaço dentro do nariz já é menor. Somado ao reflexo, o lado de baixo pode fechar de vez.",
+"Aí a pessoa acorda com o nariz entupido, passa a respirar pela boca, pode roncar mais e ter um sono pior. Deitar de barriga para cima também deixa o nariz um pouco mais congestionado do que ficar sentado, o que ajuda a explicar por que muita gente sente o nariz pior à noite.",
+"## O que ajuda",
+"O mais importante é tratar a causa. Na rinite, a lavagem nasal e os sprays de corticoide usados com orientação costumam melhorar bastante. Elevar um pouco a cabeceira pode trazer alívio. Evite descongestionantes nasais vendidos sem receita: eles aliviam na hora, mas o uso contínuo causa efeito rebote e dependência. Quando há desvio de septo ou cornetos muito aumentados, a cirurgia pode ser uma opção.",
+"Se o nariz entope sempre do mesmo lado, mesmo sentado ou em pé, ou se o nariz entupido atrapalha o seu sono, procure um otorrinolaringologista. A avaliação e a conduta são do otorrino."
+]
+},
+{
 "id": "ronco-em-criancas",
 "data": "2026-12-02",
 "tema": "Crianças",
