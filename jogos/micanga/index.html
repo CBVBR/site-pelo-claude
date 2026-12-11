@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Jogo: Missão miçanga · Dr. Crysthian de Brida Vieira, Otorrino</title>
+<meta name="description" content="Mini jogo educativo: ilumine o nariz, passe o gancho por trás da miçanga e puxe com cuidado. Ilustração simplificada, não substitui a consulta.">
+<meta name="color-scheme" content="light dark">
+<meta name="robots" content="noindex">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Crect width=%2764%27 height=%2764%27 rx=%2716%27 fill=%27%2313304f%27/%3E%3Ccircle cx=%2732%27 cy=%2732%27 r=%2712%27 fill=%27%23ff6fa3%27/%3E%3Ccircle cx=%2732%27 cy=%2732%27 r=%274%27 fill=%27%2313304f%27/%3E%3C/svg%3E">
+<link rel="stylesheet" href="css/nucleo.css">
+<link rel="stylesheet" href="css/jogo.css">
+<link rel="stylesheet" href="css/guia.css">
+</head>
+<body>
+<main class="jogo" id="jogo" data-estado="inicio" aria-labelledby="jogo-titulo">
+  <header class="jogo-topo">
+    <div class="jogo-marca">
+      <span class="jogo-selo" aria-hidden="true">ORL</span>
+      <div>
+        <p class="jogo-sobre">Mini jogo educativo</p>
+        <h1 id="jogo-titulo">Missão miçanga: o nariz livre de novo</h1>
+      </div>
+    </div>
+    <div class="jogo-acoes-topo">
+      <button type="button" class="btn-icone" id="btn-som" aria-pressed="false" aria-label="Desligar o som" title="Som">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path class="som-on" d="M4 9h4l5-4v14l-5-4H4zM16 8.5a4.5 4.5 0 0 1 0 7M18.5 6a8 8 0 0 1 0 12"/><path class="som-off" d="M4 9h4l5-4v14l-5-4H4zM16.5 9.5l5 5M21.5 9.5l-5 5"/></svg>
+      </button>
+      <button type="button" class="btn-icone" id="btn-reiniciar" aria-label="Recomeçar o jogo" title="Recomeçar">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.4-5.7M4 4v5h5"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <div class="jogo-corpo">
+    <div class="cena" id="cena">
+      <svg id="svg" viewBox="0 0 470 440" role="img" aria-labelledby="cena-desc" preserveAspectRatio="xMidYMid meet">
+        <title id="cena-desc">Ilustração lúdica: criança de perfil, com um corte mostrando o interior do nariz (cornetos, assoalho do nariz) e uma miçanga cor-de-rosa presa logo na entrada da narina.</title>
+        <defs>
+          <radialGradient id="g-fundo" cx="70%" cy="45%" r="78%"><stop offset="0" class="st-fundo1"/><stop offset="1" class="st-fundo2"/></radialGradient>
+          <linearGradient id="g-pele" x1="0" y1="0" x2="1" y2=".6"><stop offset="0" stop-color="#c98e68"/><stop offset=".55" stop-color="#dba57f"/><stop offset=".9" stop-color="#e5b28c"/><stop offset="1" stop-color="#d9a07a"/></linearGradient>
+          <radialGradient id="g-pele-luz" cx="80%" cy="45%" r="40%"><stop offset="0" stop-color="#fff0dc" stop-opacity=".5"/><stop offset="1" stop-color="#fff0dc" stop-opacity="0"/></radialGradient>
+          <radialGradient id="g-bochecha" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#ff8f8f" stop-opacity=".55"/><stop offset="1" stop-color="#ff8f8f" stop-opacity="0"/></radialGradient>
+          <linearGradient id="g-camisa" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd166"/><stop offset="1" stop-color="#f3a93b"/></linearGradient>
+          <linearGradient id="g-fundo-corte" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9c4a5c"/><stop offset="1" stop-color="#6f2d40"/></linearGradient>
+          <linearGradient id="g-cavidade" x1="1" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f8cccc"/><stop offset=".55" stop-color="#eaa0a9"/><stop offset="1" stop-color="#c97384"/></linearGradient>
+          <linearGradient id="g-corneto" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f7c3c6"/><stop offset=".45" stop-color="#e48e9b"/><stop offset="1" stop-color="#b95569"/></linearGradient>
+          <linearGradient id="g-osso" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f8eed8"/><stop offset=".6" stop-color="#e8d5ae"/><stop offset="1" stop-color="#cdb283"/></linearGradient>
+          <linearGradient id="g-cartilagem" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f4f9fd"/><stop offset=".6" stop-color="#d4e3ef"/><stop offset="1" stop-color="#aec6da"/></linearGradient>
+          <radialGradient id="g-micanga" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="#ffd0e3"/><stop offset=".35" stop-color="#ff6fa3"/><stop offset="1" stop-color="#c2185b"/></radialGradient>
+          <linearGradient id="g-metal" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f4f7fa"/><stop offset=".45" stop-color="#c3ccd6"/><stop offset="1" stop-color="#8d99a6"/></linearGradient>
+          <radialGradient id="g-luz" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#000"/><stop offset=".55" stop-color="#000"/><stop offset="1" stop-color="#fff"/></radialGradient>
+          <radialGradient id="g-luz-cor" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#fff6d8" stop-opacity=".35"/><stop offset="1" stop-color="#fff6d8" stop-opacity="0"/></radialGradient>
+          <path id="janela" d="M262,192 C292,182 330,180 352,190 C366,198 378,214 386,230 C390,240 388,250 380,254 L362,258 C330,262 292,262 266,258 C254,240 252,208 262,192 Z"/>
+          <clipPath id="clip-janela"><use href="#janela"/></clipPath>
+          <mask id="m-escuro" maskUnits="userSpaceOnUse" x="0" y="0" width="470" height="440">
+            <rect width="470" height="440" fill="#fff"/>
+            <circle id="luz-furo" cx="150" cy="110" r="78" fill="url(#g-luz)"/>
+          </mask>
+          <filter id="f-sombra" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="2" stdDeviation="2.5" flood-color="#0b1a2b" flood-opacity=".3"/></filter>
+          <path id="caminho-ar" d="M446,292 C424,282 404,270 388,260 C376,252 366,244 350,238 C330,232 300,232 276,236 C262,238 256,248 252,262"/>
+        </defs>
+
+        <rect width="470" height="440" fill="url(#g-fundo)"/>
+        <g class="grade" aria-hidden="true"><circle cx="330" cy="240" r="150"/><circle cx="330" cy="240" r="205"/></g>
+        <!-- estrelinhas decorativas -->
+        <g class="estrelas" aria-hidden="true" fill="#ffc27a" opacity=".7"><path d="M60,64 l4,9 9,1 -7,6 2,9 -8,-5 -8,5 2,-9 -7,-6 9,-1z"/><path d="M420,150 l3,6 6,1 -5,4 1,6 -5,-3 -5,3 1,-6 -5,-4 6,-1z" opacity=".7"/></g>
+
+        <!-- ===== Criança (perfil) ===== -->
+        <g id="crianca" class="respira">
+          <path d="M44,440 C60,408 104,392 156,392 C206,392 260,398 296,412 C316,420 330,430 336,440 Z" fill="url(#g-camisa)"/>
+          <path d="M176,396 C200,410 236,412 266,404" fill="none" stroke="#d98a1f" stroke-width="3" opacity=".6"/>
+          <path d="M120,420 l6,12 13,2 -10,9" fill="none" stroke="#fff" stroke-width="3" opacity=".75" stroke-linejoin="round"/>
+          <!-- pele -->
+          <path id="rosto" fill="url(#g-pele)" d="M150,440 C150,410 140,392 128,378 C70,330 50,250 62,180 C76,96 150,40 230,38 C290,36 330,70 340,118 C344,140 342,152 340,160 C344,172 352,186 362,200 C370,212 380,222 386,230 C392,238 391,248 383,252 C377,255 368,256 362,258 C358,262 358,268 362,274 C366,280 368,284 366,288 C362,290 360,292 362,294 C366,298 366,306 360,310 C354,314 354,320 358,328 C362,342 352,356 334,360 C310,366 280,372 262,380 C256,396 258,420 262,440 Z"/>
+          <path d="M150,440 C150,410 140,392 128,378 C70,330 50,250 62,180 C76,96 150,40 230,38 C290,36 330,70 340,118 C344,140 342,152 340,160 C344,172 352,186 362,200 C370,212 380,222 386,230 C392,238 391,248 383,252 C377,255 368,256 362,258 C358,262 358,268 362,274 C366,280 368,284 366,288 C362,290 360,292 362,294 C366,298 366,306 360,310 C354,314 354,320 358,328 C362,342 352,356 334,360 C310,366 280,372 262,380 C256,396 258,420 262,440 Z" fill="url(#g-pele-luz)"/>
+          <ellipse cx="318" cy="232" rx="30" ry="20" fill="url(#g-bochecha)"/>
+          <path d="M262,380 C250,368 236,352 228,336" fill="none" stroke="#b77a55" stroke-width="3" stroke-linecap="round" opacity=".3"/>
+          <!-- orelha -->
+          <g>
+            <path d="M178,190 C158,186 148,204 150,226 C152,248 160,262 174,264 C186,264 192,254 192,242 C192,230 198,222 198,210 C198,198 190,190 178,190 Z" fill="#cf9168"/>
+            <path d="M178,200 C166,198 160,210 161,226 C162,240 166,250 174,254" fill="none" stroke="#a96d4b" stroke-width="3" stroke-linecap="round"/>
+            <path d="M184,214 C176,212 172,222 175,232 C178,240 184,240 186,234" fill="#b97b57" opacity=".6"/>
+          </g>
+          <!-- cabelo cacheado -->
+          <g id="cabelo" fill="#2f1f17">
+            <path d="M60,214 C50,140 96,60 190,40 C260,28 318,50 338,100 C330,112 318,116 304,110 C290,118 272,118 260,108 C246,116 228,116 218,106 C214,130 210,150 206,170 C200,186 196,190 186,184 C176,176 160,176 150,186 C138,200 132,224 130,250 C110,262 80,250 60,214 Z"/>
+            <circle cx="92" cy="110" r="26"/><circle cx="128" cy="72" r="28"/><circle cx="174" cy="50" r="28"/><circle cx="224" cy="42" r="26"/><circle cx="272" cy="50" r="25"/><circle cx="312" cy="74" r="24"/><circle cx="332" cy="100" r="16"/>
+            <circle cx="72" cy="158" r="24"/><circle cx="66" cy="204" r="22"/><circle cx="90" cy="238" r="20"/><circle cx="296" cy="104" r="14"/><circle cx="262" cy="104" r="15"/><circle cx="226" cy="100" r="15"/>
+            <g fill="none" stroke="#5a3d2c" stroke-width="2.2" stroke-linecap="round" opacity=".7"><path d="M110,70 a12,12 0 0 1 20,-6"/><path d="M160,46 a12,12 0 0 1 22,-4"/><path d="M212,36 a12,12 0 0 1 22,0"/><path d="M262,44 a11,11 0 0 1 20,4"/><path d="M78,102 a12,12 0 0 1 14,-16"/><path d="M60,150 a12,12 0 0 1 12,-16"/></g>
+          </g>
+          <!-- nariz externo -->
+          <path d="M350,190 C360,204 370,214 380,226" fill="none" stroke="#fff3e3" stroke-width="2.6" stroke-linecap="round" opacity=".5"/>
+          <g id="asa-g"><path id="asa" d="M374,226 C364,230 360,242 364,250 C367,254 374,255 380,254 C386,253 390,248 388,240 C386,232 382,227 374,226 Z" fill="#d49a74"/>
+          <path d="M374,228 C366,232 362,242 365,250" fill="none" stroke="#a5694a" stroke-width="1.8" stroke-linecap="round" opacity=".8"/></g>
+          <ellipse id="narina" cx="378" cy="253.5" rx="6.5" ry="2" fill="#6b3429" opacity=".9"/>
+          <circle cx="385" cy="236" r="2.6" fill="#fff6ec" opacity=".55"/>
+          <!-- boca -->
+          <path d="M362,274 C366,280 368,284 366,288 C364,290 361,290 360,289 C358,284 358,280 362,274 Z" fill="#c26a63"/>
+          <path d="M362,294 C366,298 366,306 360,310 C358,304 358,298 362,294 Z" fill="#c26a63"/>
+          <path id="boca-abertura" d="M359,291 Q364,291 367,291 Q364,291 359,291 Z" fill="#5e2129"/>
+          <path id="comissura" d="M362,292 Q356,292 349,293" fill="none" stroke="#8c4440" stroke-width="2.2" stroke-linecap="round"/>
+          <!-- olho -->
+          <g id="olho-aberto">
+            <ellipse cx="318" cy="168" rx="9" ry="10" fill="#fbf7f3"/>
+            <circle cx="322" cy="169" r="6.3" fill="#4a2c1e"/><circle cx="323" cy="169" r="3" fill="#140b07"/><circle cx="325" cy="166" r="2" fill="#fff"/><circle cx="320.5" cy="172" r="1" fill="#fff" opacity=".7"/>
+            <path d="M308,163 Q318,154 329,161" fill="none" stroke="#2a1a12" stroke-width="2.8" stroke-linecap="round"/>
+            <path d="M326,158 l4,-3 M322,156 l2,-4" stroke="#2a1a12" stroke-width="1.6" stroke-linecap="round"/>
+          </g>
+          <path id="olho-feliz" d="M309,170 Q319,160 329,169" fill="none" stroke="#2a1a12" stroke-width="3" stroke-linecap="round" opacity="0"/>
+          <path id="lagrima" d="M326,180 C323,186 322,189 322,191 A4,4 0 0 0 330,191 C330,189 329,186 326,180 Z" fill="#bfe6ff" stroke="#7cc0ea" stroke-width=".8" opacity="0"/>
+          <path id="sobrancelha" d="M302,150 Q316,142 332,146" fill="none" stroke="#2a1a12" stroke-width="4.5" stroke-linecap="round"/>
+        </g>
+
+        <!-- ===== Corte do nariz (janela tipo atlas) ===== -->
+        <g id="corte" class="corte">
+          <use href="#janela" fill="url(#g-fundo-corte)"/>
+          <g clip-path="url(#clip-janela)">
+            <path d="M256,186 C292,178 332,180 352,192 C368,204 378,218 384,232 L388,262 L256,262 Z" fill="url(#g-cavidade)"/>
+            <!-- cornetos -->
+            <path class="corneto corneto-medio" d="M318,218 C304,212 280,212 262,217 C254,220 254,228 262,229 C282,231 304,228 316,224 C322,222 323,219 318,218 Z" fill="url(#g-corneto)"/>
+            <path d="M262,231 C282,233 304,231 318,227" fill="none" stroke="#8e3550" stroke-width="2" stroke-linecap="round" opacity=".45"/>
+            <path class="corneto" d="M340,244 C330,236 300,236 274,240 C262,242 260,252 270,254 C298,257 324,255 336,252 C344,250 345,247 340,244 Z" fill="url(#g-corneto)" opacity=".92"/>
+            <path d="M276,241 C300,238 322,238 336,243 M264,221 C282,219 300,219 314,222" fill="none" stroke="#fff" stroke-width="1.3" stroke-linecap="round" opacity=".5"/>
+            <!-- vestíbulo: pele e pelinhos -->
+            <path d="M362,236 C368,240 374,246 380,256 L388,256 C384,242 376,228 366,220 Z" fill="#e7ab88" opacity=".85"/>
+            <g stroke="#7a4a35" stroke-width="1" stroke-linecap="round" opacity=".55"><path d="M372,244 l-4,-3"/><path d="M376,249 l-5,-2"/><path d="M369,238 l-3,-4"/></g>
+            <!-- cartilagem alar e assoalho (osso) -->
+            <path d="M366,218 C376,226 384,236 388,248" fill="none" stroke="url(#g-cartilagem)" stroke-width="4" stroke-linecap="round" opacity=".85"/>
+            <path d="M262,256 C300,256 336,256 362,258 L362,266 L262,266 Z" fill="url(#g-osso)"/>
+            <!-- miçanga -->
+            <g id="micanga" filter="url(#f-sombra)">
+              <circle id="mic-corpo" cx="0" cy="0" r="9" fill="url(#g-micanga)"/>
+              <ellipse cx="-1" cy="0" rx="2.6" ry="5.4" fill="#7a0e3a" opacity=".85"/>
+              <path d="M-6,-5 A8,8 0 0 1 2,-8" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" opacity=".85"/>
+              <circle cx="4.5" cy="4.5" r="1.3" fill="#fff" opacity=".5"/>
+            </g>
+          </g>
+          <use href="#janela" class="cav-borda"/>
+        </g>
+
+        <g id="legendas" class="legendas" aria-hidden="true">
+          <path d="M300,203 L270,140"/><circle cx="300" cy="203" r="2"/><text x="226" y="134">Corneto médio</text>
+          <path d="M300,247 L292,300"/><circle cx="300" cy="247" r="2"/><text x="246" y="314">Corneto inferior</text>
+          <path d="M374,246 L430,206"/><circle cx="374" cy="246" r="2"/><text x="396" y="198">Vestíbulo</text>
+        </g>
+
+        <!-- cuba (bandeja) -->
+        <g id="cuba" aria-hidden="true">
+          <ellipse cx="420" cy="418" rx="44" ry="10" fill="#0b1a2b" opacity=".12"/>
+          <path d="M378,404 C380,418 398,424 420,424 C442,424 460,418 462,404 Z" fill="url(#g-metal)" stroke="#8d99a6" stroke-width="1"/>
+          <ellipse cx="420" cy="404" rx="42" ry="7" fill="#dfe5ec" stroke="#a9b4c0" stroke-width="1"/>
+        </g>
+
+        <!-- gancho (cureta romba em gancho) -->
+        <path id="trilho-gancho" class="trilho-gancho" d="" fill="none" stroke="#fff3b8" stroke-width="3.4" stroke-dasharray="0.1 7" stroke-linecap="round" opacity="0"/>
+        <g id="gancho" opacity="0" class="cursor-ferramenta">
+          <path id="gancho-haste" d="M0,0 L0,0" fill="none" stroke="url(#g-metal)" stroke-width="3.2" stroke-linecap="round"/>
+          <path id="gancho-cabo" d="M0,0 L0,0" fill="none" stroke="#5f7d99" stroke-width="9" stroke-linecap="round"/>
+          <path id="gancho-ponta" d="M0,0" fill="none" stroke="#9aa7b4" stroke-width="2.6" stroke-linecap="round"/>
+        </g>
+        <g id="ar" class="ar" aria-hidden="true"></g>
+        <g id="fx"></g>
+
+        <!-- escuridão + luz do fotóforo -->
+        <g id="escuro" aria-hidden="true">
+          <rect width="470" height="440" fill="#050d16" opacity=".86" mask="url(#m-escuro)"/>
+          <circle id="luz-brilho" cx="150" cy="110" r="78" fill="url(#g-luz-cor)"/>
+        </g>
+        <circle id="alvo-nariz" class="alvo" cx="376" cy="244" r="16"/>
+        <circle id="alvo-tras" class="alvo" cx="338" cy="232" r="8"/>
+
+      </svg>
+      <div class="balao balao-html" id="balao" aria-hidden="true"><span id="balao-txt">Tem uma coisa no nariz…</span></div>
+      <canvas class="confete" id="confete" aria-hidden="true"></canvas>
+      <div class="tcharam" id="tcharam" aria-hidden="true"><strong>Prontinho</strong><span>Miçanga fora, ar passando</span></div>
+      <button type="button" class="btn-legendas" id="btn-legendas" aria-pressed="false">Legendas</button>
+
+      <div class="sobreposto inicio" id="tela-inicio">
+        <div class="cartao">
+          <p class="jogo-sobre">4 passos · 1 minuto</p>
+          <h2>Uma miçanga no nariz</h2>
+          <p>Brincando, esta criança colocou uma <strong>miçanga</strong> no nariz. Ela está presa logo na entrada. Vamos ajudar do jeito certo, como no consultório?</p>
+          <button type="button" class="btn btn-primario" id="btn-comecar">Começar</button>
+          <p class="nota">Ilustração lúdica e simplificada, com finalidade educativa. Não tente fazer isso em casa.</p>
+        </div>
+      </div>
+    </div>
+
+    <section class="painel" aria-label="Controles do jogo">
+      <ol class="passos" aria-label="Etapas">
+        <li data-passo="1"><span>1</span>Iluminar</li>
+        <li data-passo="2"><span>2</span>Passar o gancho</li>
+        <li data-passo="3"><span>3</span>Puxar</li>
+        <li data-passo="4"><span>4</span>Respirar</li>
+      </ol>
+      <div class="dica" id="dica" aria-live="polite" aria-atomic="true">
+        <strong id="dica-titulo">Pronto para começar?</strong>
+        <span id="dica-texto">Toque em “Começar”.</span>
+      </div>
+      <div class="ferramentas" role="group" aria-label="Ferramentas">
+        <button type="button" class="ferramenta" id="btn-luz" aria-pressed="false" disabled>
+          <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M8 20a16 6 0 0 1 32 0" fill="none" stroke="#5f7d99" stroke-width="4" stroke-linecap="round"/><circle cx="24" cy="24" r="8" fill="#ffd166" stroke="#c98a1f" stroke-width="2"/><path d="M24 34v8M15 32l-4 6M33 32l4 6" stroke="#ffc27a" stroke-width="3" stroke-linecap="round"/></svg>
+          <span>Luz</span>
+        </button>
+        <button type="button" class="ferramenta" id="btn-gancho" aria-pressed="false" disabled>
+          <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M44 40L14 14" stroke="#7d8996" stroke-width="3.4" stroke-linecap="round"/><path d="M14 14c-4-4-10-2-9 3s6 5 8 2" fill="none" stroke="#7d8996" stroke-width="3" stroke-linecap="round"/><path d="M44 40l-8-7" stroke="#5f7d99" stroke-width="7" stroke-linecap="round"/></svg>
+          <span>Gancho</span>
+        </button>
+        <button type="button" class="ferramenta acao" id="btn-acao" disabled>
+          <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M14 10l22 14-22 14z" fill="currentColor"/></svg>
+          <span id="btn-acao-txt">Fazer o passo</span>
+        </button>
+      </div>
+      <div class="medidor medidor-forca" id="medidor-forca" hidden>
+        <div class="medidor-rotulo"><span id="forca-rotulo">Força do puxão</span><span id="forca-txt">0%</span></div>
+        <div class="trilho" role="progressbar" aria-label="Força do puxão" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="forca-barra"><i id="forca-i"></i></div>
+      </div>
+      <div class="medidor medidor-ar">
+        <div class="medidor-rotulo"><span>Passagem de ar pelo nariz</span><span id="ar-txt">Bloqueada</span></div>
+        <div class="trilho ar-trilho"><i id="ar-i"></i></div>
+      </div>
+      <p class="aviso">Ilustração lúdica e simplificada. Não tente retirar objetos do nariz em casa; não substitui a consulta médica.</p>
+    </section>
+  </div>
+
+  <div class="sobreposto final" id="tela-final" hidden>
+    <div class="cartao cartao-final" role="dialog" aria-modal="false" aria-labelledby="final-titulo" tabindex="-1">
+      <p class="jogo-sobre">Missão cumprida</p>
+      <h2 id="final-titulo">Objeto no nariz: o que fazer?</h2>
+      <p>Crianças pequenas às vezes colocam no nariz miçangas, grãos, pedacinhos de brinquedo ou papel. Às vezes ninguém vê: o sinal pode ser <strong>secreção com mau cheiro saindo de um lado só</strong> do nariz.</p>
+      <p><strong>Não tente tirar em casa</strong> com pinça, cotonete ou grampo: isso costuma empurrar o objeto mais para dentro e pode machucar. Mantenha a criança calma e procure atendimento.</p>
+      <p><strong>Bateria de botão (de relógio, controle ou brinquedo) no nariz é uma emergência</strong>: vá ao pronto-socorro imediatamente. Se houver dificuldade para respirar, também é emergência.</p>
+      <p>No consultório, o otorrino examina com boa iluminação e usa instrumentos próprios para cada caso. A forma de retirada depende do objeto, da posição e da colaboração da criança.</p>
+      <p class="nota">Este jogo é uma ilustração lúdica e simplificada, com finalidade educativa. Não substitui a consulta médica.</p>
+      <div class="final-botoes">
+        <a class="btn btn-primario" id="btn-agendar" href="https://agendarconsulta.com/perfil/dr-crysthian-de-brida-vieira-1757166921" target="_blank" rel="noopener">Agendar avaliação</a>
+        <button type="button" class="btn btn-secundario" id="btn-denovo">Jogar de novo</button>
+      </div>
+      <p class="assinatura">Dr. Crysthian de Brida Vieira · Otorrinolaringologista · CRM-MT 11077 · RQE 8224 · Tangará da Serra-MT</p>
+    </div>
+  </div>
+</main>
+<label class="haptico" aria-hidden="true"><input type="checkbox" switch tabindex="-1" id="haptico"></label>
+<script src="js/sons-base.js"></script>
+<script src="js/nucleo.js"></script>
+<script src="js/jogo.js"></script>
+<script src="js/guia.js"></script>
+<script src="js/guia-jogo.js"></script>
+</body>
+</html>

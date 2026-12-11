@@ -1,0 +1,395 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Jogo: tubo de ventilação · Dr. Crysthian de Brida Vieira, Otorrino</title>
+<meta name="description" content="Mini jogo educativo: entenda a otite média secretora, examine o tímpano, faça a pequena incisão, aspire a secreção e coloque o tubo de ventilação. Ilustração simplificada, não substitui a consulta.">
+<meta name="color-scheme" content="light dark">
+<meta name="robots" content="noindex">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Crect width=%2764%27 height=%2764%27 rx=%2716%27 fill=%27%2313304f%27/%3E%3Ccircle cx=%2732%27 cy=%2732%27 r=%2712%27 fill=%27none%27 stroke=%27%237fd3ff%27 stroke-width=%277%27/%3E%3C/svg%3E">
+<link rel="stylesheet" href="css/jogo.css">
+<link rel="stylesheet" href="css/guia.css">
+</head>
+<body>
+<main class="jogo" id="jogo" data-estado="inicio" data-vista="corte" aria-labelledby="jogo-titulo">
+
+  <header class="jogo-topo">
+    <div class="jogo-marca">
+      <span class="jogo-selo" aria-hidden="true">ORL</span>
+      <div>
+        <p class="jogo-sobre">Mini jogo educativo</p>
+        <h1 id="jogo-titulo">Missão tubinho: o som de volta</h1>
+      </div>
+    </div>
+    <div class="jogo-acoes-topo">
+      <button type="button" class="btn-icone" id="btn-som" aria-pressed="false" aria-label="Desligar o som" title="Som">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path class="som-on" d="M4 9h4l5-4v14l-5-4H4zM16 8.5a4.5 4.5 0 0 1 0 7M18.5 6a8 8 0 0 1 0 12"/><path class="som-off" d="M4 9h4l5-4v14l-5-4H4zM16.5 9.5l5 5M21.5 9.5l-5 5"/></svg>
+      </button>
+      <button type="button" class="btn-icone" id="btn-reiniciar" aria-label="Recomeçar o jogo" title="Recomeçar">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.4-5.7M4 4v5h5"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <div class="jogo-corpo">
+    <!-- ===================== CENA ===================== -->
+    <div class="cena" id="cena">
+      <svg id="svg" viewBox="0 0 480 440" role="img" aria-labelledby="cena-desc" preserveAspectRatio="xMidYMid meet">
+        <title id="cena-desc">Ilustração em estilo de atlas: corte do ouvido mostrando pavilhão, conduto auditivo, membrana timpânica, ouvido médio com os ossículos, ouvido interno, tuba auditiva e adenoide; e a visão do tímpano pelo otoscópio.</title>
+        <defs>
+          <radialGradient id="g-fundo" cx="60%" cy="40%" r="80%"><stop offset="0" class="st-fundo1"/><stop offset="1" class="st-fundo2"/></radialGradient>
+          <linearGradient id="g-pele" x1="0" y1="0" x2="1" y2=".4"><stop offset="0" stop-color="#e5ab89"/><stop offset=".6" stop-color="#f3c7a8"/><stop offset="1" stop-color="#eebd9d"/></linearGradient>
+          <linearGradient id="g-tecido" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#f1c1a3"/><stop offset=".5" stop-color="#eab59b"/><stop offset="1" stop-color="#e0a08e"/></linearGradient>
+          <linearGradient id="g-osso" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f8eed8"/><stop offset=".6" stop-color="#ead8b2"/><stop offset="1" stop-color="#d3b98b"/></linearGradient>
+          <pattern id="p-osso" width="8" height="8" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r=".9" fill="#b89a68" opacity=".4"/><circle cx="6" cy="5.5" r=".6" fill="#b89a68" opacity=".32"/></pattern>
+          <linearGradient id="g-conduto" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#f3c4b0"/><stop offset=".5" stop-color="#f8dccf"/><stop offset="1" stop-color="#fbe9e1"/></linearGradient>
+          <linearGradient id="g-ar" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#eef7fd"/><stop offset="1" stop-color="#d8ebf7"/></linearGradient>
+          <linearGradient id="g-liquido" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f6c766"/><stop offset=".5" stop-color="#e6a23c"/><stop offset="1" stop-color="#c77d1f"/></linearGradient>
+          <linearGradient id="g-ossiculo" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fffaf0"/><stop offset="1" stop-color="#e2cfa6"/></linearGradient>
+          <linearGradient id="g-labirinto" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#dce6fb"/><stop offset="1" stop-color="#a9bdec"/></linearGradient>
+          <linearGradient id="g-nervo" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fbe7a6"/><stop offset="1" stop-color="#e4bd55"/></linearGradient>
+          <linearGradient id="g-rino" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b9586d"/><stop offset="1" stop-color="#7a2f44"/></linearGradient>
+          <radialGradient id="g-adenoide" cx="40%" cy="35%" r="70%"><stop offset="0" stop-color="#f4adb5"/><stop offset="1" stop-color="#c26479"/></radialGradient>
+          <linearGradient id="g-metal" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f4f7fa"/><stop offset=".45" stop-color="#c3ccd6"/><stop offset="1" stop-color="#7f8b98"/></linearGradient>
+          <linearGradient id="g-tubo" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9fdcff"/><stop offset=".5" stop-color="#2b9fe0"/><stop offset="1" stop-color="#1a6ea8"/></linearGradient>
+          <!-- otoscopia -->
+          <radialGradient id="g-espec" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#f7cdb2"/><stop offset=".6" stop-color="#e7a689"/><stop offset=".86" stop-color="#b86d5a"/><stop offset="1" stop-color="#3a1712"/></radialGradient>
+          <radialGradient id="g-tm" cx="45%" cy="40%" r="65%"><stop offset="0" stop-color="#eef0f2"/><stop offset=".6" stop-color="#cfd5db"/><stop offset="1" stop-color="#aab3bc"/></radialGradient>
+          <radialGradient id="g-baco" cx="50%" cy="55%" r="60%"><stop offset="0" stop-color="#e7a84a"/><stop offset="1" stop-color="#b9772a"/></radialGradient>
+          <radialGradient id="g-vinheta" cx="50%" cy="50%" r="50%"><stop offset=".72" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".75"/></radialGradient>
+          <radialGradient id="g-covinha" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#5b2a12" stop-opacity=".55"/><stop offset="1" stop-color="#5b2a12" stop-opacity="0"/></radialGradient>
+          <linearGradient id="g-luz" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff" stop-opacity=".95"/><stop offset="1" stop-color="#ffffff" stop-opacity=".25"/></linearGradient>
+          <path id="cavidade" d="M200,178 C200,158 214,140 236,138 C258,136 280,146 284,168 L284,214 C284,236 280,254 270,262 C254,272 232,270 214,238 Z"/>
+          <clipPath id="clip-cavidade"><use href="#cavidade"/></clipPath>
+          <clipPath id="clip-tm"><ellipse cx="240" cy="220" rx="140" ry="128"/></clipPath>
+          <clipPath id="clip-espec"><circle id="espec-raio" cx="240" cy="220" r="200"/></clipPath>
+          <clipPath id="clip-crianca"><circle cx="0" cy="0" r="46"/></clipPath>
+          <filter id="f-sombra" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="3" stdDeviation="3" flood-color="#0b1a2b" flood-opacity=".3"/></filter>
+          <filter id="f-suave" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="2.2"/></filter>
+          <path id="caminho-ar" d="M58,212 C110,212 160,214 198,220 C206,222 214,224 222,222 C236,218 244,206 250,192"/>
+        </defs>
+
+        <!-- ================= VISTA 1: CORTE DO OUVIDO ================= -->
+        <g id="vista-corte" class="vista-corte">
+          <rect width="480" height="440" fill="url(#g-fundo)"/>
+          <g class="grade" aria-hidden="true"><circle cx="250" cy="210" r="150"/><circle cx="250" cy="210" r="215"/></g>
+
+          <!-- partes moles da cabeça e pescoço -->
+          <path d="M92,30 C98,120 96,180 98,250 C100,320 96,380 104,440 L480,440 L480,312 C420,304 360,308 300,312 C240,316 170,302 136,288 C128,240 126,160 140,40 Z" fill="url(#g-tecido)"/>
+          <path d="M150,330 C200,350 260,356 320,350" fill="none" stroke="#c77c6e" stroke-width="2" opacity=".35"/>
+          <path d="M140,370 C210,392 280,396 360,384" fill="none" stroke="#c77c6e" stroke-width="2" opacity=".3"/>
+          <!-- osso temporal -->
+          <path id="osso" d="M128,52 C200,40 330,44 480,64 L480,322 C430,312 392,312 352,318 C300,326 250,318 202,310 C166,304 142,296 130,284 C124,240 124,200 128,160 Z" fill="url(#g-osso)"/>
+          <path d="M128,52 C200,40 330,44 480,64 L480,322 C430,312 392,312 352,318 C300,326 250,318 202,310 C166,304 142,296 130,284 C124,240 124,200 128,160 Z" fill="url(#p-osso)"/>
+          <!-- células da mastoide (sugestão) -->
+          <g fill="#f8f0de" stroke="#cdb184" stroke-width=".8" opacity=".75">
+            <ellipse cx="170" cy="104" rx="10" ry="7"/><ellipse cx="190" cy="92" rx="8" ry="6"/><ellipse cx="160" cy="128" rx="7" ry="6"/><ellipse cx="184" cy="118" rx="6" ry="5"/><ellipse cx="208" cy="106" rx="7" ry="5"/>
+          </g>
+
+          <!-- rinofaringe e adenoide -->
+          <path d="M372,440 C368,404 384,368 424,350 C446,341 466,340 480,342 L480,440 Z" fill="url(#g-rino)"/>
+          <path d="M372,440 C368,404 384,368 424,350 C446,341 466,340 480,342" fill="none" stroke="#e9a1ad" stroke-width="3"/>
+          <path id="adenoide" d="M432,352 C440,338 458,334 470,340 C480,344 482,356 478,366 C474,378 462,384 450,380 C440,378 434,372 432,364 C430,360 430,356 432,352 Z" fill="url(#g-adenoide)"/>
+          <path d="M440,352 C448,348 458,350 464,356 M438,366 C446,364 456,368 462,372" fill="none" stroke="#f9cbd1" stroke-width="1.3" opacity=".75"/>
+          <!-- tuba auditiva (fechada) -->
+          <path id="tuba" d="M266,256 C300,276 352,316 404,366" fill="none" stroke="#e39aa6" stroke-width="13" stroke-linecap="round"/>
+          <path d="M266,256 C300,276 352,316 404,366" fill="none" stroke="#f6c3ca" stroke-width="7" stroke-linecap="round" opacity=".7"/>
+          <path id="tuba-luz" d="M268,257 C302,277 352,316 402,364" fill="none" stroke="#7c2d43" stroke-width="1.6" stroke-linecap="round" stroke-dasharray="7 5"/>
+          <ellipse cx="406" cy="368" rx="9" ry="6" fill="#e7a1ab" transform="rotate(40 406 368)"/>
+          <ellipse cx="407" cy="369" rx="4" ry="2" fill="#7a2f44" transform="rotate(40 407 369)"/>
+          <g id="tuba-fechada" class="tuba-fechada" transform="translate(338,304)">
+            <circle r="11" fill="#fff" stroke="#d9534f" stroke-width="2"/>
+            <path d="M-5,-5 L5,5 M5,-5 L-5,5" stroke="#d9534f" stroke-width="2.6" stroke-linecap="round"/>
+          </g>
+
+          <!-- pavilhão auricular -->
+          <path id="pavilhao" d="M96,166 C84,140 64,104 42,96 C22,90 10,110 12,140 C14,190 18,240 30,282 C36,302 52,312 66,302 C80,292 88,276 96,262 L96,236 L60,232 C52,232 46,226 46,212 C46,198 52,192 60,192 L96,188 Z" fill="url(#g-pele)" stroke="#c98a6c" stroke-width="1.4"/>
+          <path d="M40,108 C26,122 24,170 30,230 C34,262 42,282 52,292" fill="none" stroke="#c98a6c" stroke-width="2.6" stroke-linecap="round" opacity=".7"/>
+          <path d="M44,122 C36,150 36,190 40,232" fill="none" stroke="#d4e3ef" stroke-width="2.2" stroke-linecap="round" opacity=".8"/>
+          <!-- conduto auditivo externo -->
+          <path id="conduto" d="M60,192 C100,186 150,183 200,178 L214,238 C160,240 110,238 60,232 C52,232 46,226 46,212 C46,198 52,192 60,192 Z" fill="url(#g-conduto)"/>
+          <path d="M60,192 C100,186 150,183 200,178" fill="none" stroke="#e5a593" stroke-width="3.2"/>
+          <path d="M60,232 C110,238 160,240 214,238" fill="none" stroke="#e5a593" stroke-width="3.2"/>
+          <g stroke="#c98a6c" stroke-width="1" opacity=".5"><path d="M74,190 l-2,-5 M86,189 l-1,-5 M98,188 l0,-5"/><path d="M74,233 l-2,5 M86,234 l-1,5 M98,235 l0,5"/></g>
+
+          <!-- ouvido médio -->
+          <use href="#cavidade" fill="url(#g-ar)"/>
+          <g clip-path="url(#clip-cavidade)">
+            <g id="liquido-corte"><path id="liq-corte" d="M190,290 L300,290 L300,300 L190,300 Z" fill="url(#g-liquido)" opacity=".88"/><path id="liq-corte-sup" d="" fill="none" stroke="#fff1c2" stroke-width="1.6" opacity=".8"/><g id="bolhas-corte"></g></g>
+          </g>
+          <use href="#cavidade" fill="none" stroke="#e7a1a8" stroke-width="3"/>
+          <!-- membrana timpânica -->
+          <path id="tm-corte" d="M200,178 C206,198 208,218 214,238" fill="none" stroke="#9fb0bf" stroke-width="3.4" stroke-linecap="round"/>
+          <path id="tm-corte-ambar" d="M200,178 C206,198 208,218 214,238" fill="none" stroke="#e0a03c" stroke-width="3.4" stroke-linecap="round" opacity=".8"/>
+          <!-- ossículos: martelo, bigorna, estribo -->
+          <g id="ossiculos" stroke="#b8955f" stroke-width="1" fill="url(#g-ossiculo)">
+            <path d="M206,214 C208,196 212,180 216,168 L222,170 C218,184 213,200 210,214 Z"/>
+            <ellipse cx="222" cy="158" rx="9" ry="11"/>
+            <path d="M232,150 C238,144 250,144 254,152 C256,158 252,164 248,166 L250,198 L245,199 L242,168 C236,166 230,160 232,150 Z"/>
+            <path d="M248,198 L278,190 L279,194 L252,201 L279,206 L278,210 L248,203 Z"/>
+            <rect x="278" y="188" width="5" height="24" rx="1.5"/>
+          </g>
+          <!-- ouvido interno: vestíbulo, canais semicirculares, cóclea -->
+          <g id="labirinto">
+            <g fill="none" stroke="url(#g-labirinto)" stroke-width="6" stroke-linecap="round">
+              <path d="M292,180 C278,166 282,130 304,124 C326,118 334,146 322,170"/>
+              <path d="M312,184 C330,190 352,178 350,160 C348,144 332,142 324,156"/>
+              <path d="M296,190 C284,192 272,182 276,170"/>
+            </g>
+            <ellipse cx="300" cy="196" rx="15" ry="17" fill="url(#g-labirinto)" stroke="#7f9bd0" stroke-width="1"/>
+            <path d="M326,240 m-4,0 a4,4 0 1,1 8,0 a8,8 0 1,1 -16,0 a12,12 0 1,1 24,0 a16,16 0 1,1 -32,0 a19,19 0 1,1 38,0" fill="none" stroke="url(#g-labirinto)" stroke-width="7" stroke-linecap="round"/>
+            <path d="M326,240 m-4,0 a4,4 0 1,1 8,0 a8,8 0 1,1 -16,0 a12,12 0 1,1 24,0 a16,16 0 1,1 -32,0 a19,19 0 1,1 38,0" fill="none" stroke="#6f86c4" stroke-width="1.2" opacity=".7"/>
+            <path d="M306,210 C310,220 312,226 312,232" fill="none" stroke="url(#g-labirinto)" stroke-width="8" stroke-linecap="round"/>
+          </g>
+          <path id="nervo" d="M344,232 C380,224 420,212 480,206" fill="none" stroke="url(#g-nervo)" stroke-width="10" stroke-linecap="round"/>
+          <path d="M318,200 C350,206 380,210 420,210" fill="none" stroke="url(#g-nervo)" stroke-width="5" stroke-linecap="round" opacity=".9"/>
+
+          <!-- tubo de ventilação colocado (final) -->
+          <g id="tubo-corte" opacity="0" transform="translate(209,224) rotate(-10)">
+            <rect x="-9" y="-3.6" width="18" height="7.2" rx="2" fill="url(#g-tubo)" stroke="#155b8c" stroke-width=".8"/>
+            <rect x="-11" y="-7" width="3" height="14" rx="1.4" fill="#2b9fe0" stroke="#155b8c" stroke-width=".7"/>
+            <rect x="8" y="-6" width="3" height="12" rx="1.4" fill="#2b9fe0" stroke="#155b8c" stroke-width=".7"/>
+          </g>
+          <g id="ar-corte" class="ar-corte" aria-hidden="true"></g>
+
+          <!-- alvo: entrada do ouvido -->
+          <circle id="alvo-conduto" class="alvo" cx="60" cy="212" r="20"/>
+
+          <!-- legendas -->
+          <g id="leg-corte" class="legendas" aria-hidden="true">
+            <g><path d="M30,140 L30,62"/><circle cx="30" cy="140" r="2.4"/><text x="8" y="56">Pavilhão</text></g>
+            <g><path d="M120,206 L120,326"/><circle cx="120" cy="206" r="2.4"/><text x="70" y="340">Conduto auditivo</text></g>
+            <g><path d="M207,206 L178,150"/><circle cx="207" cy="206" r="2.4"/><text x="128" y="144">Tímpano</text></g>
+            <g><path d="M238,150 L236,104"/><circle cx="238" cy="152" r="2.4"/><text x="208" y="98">Ossículos</text></g>
+            <g><path d="M246,244 L220,286"/><circle cx="246" cy="244" r="2.4"/><text x="158" y="300">Ouvido médio</text></g>
+            <g><path d="M330,256 L352,268"/><circle cx="330" cy="256" r="2.4"/><text x="354" y="272">Cóclea</text></g>
+            <g><path d="M316,290 L282,352"/><circle cx="316" cy="290" r="2.4"/><text x="218" y="366">Tuba auditiva</text></g>
+            <g><path d="M452,360 L452,402"/><circle cx="452" cy="360" r="2.4"/><text x="408" y="416">Adenoide</text></g>
+          </g>
+        </g>
+
+        <!-- ================= VISTA 2: OTOSCOPIA ================= -->
+        <g id="vista-oto" class="vista-oto" opacity="0">
+          <rect width="480" height="440" fill="#07090c"/>
+          <g clip-path="url(#clip-espec)">
+            <circle cx="240" cy="220" r="200" fill="url(#g-espec)"/>
+            <!-- membrana timpânica -->
+            <g id="tm">
+              <ellipse cx="240" cy="220" rx="144" ry="132" fill="#c98a70" opacity=".55"/>
+              <ellipse cx="240" cy="220" rx="140" ry="128" fill="url(#g-tm)"/>
+              <g clip-path="url(#clip-tm)">
+                <ellipse id="baco" cx="240" cy="220" rx="140" ry="128" fill="url(#g-baco)" opacity=".5"/>
+                <g id="liquido-oto">
+                  <path id="liq-oto" d="" fill="url(#g-liquido)" opacity=".62"/>
+                  <path id="liq-oto-sup" d="" fill="none" stroke="#fff4c8" stroke-width="2.2" opacity=".85"/>
+                  <path id="liq-oto-sup2" d="" fill="none" stroke="#a8641c" stroke-width="1.2" opacity=".5"/>
+                </g>
+                <g id="bolhas-oto"></g>
+                <!-- vasos radiais suaves -->
+                <g stroke="#c9826e" stroke-width=".9" opacity=".35" fill="none">
+                  <path d="M262,118 C270,100 278,96 290,92"/><path d="M258,112 C250,100 238,96 226,96"/>
+                </g>
+                <!-- reflexo luminoso (aparece depois) -->
+                <path id="luz" d="M246,228 L292,322 L312,308 Z" fill="url(#g-luz)" opacity="0" filter="url(#f-suave)"/>
+                <path id="luz-fantasma" d="M246,228 L292,322 L312,308 Z" fill="none" stroke="#fff" stroke-width="1.4" stroke-dasharray="4 4" opacity="0"/>
+                <!-- incisão -->
+                <circle id="covinha" cx="312" cy="254" r="26" fill="url(#g-covinha)" opacity="0"/>
+                <g id="alvo-inc" class="alvo-inc" opacity="0">
+                  <path d="M290,243 L335,264" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".35"/>
+                  <path d="M290,243 L335,264" stroke="#13304f" stroke-width="2" stroke-dasharray="4 4" stroke-linecap="round"/>
+                  <circle cx="290" cy="243" r="5" fill="#2b9fe0" stroke="#fff" stroke-width="1.6"/>
+                </g>
+                <path id="fenda" d="M290,243 L290,243" stroke="#4a1f10" stroke-width="3.4" stroke-linecap="round" fill="none"/>
+                <path id="fenda-luz" d="M290,243 L290,243" stroke="#f1b35b" stroke-width="1.2" stroke-linecap="round" fill="none"/>
+                <ellipse id="gota" cx="314" cy="256" rx="0" ry="0" fill="#f0b44f" stroke="#c57f22" stroke-width=".8"/>
+              </g>
+              <ellipse cx="240" cy="220" rx="140" ry="128" fill="none" stroke="#f3e6d8" stroke-width="5" opacity=".85"/>
+              <!-- pars flácida e martelo -->
+              <path d="M226,96 C236,88 254,88 266,98 C258,104 248,106 238,104 C232,102 228,100 226,96 Z" fill="#e3b7a3" opacity=".8"/>
+              <path d="M262,118 C256,150 248,186 241,216" fill="none" stroke="#b58d52" stroke-width="11" stroke-linecap="round" opacity=".35"/>
+              <path id="martelo" d="M262,118 C256,150 248,186 241,216" fill="none" stroke="#fdf6e6" stroke-width="7.5" stroke-linecap="round"/>
+              <circle cx="263" cy="116" r="7" fill="#fffaf0" stroke="#d6bb8a" stroke-width="1"/>
+              <circle cx="241" cy="218" r="5" fill="#e9dcc6"/>
+              <g id="retracao" stroke="#8a5a2a" stroke-width="1" opacity=".35" fill="none"><path d="M270,124 C290,140 300,160 304,180"/><path d="M254,124 C234,140 222,160 218,180"/></g>
+            </g>
+            <!-- tubo de ventilação e pinça -->
+            <g id="pinca-jacare" opacity="0">
+              <path d="M0,0 L-150,190" stroke="#6b7785" stroke-width="7" stroke-linecap="round"/>
+              <path d="M0,0 L-150,190" stroke="url(#g-metal)" stroke-width="5" stroke-linecap="round"/>
+              <path id="pinca-mand" d="M-2,-3 L10,-10 M2,3 L13,2" stroke="#9aa7b4" stroke-width="3" stroke-linecap="round"/>
+            </g>
+            <g id="tubo" opacity="0" filter="url(#f-sombra)">
+              <g id="tubo-rot">
+                <ellipse id="tubo-int" cx="20" cy="0" rx="4" ry="11" fill="#1f7fbf" stroke="#0f4f7c" stroke-width="1"/>
+                <rect id="tubo-corpo" x="0" y="-7" width="20" height="14" fill="url(#g-tubo)" stroke="#0f4f7c" stroke-width=".8"/>
+                <ellipse id="tubo-ext" cx="0" cy="0" rx="4" ry="14" fill="#2b9fe0" stroke="#0f4f7c" stroke-width="1"/>
+                <ellipse id="tubo-lumen" cx="0" cy="0" rx="1.6" ry="5.4" fill="#0b1c2b"/>
+                <path id="tubo-brilho" d="M-1,-11 C1,-10 2,-8 2,-6" stroke="#e8f7ff" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+              </g>
+            </g>
+            <!-- instrumentos -->
+            <g id="miringotomo" class="instr" opacity="0">
+              <path d="M0,0 L-150,200" stroke="#5f6b78" stroke-width="5.5" stroke-linecap="round"/>
+              <path d="M0,0 L-150,200" stroke="url(#g-metal)" stroke-width="3.6" stroke-linecap="round"/>
+              <path d="M0,-1 L-4,10 L-9,6 Z" fill="#e8eef4" stroke="#6b7785" stroke-width=".8"/>
+              <path d="M-118,158 L-150,200" stroke="#3a4a5a" stroke-width="9" stroke-linecap="round"/>
+            </g>
+            <g id="aspirador" class="instr" opacity="0">
+              <path d="M0,0 L-30,40 L-150,170" fill="none" stroke="#5f6b78" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M0,0 L-30,40 L-150,170" fill="none" stroke="url(#g-metal)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+              <circle cx="0" cy="0" r="2.6" fill="#2a3440"/>
+              <path id="fio-liq" d="M0,0" fill="none" stroke="#f0b44f" stroke-width="2.4" stroke-linecap="round" opacity="0"/>
+            </g>
+            <!-- seta de empurrar -->
+            <g id="seta-empurra" class="seta-empurra" opacity="0">
+              <path d="M352,280 L300,256" stroke="#7fd3ff" stroke-width="4" stroke-linecap="round" stroke-dasharray="2 7"/>
+              <path d="M296,254 L311,253 L304,266 Z" fill="#7fd3ff"/>
+            </g>
+            <circle cx="240" cy="220" r="200" fill="url(#g-vinheta)" pointer-events="none"/>
+            <path d="M120,80 C160,48 220,34 280,40" fill="none" stroke="#fff" stroke-width="3" opacity=".12" stroke-linecap="round"/>
+            <!-- sinais (pontos para tocar) -->
+            <g id="sinais" class="sinais">
+              <circle class="sinal" data-sinal="nivel" cx="168" cy="152" r="17"/>
+              <circle class="sinal" data-sinal="bolhas" cx="306" cy="176" r="17"/>
+              <circle class="sinal" data-sinal="martelo" cx="253" cy="172" r="17"/>
+            </g>
+          </g>
+          <circle cx="240" cy="220" r="200" fill="none" stroke="#1d2329" stroke-width="6" opacity=".8"/>
+          <!-- legendas da otoscopia -->
+          <g id="leg-oto" class="legendas" aria-hidden="true">
+            <g data-leg="nivel"><path d="M168,152 L96,96"/><circle cx="168" cy="152" r="2.4"/><text x="20" y="88">Nível de líquido</text></g>
+            <g data-leg="bolhas"><path d="M306,176 L380,140"/><circle cx="306" cy="176" r="2.4"/><text x="340" y="132">Bolhas de ar</text></g>
+            <g data-leg="martelo"><path d="M253,172 L300,40"/><circle cx="253" cy="172" r="2.4"/><text x="226" y="32">Martelo saliente</text></g>
+            <g data-leg="luz"><path d="M296,300 L340,380"/><circle cx="296" cy="300" r="2.4"/><text x="280" y="396" id="leg-luz-txt">Sem reflexo de luz</text></g>
+            <g data-leg="tm"><path d="M150,290 L96,350"/><circle cx="150" cy="290" r="2.4"/><text x="20" y="366" id="leg-tm-txt">Tímpano âmbar, opaco</text></g>
+          </g>
+        </g>
+
+        <!-- ================= CRIANÇA (sempre visível) ================= -->
+        <g id="crianca" class="crianca" data-humor="neutro" transform="translate(420,60)">
+          <circle r="49" class="crianca-fundo"/>
+          <g clip-path="url(#clip-crianca)">
+            <circle r="46" class="crianca-fundo2"/>
+            <path d="M-42,50 C-38,30 -18,24 0,24 C18,24 38,30 42,50 Z" fill="#ffc27a"/>
+            <path d="M-12,26 C-6,32 6,32 12,26" fill="none" stroke="#e8a23a" stroke-width="2"/>
+            <rect x="-7" y="14" width="14" height="14" rx="5" fill="#e9b394"/>
+            <ellipse cx="-24" cy="0" rx="5" ry="7" fill="#eab394"/><ellipse cx="24" cy="0" rx="5" ry="7" fill="#eab394"/>
+            <circle cx="0" cy="-2" r="23" fill="url(#g-pele)"/>
+            <path d="M-24,-4 C-26,-28 -8,-35 4,-33 C20,-32 28,-20 24,-4 C20,-14 10,-19 -2,-18 C-12,-17 -19,-13 -24,-4 Z" fill="#6b4a35"/>
+            <circle cx="-12" cy="7" r="4" fill="#f2918f" opacity=".35"/><circle cx="12" cy="7" r="4" fill="#f2918f" opacity=".35"/>
+            <g class="c-olhos-abertos"><circle cx="-8" cy="-1" r="2.6" fill="#3a281f"/><circle cx="8" cy="-1" r="2.6" fill="#3a281f"/><circle cx="-7.2" cy="-2" r=".9" fill="#fff"/><circle cx="8.8" cy="-2" r=".9" fill="#fff"/></g>
+            <g class="c-olhos-felizes" fill="none" stroke="#3a281f" stroke-width="2" stroke-linecap="round"><path d="M-11,0 q3,-4 6,0"/><path d="M5,0 q3,-4 6,0"/></g>
+            <g class="c-olhos-dormindo" fill="none" stroke="#3a281f" stroke-width="1.8" stroke-linecap="round"><path d="M-11,-1 q3,3 6,0"/><path d="M5,-1 q3,3 6,0"/></g>
+            <g class="c-sobr-confusa" fill="none" stroke="#5a3b2a" stroke-width="1.8" stroke-linecap="round"><path d="M-12,-8 l7,-1"/><path d="M5,-10 l7,3"/></g>
+            <ellipse class="c-boca-o" cx="1" cy="10" rx="2.6" ry="3.2" fill="#a9544e"/>
+            <path class="c-boca-sorriso" d="M-7,7 Q0,16 7,7 Z" fill="#a9544e" stroke="#8c4440" stroke-width="1"/>
+            <path class="c-boca-dormindo" d="M-3,10 q3,1.5 6,0" fill="none" stroke="#8c4440" stroke-width="1.6" stroke-linecap="round"/>
+            <g class="c-mao"><ellipse cx="29" cy="-1" rx="6" ry="10" fill="#eab394" stroke="#c98a6c" stroke-width="1"/><path d="M27,-8 l4,0 M27,-3 l4,0 M27,2 l4,0" stroke="#c98a6c" stroke-width=".9"/></g>
+          </g>
+          <circle r="49" fill="none" class="crianca-borda"/>
+          <text class="c-interroga" x="30" y="-28">?</text>
+          <text class="c-zzz" x="22" y="-26">z<tspan dy="-6" font-size="13">z</tspan></text>
+          <g class="c-notas"><text x="-48" y="-30">♪</text><text x="36" y="-34">♫</text></g>
+          <g class="c-tubo"><circle cx="-24" cy="2" r="3" fill="#2b9fe0" stroke="#fff" stroke-width="1"/></g>
+        </g>
+        <g id="balao" class="balao" transform="translate(262,36)">
+          <path d="M0,0 H100 A10,10 0 0 1 110,10 V26 A10,10 0 0 1 100,36 H34 L22,46 L24,36 H10 A10,10 0 0 1 0,26 V10 A10,10 0 0 1 10,0 Z" transform="translate(-4,-14)"/>
+          <text id="balao-txt" x="51" y="8" text-anchor="middle">Oi!</text>
+        </g>
+
+        <g id="fx" aria-hidden="true"></g>
+      </svg>
+      <button type="button" class="btn-legendas" id="btn-legendas" aria-pressed="false">Legendas</button>
+      <button type="button" class="btn-comparar" id="btn-comparar" hidden>Segure: ouvir sem líquido</button>
+      <canvas id="confete" class="confete" aria-hidden="true"></canvas>
+      <div class="conquista" id="conquista" aria-hidden="true"><strong>Que alívio!</strong><span>O som voltou nítido</span></div>
+
+      <!-- tela inicial -->
+      <div class="sobreposto inicio" id="tela-inicio">
+        <div class="cartao">
+          <p class="jogo-sobre">5 passos · 2 minutos · com som</p>
+          <h2>O som chega abafado</h2>
+          <p>Este menino tem <strong>otite média secretora</strong>: um líquido parado atrás do tímpano, que deixa os sons abafados. Vamos entender o que acontece e simular a colocação de um <strong>tubo de ventilação</strong>?</p>
+          <button type="button" class="btn btn-primario" id="btn-comecar">Começar</button>
+          <p class="nota">Ilustração lúdica e simplificada, com finalidade educativa. Ligue o som para sentir a diferença.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===================== PAINEL ===================== -->
+    <section class="painel" aria-label="Controles do jogo">
+      <ol class="passos" aria-label="Etapas">
+        <li data-passo="1"><span>1</span>Entender</li>
+        <li data-passo="2"><span>2</span>Examinar</li>
+        <li data-passo="3"><span>3</span>Incisão</li>
+        <li data-passo="4"><span>4</span>Aspirar</li>
+        <li data-passo="5"><span>5</span>Tubo</li>
+      </ol>
+
+      <div class="dica" id="dica" aria-live="polite" aria-atomic="true">
+        <strong id="dica-titulo">Pronto para começar?</strong>
+        <span id="dica-texto">Toque em “Começar”.</span>
+      </div>
+
+      <div class="ferramentas" role="group" aria-label="Ferramentas">
+        <button type="button" class="ferramenta" data-ferr="otoscopio" id="f-otoscopio" aria-pressed="false" disabled>
+          <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M8 20h18l10-6v20l-10-6H8z" fill="#9aa7b4" stroke="#5f6b78" stroke-width="1.6" stroke-linejoin="round"/><rect x="14" y="28" width="7" height="16" rx="3" fill="#13304f"/><path d="M36 17l6-2v18l-6-2" fill="#c9d5e2" stroke="#5f6b78" stroke-width="1.4"/></svg>
+          <span>Otoscópio</span>
+        </button>
+        <button type="button" class="ferramenta" data-ferr="miringotomo" id="f-miringotomo" aria-pressed="false" disabled>
+          <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M8 42L36 10" stroke="#7d8996" stroke-width="3.2" stroke-linecap="round"/><path d="M36 10l6-5-2 8z" fill="#c9d5e2" stroke="#5f6b78" stroke-width="1.2"/><path d="M8 42l7-8" stroke="#13304f" stroke-width="6" stroke-linecap="round"/></svg>
+          <span>Miringótomo</span>
+        </button>
+        <button type="button" class="ferramenta" data-ferr="aspirador" id="f-aspirador" aria-pressed="false" disabled>
+          <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M6 42L28 20l12-12" fill="none" stroke="#7d8996" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="40" cy="8" r="2.4" fill="#13304f"/><path d="M6 42l6-6" stroke="#13304f" stroke-width="7" stroke-linecap="round"/></svg>
+          <span>Aspirador</span>
+        </button>
+        <button type="button" class="ferramenta" data-ferr="tubo" id="f-tubo" aria-pressed="false" disabled>
+          <svg viewBox="0 0 48 48" aria-hidden="true"><rect x="14" y="18" width="20" height="12" rx="2" fill="#2b9fe0" stroke="#155b8c"/><rect x="10" y="12" width="5" height="24" rx="2.4" fill="#2b9fe0" stroke="#155b8c"/><rect x="33" y="14" width="5" height="20" rx="2.4" fill="#2b9fe0" stroke="#155b8c"/></svg>
+          <span>Tubo</span>
+        </button>
+      </div>
+      <button type="button" class="ferramenta acao" id="btn-acao" disabled>
+        <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M14 10l22 14-22 14z" fill="currentColor"/></svg>
+        <span id="btn-acao-txt">Fazer o passo</span>
+      </button>
+
+      <div class="medidor medidor-prog" id="medidor-prog" hidden>
+        <div class="medidor-rotulo"><span id="prog-rotulo">Progresso</span><span id="prog-txt">0%</span></div>
+        <div class="trilho" role="progressbar" aria-labelledby="prog-rotulo" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="prog-barra"><i id="prog-i"></i></div>
+      </div>
+
+      <div class="medidor medidor-audicao">
+        <div class="medidor-rotulo"><span>Audição do menino</span><span id="aud-txt">Normal</span></div>
+        <div class="trilho aud-trilho" role="meter" aria-label="Audição do menino" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100" id="aud-barra"><i id="aud-i"></i></div>
+      </div>
+
+      <p class="aviso">Ilustração lúdica e simplificada. Cada caso é diferente; não substitui a consulta médica.</p>
+    </section>
+  </div>
+
+  <!-- tela final -->
+  <div class="sobreposto final" id="tela-final" hidden>
+    <div class="cartao cartao-final" role="dialog" aria-modal="false" aria-labelledby="final-titulo" tabindex="-1">
+      <p class="jogo-sobre">Missão cumprida</p>
+      <h2 id="final-titulo">Otite média secretora e tubo de ventilação</h2>
+      <p>Na <strong>otite média secretora</strong> se acumula líquido atrás do tímpano, no ouvido médio, em geral porque a tuba auditiva não está ventilando bem. É mais comum em crianças, muitas vezes depois de resfriados, e pode estar ligada à adenoide aumentada. Costuma não doer, mas pode <strong>abafar a audição</strong> e, quando dura, interferir na fala e no rendimento na escola.</p>
+      <p>Muitos casos melhoram sozinhos, por isso é comum <strong>acompanhar por um período</strong> antes de decidir qualquer cirurgia.</p>
+      <p>O <strong>tubo de ventilação</strong> é indicado em situações específicas, após avaliação: por exemplo, líquido que persiste por meses com perda auditiva, otites de repetição ou alterações do tímpano. O procedimento é feito no centro cirúrgico, com anestesia, e o tubinho costuma <strong>sair sozinho</strong> depois de alguns meses. A indicação e o acompanhamento são individuais.</p>
+      <p class="nota">Este jogo é uma ilustração lúdica e simplificada, com finalidade educativa. Não substitui a consulta médica.</p>
+      <div class="final-botoes">
+        <a class="btn btn-primario" id="btn-agendar" href="https://agendarconsulta.com/perfil/dr-crysthian-de-brida-vieira-1757166921" target="_blank" rel="noopener">Agendar avaliação</a>
+        <button type="button" class="btn btn-secundario" id="btn-denovo">Jogar de novo</button>
+      </div>
+      <p class="assinatura">Dr. Crysthian de Brida Vieira · Otorrinolaringologista · CRM-MT 11077 · RQE 8224 · Tangará da Serra-MT</p>
+    </div>
+  </div>
+</main>
+<label class="haptico" aria-hidden="true"><input type="checkbox" switch tabindex="-1" id="haptico"></label>
+<script src="js/sons.js"></script>
+<script src="js/jogo.js"></script>
+<script src="js/guia.js"></script>
+<script src="js/guia-jogo.js"></script>
+</body>
+</html>

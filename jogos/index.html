@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mini jogos educativos · Dr. Crysthian de Brida Vieira, Otorrino</title>
+<meta name="description" content="Mini jogos interativos e educativos sobre nariz, ouvido e garganta. Ilustrações lúdicas e simplificadas; não substituem a consulta.">
+<meta name="color-scheme" content="light dark">
+<meta name="robots" content="noindex">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Crect width=%2764%27 height=%2764%27 rx=%2716%27 fill=%27%2313304f%27/%3E%3Ccircle cx=%2732%27 cy=%2732%27 r=%2710%27 fill=%27%237fd3ff%27/%3E%3C/svg%3E">
+<style>
+:root{--marinho:#13304f;--fundo:#f1f4f7;--superficie:#fff;--texto:#1a2838;--texto-2:#4a5b6e;--borda:#dfe6ee;--titulo:#13304f;--primario:#13304f;--primario-txt:#fff;--sombra:0 1px 2px rgba(19,48,79,.06),0 8px 28px rgba(19,48,79,.08);--serif:"Fraunces",Georgia,"Times New Roman",serif;--sans:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color-scheme:light dark}
+@media (prefers-color-scheme:dark){:root{--fundo:#0b1622;--superficie:#132435;--texto:#e4ebf2;--texto-2:#a9b8c8;--borda:#22374c;--titulo:#eef3f8;--primario:#c9d9ea;--primario-txt:#0b1622;--sombra:0 1px 2px rgba(0,0,0,.3),0 8px 28px rgba(0,0,0,.25)}}
+*{box-sizing:border-box}
+body{margin:0;font-family:var(--sans);color:var(--texto);background:var(--fundo);line-height:1.5;-webkit-font-smoothing:antialiased}
+main{max-width:1080px;margin:0 auto;padding:24px max(16px,env(safe-area-inset-right)) 40px max(16px,env(safe-area-inset-left))}
+.sobre{margin:0;font-size:.74rem;letter-spacing:.12em;text-transform:uppercase;color:var(--texto-2);font-weight:600}
+h1{font-family:var(--serif);font-weight:500;color:var(--titulo);font-size:clamp(1.6rem,5vw,2.4rem);line-height:1.15;margin:.2em 0 .3em}
+.intro{color:var(--texto-2);max-width:60ch;margin:0 0 22px}
+.grade{list-style:none;margin:0;padding:0;display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(240px,1fr))}
+.card{display:flex;flex-direction:column;height:100%;background:var(--superficie);border:1px solid var(--borda);border-radius:20px;overflow:hidden;box-shadow:var(--sombra);text-decoration:none;color:inherit;transition:transform .2s,box-shadow .2s}
+.card:hover{transform:translateY(-3px);box-shadow:0 12px 32px rgba(19,48,79,.14)}
+.card:focus-visible{outline:3px solid #7fd3ff;outline-offset:3px}
+.arte{aspect-ratio:16/9;display:grid;place-items:center}
+.arte svg{width:44%;height:auto}
+.corpo{padding:14px 16px 16px;display:flex;flex-direction:column;gap:6px;flex:1}
+.corpo h2{font-family:var(--serif);font-weight:500;color:var(--titulo);font-size:1.18rem;margin:0}
+.corpo p{margin:0;color:var(--texto-2);font-size:.93rem}
+.jogar{margin-top:auto;padding-top:8px;font-weight:600;font-size:.9rem;color:var(--titulo)}
+.aviso{margin-top:26px;font-size:.84rem;color:var(--texto-2)}
+.btn{display:inline-flex;align-items:center;min-height:46px;padding:0 20px;border-radius:999px;background:var(--primario);color:var(--primario-txt);text-decoration:none;font-weight:600;margin-top:8px}
+@media (prefers-reduced-motion:reduce){.card{transition:none}.card:hover{transform:none}}
+</style>
+</head>
+<body>
+<main>
+  <p class="sobre">Dr. Crysthian de Brida Vieira · Otorrino</p>
+  <h1>Mini jogos: aprenda brincando</h1>
+  <p class="intro">Pequenas experiências interativas sobre nariz, ouvido e garganta. Cada jogo leva cerca de um minuto e termina com explicações simples sobre o tema.</p>
+  <ul class="grade">
+    <li><a class="card" href="splint/index.html"><div class="arte" style="background:linear-gradient(135deg,#d6e5f0,#eef6fb)"><svg viewBox="0 0 64 64" aria-hidden="true"><rect x="10" y="26" width="40" height="12" rx="6" fill="#9dd7f7" stroke="#3f8fc4" stroke-width="2"/><path d="M50 32l8 0" stroke="#7d8996" stroke-width="3" stroke-linecap="round"/></svg></div><div class="corpo"><h2>Missão splint</h2><p>Corte o ponto e puxe os splints depois da cirurgia de septo. O ar volta a passar.</p><span class="jogar">Jogar →</span></div></a></li>
+    <li><a class="card" href="epistaxe/index.html"><div class="arte" style="background:linear-gradient(135deg,#f6d6d9,#fbeef0)"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 10c9 14 14 21 14 28a14 14 0 0 1-28 0c0-7 5-14 14-28z" fill="#d9534f"/><path d="M26 38a6 6 0 0 0 6 6" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round" opacity=".7"/></svg></div><div class="corpo"><h2>Sangramento nasal</h2><p>Aperte a parte mole do nariz e incline para a frente. Veja por que não se deve inclinar para trás.</p><span class="jogar">Jogar →</span></div></a></li>
+    <li><a class="card" href="tubo-ventilacao/index.html"><div class="arte" style="background:linear-gradient(135deg,#e2e6ec,#f4f6f9)"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="20" fill="#d9dde3" stroke="#b07a70" stroke-width="3"/><rect x="28" y="24" width="8" height="12" rx="3" fill="#2b9fe0"/></svg></div><div class="corpo"><h2>Tubo de ventilação</h2><p>Otite com secreção atrás do tímpano: pequena abertura, aspiração e o tubinho no lugar.</p><span class="jogar">Jogar →</span></div></a></li>
+    <li><a class="card" href="nightlase/index.html"><div class="arte" style="background:linear-gradient(135deg,#e5def7,#f3effc)"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M14 30c6-8 30-8 36 0" stroke="#d26a80" stroke-width="6" fill="none" stroke-linecap="round"/><path d="M32 46l0-12" stroke="#b9a6ff" stroke-width="3" stroke-linecap="round"/><circle cx="32" cy="34" r="4" fill="#fff" stroke="#b9a6ff" stroke-width="2"/></svg></div><div class="corpo"><h2>Laser e ronco</h2><p>Pulsos de laser no palato mole: o tecido vai ficando mais firme e o ronco muda.</p><span class="jogar">Jogar →</span></div></a></li>
+    <li><a class="card" href="micanga/index.html"><div class="arte" style="background:linear-gradient(135deg,#ffe3ee,#fff4f8)"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="14" fill="#ff6fa3"/><ellipse cx="31" cy="32" rx="4" ry="8" fill="#7a0e3a"/><path d="M22 24a10 10 0 0 1 10-6" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round"/></svg></div><div class="corpo"><h2>Missão miçanga</h2><p>Com luz e um gancho, tire a miçanga do nariz da criança sem empurrar para dentro.</p><span class="jogar">Jogar →</span></div></a></li>
+    <li><a class="card" href="ouvido/index.html"><div class="arte" style="background:linear-gradient(135deg,#f6e3c8,#fbf3e6)"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="22" fill="#e9b39c"/><path d="M20 26c6-8 20-8 26 2 4 8-2 16-12 16S16 36 20 26z" fill="#b9772a"/></svg></div><div class="corpo"><h2>Ouvido limpinho</h2><p>Pelo otoscópio, solte a rolha de cera com a lavagem e veja o tímpano aparecer.</p><span class="jogar">Jogar →</span></div></a></li>
+    <li><a class="card" href="espinha/index.html"><div class="arte" style="background:linear-gradient(135deg,#f7d5dc,#fcecef)"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M14 40c8-4 26-12 36-22" stroke="#fffaf0" stroke-width="4" stroke-linecap="round"/><path d="M14 40c8-4 26-12 36-22" stroke="#cfc6b2" stroke-width="1.4" stroke-linecap="round"/><path d="M24 35l-2-7M32 31l-2-7M40 26l-2-7" stroke="#e7dfcc" stroke-width="2" stroke-linecap="round"/></svg></div><div class="corpo"><h2>Espinha de peixe</h2><p>Abaixe a língua, procure com a luz e retire a espinha presa na amígdala com a pinça.</p><span class="jogar">Jogar →</span></div></a></li>
+  </ul>
+  <p class="aviso">Ilustrações lúdicas e simplificadas, com finalidade educativa. Não substituem a consulta médica.</p>
+  <a class="btn" href="https://agendarconsulta.com/perfil/dr-crysthian-de-brida-vieira-1757166921" target="_blank" rel="noopener">Agendar avaliação</a>
+</main>
+</body>
+</html>

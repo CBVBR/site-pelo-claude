@@ -1,0 +1,60 @@
+/* Guia na cena: instrução curta dentro da imagem, alvo pulsante, mão animada e botão em destaque.
+   Dr. Crysthian de Brida Vieira · mini jogos educativos. Sem dependências. */
+.guia{position:absolute;inset:0;z-index:4;pointer-events:none;overflow:hidden;--guia-azul:#13304f;--guia-ouro:#ffd166;--guia-ciano:#7fd3ff}
+.guia[hidden]{display:none}
+.guia-rotulo{position:absolute;left:50%;transform:translateX(-50%);width:max-content;max-width:min(94%,520px);box-sizing:border-box;display:flex;align-items:center;gap:10px;padding:9px 16px 9px 10px;border-radius:18px;background:var(--guia-azul);color:#fff;border:2px solid rgba(255,255,255,.92);box-shadow:0 6px 22px rgba(5,15,30,.38);font:700 clamp(.98rem,4.3vw,1.22rem)/1.22 var(--sans,system-ui,sans-serif);letter-spacing:.005em;text-align:left;transition:opacity .25s ease,top .25s ease,bottom .25s ease}
+.guia-rotulo.topo{top:54px}
+.guia-rotulo.base{bottom:12px}
+.guia-rotulo.alto{top:54px}
+.guia-rotulo[hidden]{display:none}
+.guia-rotulo.novo{animation:guia-entra .45s cubic-bezier(.2,.9,.3,1.2)}
+.guia-rotulo.esq{left:10px;transform:none;max-width:min(74%,400px)}
+.guia-rotulo.esq.novo{animation-name:guia-entra-esq}
+.guia-num{flex:0 0 auto;display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--guia-ouro);color:var(--guia-azul);font:800 .98rem/1 var(--sans,system-ui,sans-serif)}
+.guia-num.passivo{background:var(--guia-ciano)}
+.guia-txt b{color:var(--guia-ouro);font-weight:800}
+.guia-aviso{position:absolute;left:50%;top:96px;transform:translateX(-50%);width:max-content;box-sizing:border-box;max-width:min(90%,440px);padding:8px 16px;border-radius:14px;background:#fff;color:var(--guia-azul);border:2px solid var(--guia-ouro);box-shadow:0 6px 20px rgba(5,15,30,.3);font:800 clamp(.95rem,4vw,1.12rem)/1.2 var(--sans,system-ui,sans-serif);text-align:center;opacity:0;transition:opacity .25s ease}
+.guia-aviso.on{opacity:1}
+/* alvo: anel pulsante + mão */
+.guia-alvo{position:absolute;left:0;top:0;width:0;height:0;transition:opacity .25s ease}
+.guia-alvo.quieto{opacity:0}
+.guia-alvo[hidden]{display:none}
+.guia-anel{position:absolute;left:-30px;top:-30px;width:60px;height:60px;border-radius:50%;border:4px solid var(--guia-ouro);box-shadow:0 0 0 3px rgba(19,48,79,.55),0 0 18px 4px rgba(255,209,102,.8);animation:guia-anel 1.5s ease-out infinite}
+.guia-anel.b{animation-delay:.75s}
+.guia-miolo{position:absolute;left:-9px;top:-9px;width:18px;height:18px;border-radius:50%;background:var(--guia-ouro);border:3px solid var(--guia-azul);box-shadow:0 0 12px 3px rgba(255,209,102,.9)}
+.guia-mao{position:absolute;left:-24px;top:-5px;width:54px;height:62px;filter:drop-shadow(0 3px 5px rgba(5,15,30,.55));transform-origin:30% 12%}
+.guia-mao svg{width:100%;height:100%;display:block;overflow:visible}
+.guia-alvo.tocar .guia-mao{animation:guia-toque 1.5s ease-in-out infinite}
+.guia-alvo.arrastar .guia-mao,.guia-alvo.arrastar .guia-miolo{animation:guia-arrasta 2.2s ease-in-out infinite}
+.guia-alvo.arrastar .guia-mao{animation-name:guia-arrasta-mao}
+.guia-alvo.segurar .guia-mao{animation:guia-segura 1.8s ease-in-out infinite}
+.guia-alvo.soltar .guia-mao{animation:guia-toque 1.3s ease-in-out infinite}
+.guia-trilha{position:absolute;inset:0;width:100%;height:100%;overflow:visible;transition:opacity .25s ease}
+.guia-trilha.quieto{opacity:0}
+.guia-trilha line,.guia-trilha path.t{stroke:var(--guia-ouro);stroke-width:5;stroke-linecap:round;stroke-dasharray:2 11;fill:none;filter:drop-shadow(0 0 3px rgba(19,48,79,.9));animation:guia-fluxo 1s linear infinite}
+.guia-trilha path.ponta{fill:var(--guia-ouro);stroke:var(--guia-azul);stroke-width:2.5;stroke-linejoin:round}
+/* botão em destaque (abaixo da cena) */
+.guia-destaque:not(:disabled){position:relative;background:var(--guia-azul,#13304f)!important;color:#fff!important;border-color:#ffd166!important;box-shadow:0 0 0 0 rgba(255,209,102,.85),0 6px 16px rgba(19,48,79,.35)!important;animation:guia-pulso 1.35s ease-out infinite!important;font-weight:800!important}
+.guia-destaque:not(:disabled):not(.acao) svg{background:#fff;border-radius:9px;padding:2px;box-sizing:content-box}
+.guia-destaque:not(:disabled)::after{content:"toque aqui";position:absolute;right:6px;top:-10px;padding:2px 8px;border-radius:99px;background:#ffd166;color:#13304f;font:800 .66rem/1.35 var(--sans,system-ui,sans-serif);letter-spacing:.02em;box-shadow:0 2px 6px rgba(5,15,30,.35)}
+.guia-destaque.sem-dica::after{display:none}
+@keyframes guia-entra{from{opacity:0;transform:translateX(-50%) translateY(8px) scale(.94)}to{opacity:1;transform:translateX(-50%) translateY(0) scale(1)}}
+@keyframes guia-entra-esq{from{opacity:0;transform:translateY(8px) scale(.94)}to{opacity:1;transform:none}}
+@keyframes guia-anel{0%{transform:scale(.55);opacity:1}100%{transform:scale(1.55);opacity:0}}
+@keyframes guia-toque{0%,100%{transform:translate(0,0) scale(1)}35%{transform:translate(0,-9px) scale(1)}60%{transform:translate(0,2px) scale(.9)}}
+@keyframes guia-arrasta-mao{0%{transform:translate(0,0);opacity:0}12%{opacity:1}22%{transform:translate(0,0) scale(.92)}78%{transform:translate(var(--dx,60px),var(--dy,0)) scale(.92);opacity:1}92%,100%{transform:translate(var(--dx,60px),var(--dy,0)) scale(.92);opacity:0}}
+@keyframes guia-arrasta{0%,18%{transform:translate(0,0);opacity:1}78%,100%{transform:translate(var(--dx,60px),var(--dy,0));opacity:1}}
+@keyframes guia-segura{0%,100%{transform:scale(1)}50%{transform:scale(.88)}}
+@keyframes guia-fluxo{to{stroke-dashoffset:-26}}
+@keyframes guia-pulso{0%{box-shadow:0 0 0 0 rgba(255,209,102,.85),0 6px 16px rgba(19,48,79,.35)}80%,100%{box-shadow:0 0 0 14px rgba(255,209,102,0),0 6px 16px rgba(19,48,79,.35)}}
+@media (prefers-reduced-motion:reduce){
+  .guia-anel,.guia-alvo .guia-mao,.guia-alvo .guia-miolo,.guia-trilha line,.guia-trilha path.t,.guia-rotulo.novo{animation:none!important}
+  .guia-anel.b{display:none}.guia-destaque:not(:disabled){animation:none!important;box-shadow:0 0 0 4px rgba(255,209,102,.85),0 6px 16px rgba(19,48,79,.35)!important}
+  .guia-rotulo,.guia-aviso,.guia-alvo,.guia-trilha{transition:none}
+}
+html.reduzido .guia-anel,html.reduzido .guia-alvo .guia-mao,html.reduzido .guia-alvo .guia-miolo,html.reduzido .guia-trilha line,html.reduzido .guia-trilha path.t,html.reduzido .guia-rotulo.novo{animation:none!important}
+html.reduzido .guia-anel.b{display:none}
+html.reduzido .guia-destaque:not(:disabled){animation:none!important;box-shadow:0 0 0 4px rgba(255,209,102,.85),0 6px 16px rgba(19,48,79,.35)!important}
+@media (min-width:860px){.guia-rotulo{font-size:1.2rem;padding:11px 20px 11px 12px}.guia-num{width:34px;height:34px}.guia-rotulo.topo{top:58px}}
+
+.guia-alvo.rota .guia-mao,.guia-alvo.rota .guia-miolo{animation:none!important}.guia-alvo.rota .guia-anel.b{display:none}

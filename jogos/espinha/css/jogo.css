@@ -1,0 +1,8 @@
+/* Espinha de peixe — estilos próprios */
+#espinha-brilho{transition:opacity .3s}
+.jogo.achou #espinha-brilho{opacity:1;animation:cintila 1.2s ease-in-out infinite}
+@keyframes cintila{50%{opacity:.3}}
+#pinca{filter:drop-shadow(0 2px 2px rgba(11,26,43,.35))}
+@media (prefers-reduced-motion:reduce){.jogo.achou #espinha-brilho{animation:none}}
+#espinha{opacity:.45;transition:opacity .4s}
+.jogo.achou #espinha,.jogo.achada #espinha{opacity:1}

@@ -1,0 +1,6 @@
+/* Ouvido limpinho — estilos próprios */
+.jogo[data-estado=ouvir] #timpano,.jogo[data-estado=fim] #timpano{transform-box:fill-box;transform-origin:center;animation:vibra-timpano .5s ease-in-out 6}
+@keyframes vibra-timpano{50%{transform:scale(1.008)}}
+#agua circle{fill:#bfe9ff}
+#ondas path{opacity:0}
+@media (prefers-reduced-motion:reduce){#timpano{animation:none!important}}

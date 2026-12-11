@@ -1,0 +1,383 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Jogo: sangramento nasal, e agora? · Dr. Crysthian de Brida Vieira, Otorrino</title>
+<meta name="description" content="Mini jogo educativo sobre sangramento nasal (epistaxe): onde apertar, para que lado inclinar a cabeça e por quanto tempo segurar. Ilustração simplificada, não substitui a consulta.">
+<meta name="color-scheme" content="light dark">
+<meta name="robots" content="noindex">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Crect width=%2764%27 height=%2764%27 rx=%2716%27 fill=%27%2313304f%27/%3E%3Cpath d=%27M32 14 C24 28 20 34 20 40 A12 12 0 0 0 44 40 C44 34 40 28 32 14Z%27 fill=%27%23e0485c%27/%3E%3C/svg%3E">
+<link rel="stylesheet" href="css/jogo.css">
+<link rel="stylesheet" href="css/guia.css">
+</head>
+<body>
+<main class="jogo" id="jogo" data-estado="inicio" aria-labelledby="jogo-titulo">
+
+  <header class="jogo-topo">
+    <div class="jogo-marca">
+      <span class="jogo-selo" aria-hidden="true">ORL</span>
+      <div>
+        <p class="jogo-sobre">Mini jogo educativo</p>
+        <h1 id="jogo-titulo">Sangrou o nariz: e agora?</h1>
+      </div>
+    </div>
+    <div class="jogo-acoes-topo">
+      <button type="button" class="btn-icone" id="btn-som" aria-pressed="false" aria-label="Desligar o som" title="Som">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path class="som-on" d="M4 9h4l5-4v14l-5-4H4zM16 8.5a4.5 4.5 0 0 1 0 7M18.5 6a8 8 0 0 1 0 12"/><path class="som-off" d="M4 9h4l5-4v14l-5-4H4zM16.5 9.5l5 5M21.5 9.5l-5 5"/></svg>
+      </button>
+      <button type="button" class="btn-icone" id="btn-reiniciar" aria-label="Recomeçar o jogo" title="Recomeçar">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.4-5.7M4 4v5h5"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <div class="jogo-corpo">
+    <!-- ===================== CENA ===================== -->
+    <div class="cena" id="cena">
+      <svg id="svg" viewBox="0 0 470 440" role="img" aria-labelledby="cena-desc" preserveAspectRatio="xMidYMid meet">
+        <title id="cena-desc">Ilustração em estilo de atlas: pessoa de perfil com sangramento pelo nariz. Um corte mostra o interior do nariz, o septo com a área de Kiesselbach (de onde vem a maioria dos sangramentos), a garganta, o esôfago e a traqueia.</title>
+        <defs>
+          <radialGradient id="g-fundo" cx="70%" cy="45%" r="78%"><stop offset="0" class="st-fundo1"/><stop offset="1" class="st-fundo2"/></radialGradient>
+          <linearGradient id="g-pele" x1="0" y1="0" x2="1" y2=".6">
+            <stop offset="0" stop-color="#c98e6b"/><stop offset=".55" stop-color="#d9a27f"/><stop offset=".85" stop-color="#e0ad8b"/><stop offset="1" stop-color="#d29a76"/>
+          </linearGradient>
+          <radialGradient id="g-pele-luz" cx="78%" cy="40%" r="40%"><stop offset="0" stop-color="#fff1e2" stop-opacity=".45"/><stop offset="1" stop-color="#fff1e2" stop-opacity="0"/></radialGradient>
+          <linearGradient id="g-asa" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#c58463"/><stop offset="1" stop-color="#dca482"/></linearGradient>
+          <linearGradient id="g-cabelo" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3a2a22"/><stop offset=".6" stop-color="#241812"/><stop offset="1" stop-color="#160e0b"/></linearGradient>
+          <linearGradient id="g-labio" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#9c5449"/><stop offset="1" stop-color="#bd7266"/></linearGradient>
+          <linearGradient id="g-fundo-corte" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9c4a5c"/><stop offset="1" stop-color="#6f2d40"/></linearGradient>
+          <linearGradient id="g-cavidade" x1="1" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f6c2c2"/><stop offset=".55" stop-color="#e79aa3"/><stop offset="1" stop-color="#c76f80"/></linearGradient>
+          <linearGradient id="g-cartilagem" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f4f9fd"/><stop offset=".6" stop-color="#d4e3ef"/><stop offset="1" stop-color="#aec6da"/></linearGradient>
+          <linearGradient id="g-osso" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f8eed8"/><stop offset=".6" stop-color="#e8d5ae"/><stop offset="1" stop-color="#cdb283"/></linearGradient>
+          <linearGradient id="g-mucosa" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f7c9cc"/><stop offset="1" stop-color="#e69aa5"/></linearGradient>
+          <linearGradient id="g-lingua" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e98f97"/><stop offset="1" stop-color="#b9505f"/></linearGradient>
+          <linearGradient id="g-palato-mole" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e48794"/><stop offset="1" stop-color="#b7546a"/></linearGradient>
+          <linearGradient id="g-esofago" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#d77f8f"/><stop offset=".5" stop-color="#f0a9b3"/><stop offset="1" stop-color="#d77f8f"/></linearGradient>
+          <linearGradient id="g-traqueia" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#e9c7cb"/><stop offset=".5" stop-color="#fbe7e8"/><stop offset="1" stop-color="#e2b9bf"/></linearGradient>
+          <linearGradient id="g-sangue" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ef4d61"/><stop offset=".6" stop-color="#cf2a40"/><stop offset="1" stop-color="#a8182e"/></linearGradient>
+          <radialGradient id="g-coagulo" cx="40%" cy="35%" r="70%"><stop offset="0" stop-color="#b3283b"/><stop offset=".7" stop-color="#7d1324"/><stop offset="1" stop-color="#5e0c1a"/></radialGradient>
+          <linearGradient id="g-metal" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f4f7fa"/><stop offset=".45" stop-color="#c3ccd6"/><stop offset="1" stop-color="#8d99a6"/></linearGradient>
+          <linearGradient id="g-blusa" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9fd6c8"/><stop offset="1" stop-color="#5fa695"/></linearGradient>
+          <radialGradient id="g-enjoo" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#7fc46a" stop-opacity=".55"/><stop offset="1" stop-color="#7fc46a" stop-opacity="0"/></radialGradient>
+          <radialGradient id="g-rubor" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#e06a6a" stop-opacity=".35"/><stop offset="1" stop-color="#e06a6a" stop-opacity="0"/></radialGradient>
+          <pattern id="p-osso" width="7" height="7" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r=".9" fill="#b89a68" opacity=".45"/><circle cx="5.5" cy="5" r=".6" fill="#b89a68" opacity=".35"/></pattern>
+          <path id="janela" d="M336,166 C346,178 356,192 364,204 C370,214 378,226 386,238 C390,246 392,256 390,264 C388,268 386,271 384,273 L366,277 C360,278 354,276 350,278 C346,292 346,312 344,330 C340,342 330,348 316,350 L264,352 C260,372 260,410 262,452 L200,452 C200,404 206,360 210,326 L210,236 C210,214 216,198 228,186 C244,172 266,166 296,164 C312,163 326,163 336,166 Z"/>
+          <clipPath id="clip-janela"><use href="#janela"/></clipPath>
+          <clipPath id="clip-vestibulo"><path d="M348,234 C364,232 380,238 389,250 C393,258 391,268 385,274 L360,278 C352,276 347,268 347,256 Z"/></clipPath>
+          <clipPath id="clip-olho"><path d="M306,151 Q316,146 327,150 Q316,154 306,151 Z"/></clipPath>
+          <clipPath id="clip-estomago"><path id="estomago-forma" d="M-6,-30 C-6,-18 -4,-12 -14,-6 C-30,4 -30,26 -12,32 C4,37 24,30 28,14 C31,2 26,-10 16,-12 C8,-13 6,-20 6,-30 Z"/></clipPath>
+          <filter id="f-sombra" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="#0b1a2b" flood-opacity=".22"/></filter>
+          <path id="caminho-garganta" d="M368,252 C350,262 310,264 270,264 C244,264 228,272 226,292 C224,320 226,348 226,372 C225,400 225,425 225,452"/>
+          <path id="gota-forma" d="M0,-7 C2.6,-3 4.6,0 4.6,2.6 A4.6,4.6 0 0 1 -4.6,2.6 C-4.6,0 -2.6,-3 0,-7 Z"/>
+        </defs>
+
+        <rect width="470" height="440" fill="url(#g-fundo)"/>
+        <g class="grade" aria-hidden="true"><circle cx="330" cy="250" r="150"/><circle cx="330" cy="250" r="205"/></g>
+
+        <!-- blusa (atrás do pescoço) -->
+        <path d="M20,440 C40,410 90,394 140,392 C186,392 236,404 268,416 C290,424 306,432 316,440 Z" fill="url(#g-blusa)"/>
+
+        <!-- ===== Cabeça (gira inteira ao inclinar) ===== -->
+        <g id="giro">
+        <g id="cabeca" class="cabeca">
+          <!-- coque -->
+          <ellipse cx="52" cy="150" rx="34" ry="32" fill="url(#g-cabelo)"/>
+          <path d="M80,134 C86,146 86,160 80,172" fill="none" stroke="#e0485c" stroke-width="6" stroke-linecap="round"/>
+          <!-- pele -->
+          <path id="rosto" fill="url(#g-pele)" d="M152,440 C148,408 128,382 104,352 C62,300 30,232 34,160 C38,80 100,10 190,-10 L300,-10 C330,10 348,50 350,90 C352,108 352,118 348,128 C344,138 340,146 340,152 C346,168 358,186 368,202 C372,208 374,212 376,214 C384,226 394,238 401,246 C406,251 408,258 405,264 C402,270 394,274 386,275 C376,276 368,278 362,280 C360,288 361,296 364,302 C367,307 371,310 372,313 C371,317 368,320 364,321 C368,324 371,328 370,334 C369,340 364,344 358,348 C356,354 358,362 364,372 C370,384 370,396 362,404 C352,412 336,414 318,414 C300,416 290,424 286,440 L284,490 L150,490 Z"/>
+          <path d="M152,440 C148,408 128,382 104,352 C62,300 30,232 34,160 C38,80 100,10 190,-10 L300,-10 C330,10 348,50 350,90 C352,108 352,118 348,128 C344,138 340,146 340,152 C346,168 358,186 368,202 C372,208 374,212 376,214 C384,226 394,238 401,246 C406,251 408,258 405,264 C402,270 394,274 386,275 C376,276 368,278 362,280 C360,288 361,296 364,302 C367,307 371,310 372,313 C371,317 368,320 364,321 C368,324 371,328 370,334 C369,340 364,344 358,348 C356,354 358,362 364,372 C370,384 370,396 362,404 C352,412 336,414 318,414 C300,416 290,424 286,440 Z" fill="url(#g-pele-luz)"/>
+          <path d="M196,270 C226,320 262,368 316,398" fill="none" stroke="#a86a4c" stroke-width="4" stroke-linecap="round" opacity=".28"/>
+          <path d="M368,276 C360,290 352,304 348,318" fill="none" stroke="#a86a4c" stroke-width="2.4" stroke-linecap="round" opacity=".45"/>
+          <ellipse cx="318" cy="236" rx="34" ry="22" fill="url(#g-rubor)"/>
+          <ellipse id="enjoo" cx="300" cy="228" rx="62" ry="52" fill="url(#g-enjoo)" opacity="0"/>
+          <!-- orelha + brinco -->
+          <g class="orelha">
+            <path d="M180,150 C160,140 140,150 138,180 C136,210 142,240 156,256 C166,266 180,262 186,250 C190,240 186,232 192,222 C200,206 200,176 192,162 C188,155 184,152 180,150 Z" fill="#c98e6b"/>
+            <path d="M178,162 C162,156 150,166 150,184 C150,204 156,222 166,236" fill="none" stroke="#9e6446" stroke-width="3" stroke-linecap="round"/>
+            <path d="M184,176 C172,172 166,184 170,200 C174,214 182,214 184,204" fill="#b77a5a" opacity=".7"/>
+            <circle cx="162" cy="262" r="3.6" fill="#ffc27a" stroke="#c98a2e" stroke-width="1"/>
+          </g>
+          <!-- cabelo -->
+          <path d="M30,230 C20,140 70,30 170,-10 L330,-10 C340,10 344,24 342,40 C320,30 290,34 266,46 C246,56 226,70 212,92 C206,120 204,140 206,160 C196,150 178,140 160,138 C140,140 124,152 118,174 C104,200 96,240 96,290 C70,280 40,262 30,230 Z" fill="url(#g-cabelo)"/>
+          <path d="M120,60 C160,30 220,16 280,18 M100,100 C150,60 210,46 262,46" fill="none" stroke="#6a4b3a" stroke-width="2" opacity=".35" stroke-linecap="round"/>
+          <!-- dorso do nariz (ossos nasais) e ponta -->
+          <path id="dorso-osso" d="M340,150 C348,166 358,184 368,200" fill="none" stroke="#fff3e6" stroke-width="3" stroke-linecap="round" opacity=".5"/>
+          <path d="M378,218 C386,228 394,238 400,246" fill="none" stroke="#fff3e6" stroke-width="2.4" stroke-linecap="round" opacity=".45"/>
+          <g id="asa-g">
+            <path id="asa" d="M386,240 C374,244 366,256 368,268 C369,273 374,276 380,276 C388,276 396,273 400,268 C404,260 398,244 386,240 Z" fill="url(#g-asa)"/>
+            <path d="M372,262 C374,252 380,246 388,244" fill="none" stroke="#a86a4c" stroke-width="1.6" stroke-linecap="round" opacity=".6"/>
+            <ellipse id="narina" cx="385" cy="274.2" rx="7.5" ry="2.2" fill="#5e2a22" opacity=".9"/>
+          </g>
+          <circle cx="402" cy="252" r="3" fill="#fff6ec" opacity=".5"/>
+          <!-- filtro e lábios -->
+          <path d="M361,284 C359,292 360,298 363,302" fill="none" stroke="#a86a4c" stroke-width="1.4" opacity=".55"/>
+          <path d="M364,302 C367,307 371,310 372,313 C371,317 368,320 364,321 C361,317 360,310 364,302 Z" fill="url(#g-labio)"/>
+          <g id="labio-inf-g"><path d="M364,321 C368,324 371,328 370,334 C369,340 364,344 358,348 C357,338 359,328 364,321 Z" fill="url(#g-labio)"/></g>
+          <ellipse id="boca-aberta" cx="364" cy="323" rx="6.5" ry="3.6" fill="#4a1a1f" opacity="0"/>
+          <path id="boca" d="M364,321 Q355,322 347,324" fill="none" stroke="#7a3a35" stroke-width="2.2" stroke-linecap="round"/>
+          <!-- olho -->
+          <g id="olho-aberto">
+            <path d="M306,151 Q316,146 327,150 Q316,154 306,151 Z" fill="#fbf7f3"/>
+            <g clip-path="url(#clip-olho)"><circle cx="321" cy="150.5" r="4.6" fill="#3d2618"/><circle cx="322" cy="150.5" r="2.1" fill="#120a06"/><circle cx="323.4" cy="148.6" r="1.2" fill="#fff"/></g>
+            <path d="M306,151 Q316,146 327,150" fill="none" stroke="#24160f" stroke-width="2.6" stroke-linecap="round"/>
+            <path d="M325,149 L330,146 M322,147.5 L325.5,143.8" stroke="#24160f" stroke-width="1.3" stroke-linecap="round"/>
+          </g>
+          <path id="olho-feliz" d="M306,152 Q316,145 327,151" fill="none" stroke="#24160f" stroke-width="2.6" stroke-linecap="round" opacity="0"/>
+          <path id="olho-aperto" d="M306,149 L318,152 L327,148" fill="none" stroke="#24160f" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" opacity="0"/>
+          <path id="sobrancelha" d="M300,133 Q318,127 336,124" fill="none" stroke="#24160f" stroke-width="4.6" stroke-linecap="round"/>
+          <g id="suor-g"><path id="suor" d="M318,70 C314,78 312,82 312,85 A6,6 0 0 0 324,85 C324,82 322,78 318,70 Z" fill="#bfe6ff" stroke="#7cc0ea" stroke-width="1"/></g>
+          <g id="bafos" class="bafos" aria-hidden="true"><circle cx="378" cy="324" r="3"/><circle cx="385" cy="321" r="2.2"/><circle cx="391" cy="326" r="1.6"/></g>
+
+          <!-- ===== Corte sagital (janela tipo atlas) ===== -->
+          <g id="corte" class="corte">
+            <use href="#janela" fill="url(#g-fundo-corte)"/>
+            <g clip-path="url(#clip-janela)">
+              <!-- parede posterior da faringe -->
+              <path d="M196,190 C212,186 220,200 220,222 L220,460 L196,460 Z" fill="#d98593"/>
+              <path d="M218,226 L218,456" stroke="#f4b6bd" stroke-width="2" opacity=".6"/>
+              <!-- cavidade nasal -->
+              <path d="M340,172 C356,192 372,214 384,238 C388,250 388,262 382,270 L360,272 C330,270 290,268 256,266 C252,240 250,210 254,184 C270,172 300,168 340,172 Z" fill="url(#g-cavidade)"/>
+              <path d="M232,182 C240,172 256,170 262,178 C266,188 258,198 246,198 C236,198 230,192 232,182 Z" fill="#c77c8a" opacity=".55"/>
+              <ellipse cx="244" cy="246" rx="6" ry="9" fill="#e7a1ab"/><ellipse cx="245.5" cy="247" rx="2.6" ry="5" fill="#8b3a4e"/>
+              <path d="M222,188 C234,182 246,188 248,200 C250,212 242,222 230,224 C224,225 219,220 218,212 C217,202 216,192 222,188 Z" fill="#d98a98"/>
+              <!-- septo: osso (etmoide e vômer) + cartilagem quadrangular, revestido de mucosa -->
+              <g id="septo" class="septo">
+                <path d="M336,168 C342,172 346,176 350,180 C332,190 316,206 304,222 C290,218 276,214 262,212 C258,196 262,180 270,172 C292,166 316,166 336,168 Z" fill="url(#g-osso)"/>
+                <path d="M304,222 C300,236 306,252 314,264 C296,264 276,264 258,264 C254,250 256,232 262,212 C276,214 290,218 304,222 Z" fill="url(#g-osso)"/>
+                <path d="M336,168 C342,172 346,176 350,180 C332,190 316,206 304,222 C300,236 306,252 314,264 C296,264 276,264 258,264 C254,250 256,232 262,212 C258,196 262,180 270,172 C292,166 316,166 336,168 Z" fill="url(#p-osso)"/>
+                <path d="M262,212 C276,214 290,218 304,222" fill="none" stroke="#b89a68" stroke-width="1" opacity=".7"/>
+                <path d="M350,180 C364,198 376,218 384,236 C382,246 376,258 368,266 C350,266 330,266 314,264 C306,252 300,236 304,222 C316,206 332,190 350,180 Z" fill="url(#g-cartilagem)"/>
+                <path d="M354,190 C364,204 372,218 378,232" fill="none" stroke="#fff" stroke-width="2" opacity=".6" stroke-linecap="round"/>
+                <!-- mucosa anterior com a rede de vasos (área de Kiesselbach) -->
+                <path d="M384,236 C382,246 376,258 368,266 C356,266 346,266 338,265 C340,252 350,240 362,232 C370,228 378,230 384,236 Z" fill="url(#g-mucosa)" opacity=".9"/>
+                <g class="vasos">
+                  <path d="M342,262 C350,258 358,256 366,252"/><path d="M346,238 C352,244 358,248 366,252"/><path d="M380,236 C376,242 371,247 366,252"/>
+                  <path d="M382,250 C377,251 371,252 366,252"/><path d="M372,264 C370,260 368,256 366,252"/><path d="M354,250 C356,246 352,242 348,240"/>
+                  <path d="M358,258 C356,262 352,263 348,264"/><path d="M374,240 C376,236 380,234 382,232"/>
+                </g>
+                <circle id="kiesselbach" class="kiesselbach" cx="366" cy="252" r="11"/>
+              </g>
+              <!-- palato duro, pré-maxila e dente -->
+              <path d="M352,270 C320,268 290,266 256,266 L252,275 C290,277 322,279 348,283 C352,280 354,276 352,270 Z" fill="url(#g-osso)"/>
+              <path d="M352,270 C320,268 290,266 256,266 L252,275 C290,277 322,279 348,283 C352,280 354,276 352,270 Z" fill="url(#p-osso)"/>
+              <path d="M352,270 C358,278 356,292 352,300 L342,302 C344,292 346,284 348,282 Z" fill="url(#g-osso)"/>
+              <path d="M343,298 C348,300 351,312 347,326 C343,327 338,317 338,304 Z" fill="#fbfaf5" stroke="#d9d2c0" stroke-width=".8"/>
+              <!-- palato mole e úvula -->
+              <path d="M258,265 C248,274 240,290 236,304 C234,313 226,313 226,304 C228,288 238,272 252,262 Z" fill="url(#g-palato-mole)"/>
+              <!-- língua -->
+              <path d="M342,322 C332,300 300,288 270,292 C250,296 238,312 236,330 L236,350 C246,356 262,356 272,352 L344,352 Z" fill="url(#g-lingua)"/>
+              <path d="M330,306 C310,296 286,294 266,300" fill="none" stroke="#f6b9bf" stroke-width="2" opacity=".55" stroke-linecap="round"/>
+              <!-- epiglote, traqueia (frente) e esôfago (atrás) -->
+              <path d="M236,350 C234,338 238,330 245,327 C246,338 244,348 240,358 Z" fill="#e48794"/>
+              <path d="M240,366 L258,364 L262,460 L242,460 Z" fill="url(#g-traqueia)"/>
+              <path class="aneis" d="M241,376 L259,375 M241,386 L259,385 M241,396 L260,395 M241,406 L260,405 M242,416 L260,415 M242,426 L261,425 M242,436 L261,435 M242,446 L261,445"/>
+              <path id="esofago" d="M214,368 C214,400 215,430 215,460 L236,460 C236,430 237,400 237,368 C231,364 220,364 214,368 Z" fill="url(#g-esofago)"/>
+              <path d="M225,372 L225,458" stroke="#b9586c" stroke-width="1.4" opacity=".6"/>
+              <!-- sangue que escorre para a garganta (caminho errado) -->
+              <g id="fluxo" class="fluxo" opacity="0">
+                <use id="fluxo-base" href="#caminho-garganta" class="fluxo-base"/>
+                <use id="fluxo-brilho" href="#caminho-garganta" class="fluxo-brilho"/>
+                <ellipse id="bolo" class="bolo" rx="7" ry="9" cx="225" cy="380" opacity="0"/>
+              </g>
+              <!-- sangue que se acumula na frente do nariz + coágulo -->
+              <g clip-path="url(#clip-vestibulo)">
+                <rect id="poca" x="340" y="280" width="60" height="50" fill="url(#g-sangue)"/>
+                <path id="poca-sup" d="M340,280 Q355,277 370,280 T400,280" fill="none" stroke="#ff9aa6" stroke-width="1.6" opacity=".8"/>
+                <g id="coagulo" opacity="0">
+                  <path d="M352,262 C352,250 362,242 374,244 C386,246 392,258 388,270 C384,278 364,280 356,274 C352,270 352,266 352,262 Z" fill="url(#g-coagulo)"/>
+                  <path d="M360,256 C364,250 372,248 378,250" fill="none" stroke="#ffb3bc" stroke-width="1.6" stroke-linecap="round" opacity=".7"/>
+                </g>
+              </g>
+              <!-- fio de sangue saindo do ponto que sangra -->
+              <path id="filete" class="filete" d="M366,252 C372,258 378,266 384,274" opacity="0"/>
+            </g>
+            <use href="#janela" fill="none" class="cav-borda"/>
+          </g>
+
+          <!-- alvos do passo 1 -->
+          <g id="alvos" class="alvos">
+            <circle id="alvo-osso" class="alvo" cx="356" cy="178" r="15"/>
+            <ellipse id="alvo-mole" class="alvo" cx="388" cy="258" rx="17" ry="16"/>
+          </g>
+          <!-- marca "osso: não comprime" -->
+          <g id="marca-osso" class="marca-osso" opacity="0">
+            <circle cx="356" cy="178" r="13"/><path d="M349,171 L363,185 M363,171 L349,185"/>
+          </g>
+
+          <!-- mão que aperta (dedo indicador; o polegar fica do outro lado do nariz) -->
+          <g id="mao" class="mao" opacity="0" transform="translate(395,256)">
+            <g id="mao-corpo">
+              <path d="M30,96 L46,118 M42,88 L60,108 M54,80 L72,98" stroke="#b97b5a" stroke-width="15" stroke-linecap="round"/>
+              <path d="M30,96 L46,118 M42,88 L60,108 M54,80 L72,98" stroke="#d29a76" stroke-width="12" stroke-linecap="round"/>
+              <ellipse cx="66" cy="104" rx="30" ry="25" transform="rotate(-30 66 104)" fill="#d29a76" stroke="#b97b5a" stroke-width="1.5"/>
+              <path d="M0,0 L44,68" stroke="#b97b5a" stroke-width="17" stroke-linecap="round"/>
+              <path d="M0,0 L44,68" stroke="#d9a27f" stroke-width="14" stroke-linecap="round"/>
+              <path d="M16,30 C20,28 24,28 26,31 M29,50 C33,48 37,48 39,51" fill="none" stroke="#a86a4c" stroke-width="1.2" stroke-linecap="round" opacity=".7"/>
+              <ellipse cx="4.5" cy="6.5" rx="4.2" ry="6" transform="rotate(-33 4.5 6.5)" fill="#f2cfc4" stroke="#c99486" stroke-width=".9"/>
+              <path d="M70,80 C80,88 92,104 96,124" fill="none" stroke="#fff3e6" stroke-width="2" opacity=".35" stroke-linecap="round"/>
+            </g>
+          </g>
+
+          <!-- legendas (atlas) -->
+          <g id="legendas" class="legendas" aria-hidden="true">
+            <g><path d="M368,250 L428,214"/><circle cx="368" cy="250" r="2.4"/><text x="466" y="200" text-anchor="end">Área de</text><text x="466" y="212" text-anchor="end">Kiesselbach</text></g>
+            <g><path d="M354,180 L410,140"/><circle cx="354" cy="180" r="2.4"/><text x="466" y="138" text-anchor="end">Ossos nasais</text></g>
+            <g><path d="M398,262 L436,292"/><circle cx="398" cy="262" r="2.4"/><text x="466" y="302" text-anchor="end">Parte mole</text></g>
+            <g><path d="M300,216 L276,150"/><circle cx="300" cy="216" r="2.4"/><text x="276" y="146" text-anchor="middle">Septo nasal</text></g>
+            <g><path d="M232,238 L160,300"/><circle cx="232" cy="238" r="2.4"/><text x="160" y="312" text-anchor="middle">Nasofaringe</text></g>
+            <g><path d="M222,410 L150,370"/><circle cx="222" cy="410" r="2.4"/><text x="150" y="364" text-anchor="middle">Esôfago</text></g>
+            <g><path d="M252,400 L306,376"/><circle cx="252" cy="400" r="2.4"/><text x="306" y="370" text-anchor="middle">Traqueia</text></g>
+          </g>
+        </g>
+        </g>
+
+        <!-- gola da blusa (na frente da base do pescoço) -->
+        <path d="M80,440 C104,420 146,410 188,413 C228,416 266,426 302,440 Z" fill="url(#g-blusa)"/>
+        <path d="M150,424 C186,432 232,434 268,428" fill="none" stroke="#3f8a7a" stroke-width="2" opacity=".5"/>
+
+        <!-- cuba com gaze, onde pingam as gotas -->
+        <g id="cuba" class="cuba">
+          <path d="M366,410 C366,401 384,398 404,402 C416,404 430,402 442,400 C458,398 466,406 464,415 C462,428 446,434 418,434 C388,434 366,426 366,410 Z" fill="url(#g-metal)" filter="url(#f-sombra)"/>
+          <ellipse id="cuba-sangue" cx="414" cy="410" rx="1" ry=".5" fill="url(#g-sangue)" opacity=".85"/>
+          <path d="M372,410 C378,405 392,405 404,408 C418,410 436,406 456,406" fill="none" stroke="#fff" stroke-opacity=".7" stroke-width="1.5"/>
+        </g>
+
+        <!-- inserto: estômago -->
+        <g id="estomago" class="estomago" opacity="0" transform="translate(64,368)">
+          <path d="M40,-6 C70,-14 110,-4 140,40" fill="none" stroke="#fff" stroke-width="1.6" stroke-dasharray="3 4" opacity=".8"/>
+          <circle r="44" class="estomago-fundo"/>
+          <g transform="translate(-2,2)">
+            <use href="#estomago-forma" fill="#f2b5bd" stroke="#c76f80" stroke-width="2"/>
+            <g clip-path="url(#clip-estomago)"><rect id="estomago-nivel" x="-40" y="40" width="80" height="80" fill="url(#g-sangue)"/></g>
+            <path d="M-12,4 C-4,12 10,12 18,2" fill="none" stroke="#c76f80" stroke-width="1.2" opacity=".6"/>
+          </g>
+          <text y="58" text-anchor="middle" class="estomago-txt">Estômago</text>
+        </g>
+
+        <!-- setas: incline a cabeça -->
+        <g id="setas" class="setas" aria-hidden="true">
+          <path d="M408,118 C428,140 436,166 434,196" class="seta"/><path d="M426,186 L434,198 L442,186" class="seta"/>
+          <text x="446" y="166" class="seta-txt">frente</text>
+          <path d="M300,26 C330,10 362,12 388,28" class="seta"/><path d="M290,20 L298,28 L288,34" class="seta" transform="rotate(10 296 28)"/>
+          <text x="340" y="12" text-anchor="middle" class="seta-txt">trás</text>
+        </g>
+
+        <g id="gotas" class="gotas"></g>
+        <g id="fx"></g>
+
+        <!-- balão de fala -->
+        <g id="balao" class="balao" transform="translate(406,60)">
+          <path d="M-58,-22 H50 A12,12 0 0 1 62,-10 V10 A12,12 0 0 1 50,22 H-14 L-30,40 L-30,22 H-58 A12,12 0 0 1 -70,10 V-10 A12,12 0 0 1 -58,-22 Z"/>
+          <text id="balao-txt" x="-4" y="5" text-anchor="middle">Meu nariz!</text>
+        </g>
+      </svg>
+      <button type="button" class="btn-legendas" id="btn-legendas" aria-pressed="false">Legendas</button>
+      <div class="relogio" id="relogio" hidden aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 3h6"/></svg><span id="relogio-txt">00:00</span><small>/ 10:00</small></div>
+      <canvas id="confete" class="confete" aria-hidden="true"></canvas>
+      <div class="tcharam" id="tcharam" aria-hidden="true"><strong>Parou.</strong><span>Respire com calma</span></div>
+
+      <!-- tela inicial -->
+      <div class="sobreposto inicio" id="tela-inicio">
+        <div class="cartao">
+          <p class="jogo-sobre">3 passos · 1 minuto</p>
+          <h2>O nariz começou a sangrar</h2>
+          <p>Sangramento pelo nariz (<strong>epistaxe</strong>) é comum e quase sempre vem de vasinhos da parte da frente do septo. Você sabe o que fazer? Escolha <strong>onde apertar</strong>, <strong>para que lado inclinar a cabeça</strong> e <strong>segure firme</strong>.</p>
+          <button type="button" class="btn btn-primario" id="btn-comecar">Começar</button>
+          <p class="nota">Ilustração lúdica e simplificada, com finalidade educativa. O sangue é estilizado.</p>
+        </div>
+      </div>
+
+      <!-- "assim não" (cabeça para trás) -->
+      <div class="sobreposto errou" id="tela-errou" hidden>
+        <div class="cartao" role="dialog" aria-modal="false" aria-labelledby="errou-titulo" tabindex="-1">
+          <p class="jogo-sobre">Opa! Esse é o erro mais comum</p>
+          <h2 id="errou-titulo">Cabeça para trás, não</h2>
+          <p>Com a cabeça para trás o sangramento <strong>não para</strong>: o sangue escorre por trás do nariz para a garganta e acaba <strong>engolido</strong>. Isso pode causar tosse, engasgo, enjoo e vômito, e ainda esconde quanto sangue está saindo.</p>
+          <p>O certo é <strong>inclinar para a frente</strong>, deixar o sangue sair pela frente e cuspir o que for para a boca.</p>
+          <button type="button" class="btn btn-primario" id="btn-tentar">Tentar do jeito certo</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===================== PAINEL ===================== -->
+    <section class="painel" aria-label="Controles do jogo">
+      <ol class="passos" aria-label="Etapas">
+        <li data-passo="1"><span>1</span>Onde apertar</li>
+        <li data-passo="2"><span>2</span>Posição da cabeça</li>
+        <li data-passo="3"><span>3</span>Segurar 10 min</li>
+      </ol>
+
+      <div class="dica" id="dica" aria-live="polite" aria-atomic="true">
+        <strong id="dica-titulo">Pronto para começar?</strong>
+        <span id="dica-texto">Toque em “Começar”.</span>
+      </div>
+
+      <div class="ferramentas" role="group" aria-label="Escolhas">
+        <button type="button" class="ferramenta" id="btn-a" disabled>
+          <svg viewBox="0 0 48 48" aria-hidden="true" class="ico-a"></svg>
+          <span id="btn-a-txt">Parte mole</span>
+        </button>
+        <button type="button" class="ferramenta" id="btn-b" disabled>
+          <svg viewBox="0 0 48 48" aria-hidden="true" class="ico-b"></svg>
+          <span id="btn-b-txt">Osso do nariz</span>
+        </button>
+        <button type="button" class="ferramenta acao" id="btn-acao" disabled>
+          <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M17 30V14a3 3 0 0 1 6 0v10m0-2a3 3 0 0 1 6 0v3m0-1a3 3 0 0 1 6 0v6c0 7-5 11-11 11h-2c-4 0-7-2-9-6l-4-7a3 3 0 0 1 5-3l3 4" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span id="btn-acao-txt">Segure para apertar</span>
+        </button>
+      </div>
+
+      <div class="medidor medidor-forca" id="medidor-forca" hidden>
+        <div class="medidor-rotulo"><span>Força do aperto</span><span id="forca-txt">0%</span></div>
+        <div class="trilho trilho-forca" role="progressbar" aria-label="Força do aperto" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="forca-barra"><b class="faixa" aria-hidden="true"></b><i id="forca-i"></i></div>
+      </div>
+
+      <div class="medidor medidor-sangue">
+        <div class="medidor-rotulo"><span><span class="coracao" id="coracao" aria-hidden="true">♥</span> Sangramento</span><span id="sangue-txt">Forte</span></div>
+        <div class="trilho sangue-trilho"><i id="sangue-i"></i></div>
+      </div>
+
+      <p class="aviso">Ilustração lúdica e simplificada. Cada caso é diferente; não substitui a consulta médica.</p>
+    </section>
+  </div>
+
+  <!-- tela final -->
+  <div class="sobreposto final" id="tela-final" hidden>
+    <div class="cartao cartao-final" role="dialog" aria-modal="false" aria-labelledby="final-titulo" tabindex="-1">
+      <p class="jogo-sobre">Muito bem · o sangramento parou</p>
+      <h2 id="final-titulo">Sangramento pelo nariz: primeiros cuidados</h2>
+      <p>A maioria dos sangramentos nasais vem da parte da frente do septo (<strong>área de Kiesselbach</strong>), onde há muitos vasinhos perto da superfície.</p>
+      <h3>O que fazer</h3>
+      <ol class="lista">
+        <li><strong>Sente-se e incline</strong> o corpo e a cabeça levemente <strong>para frente</strong>.</li>
+        <li><strong>Aperte a parte mole</strong> do nariz (abaixo do osso) com o polegar e o indicador, <strong>por 10 minutos seguidos</strong>, sem soltar para olhar.</li>
+        <li><strong>Respire pela boca</strong> e <strong>cuspa</strong> o sangue que for para a boca, em vez de engolir.</li>
+        <li>Se quiser, uma <strong>compressa fria</strong> sobre o nariz pode dar conforto.</li>
+      </ol>
+      <h3>O que evitar</h3>
+      <p><strong>Não incline a cabeça para trás e não se deite</strong>: o sangue escorre para a garganta e o estômago.</p>
+      <h3>Procure atendimento de urgência se</h3>
+      <ul class="lista">
+        <li>o sangramento <strong>não parar depois de cerca de 20 minutos</strong> de compressão;</li>
+        <li>for <strong>muito intenso</strong>, ou vier com tontura, fraqueza ou falta de ar;</li>
+        <li>acontecer depois de uma <strong>pancada</strong> na cabeça ou no rosto;</li>
+        <li>a pessoa usar <strong>anticoagulantes</strong> ou remédios que “afinam o sangue”.</li>
+      </ul>
+      <p>Sangramentos que <strong>se repetem com frequência</strong> merecem avaliação com um otorrinolaringologista, para investigar a causa.</p>
+      <p class="nota">Este jogo é uma ilustração lúdica e simplificada, com finalidade educativa. Não substitui a consulta médica.</p>
+      <div class="final-botoes">
+        <a class="btn btn-primario" id="btn-agendar" href="https://agendarconsulta.com/perfil/dr-crysthian-de-brida-vieira-1757166921" target="_blank" rel="noopener">Agendar avaliação</a>
+        <button type="button" class="btn btn-secundario" id="btn-denovo">Jogar de novo</button>
+      </div>
+      <p class="assinatura">Dr. Crysthian de Brida Vieira · Otorrinolaringologista · CRM-MT 11077 · RQE 8224 · Tangará da Serra-MT</p>
+    </div>
+  </div>
+</main>
+<label class="haptico" aria-hidden="true"><input type="checkbox" switch tabindex="-1" id="haptico"></label>
+<script src="js/sons.js"></script>
+<script src="js/jogo.js"></script>
+<script src="js/guia.js"></script>
+<script src="js/guia-jogo.js"></script>
+</body>
+</html>
