@@ -7,6 +7,8 @@ Site do Dr. Crysthian de Brida, otorrinolaringologista em Tangará da Serra (MT)
 - `index.html`: a página do site
 - `articles.json`: os artigos do blog (título, texto e foto de cada um)
 - `img/`: fotos do consultório, do médico e dos artigos (`img/art/`)
+- `img/marca/`: o logo (símbolo em cor e em branco, e a versão horizontal)
+- `img/fotos/`: fotos do centro cirúrgico, do laser Fotona e dos cursos
 
 ## Como ver o site no seu computador
 
