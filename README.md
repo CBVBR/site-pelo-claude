@@ -16,3 +16,7 @@ Site do Dr. Crysthian de Brida, otorrinolaringologista em Tangará da Serra (MT)
 Baixe o repositório (botão verde **Code** > **Download ZIP**), descompacte a pasta e abra o site com um servidor local, porque o navegador não carrega o `articles.json` quando o arquivo é aberto direto com dois cliques.
 
 Este repositório é privado: só você e quem você convidar conseguem ver.
+
+## Versão completa num arquivo só
+
+`site-completo.html` é o mesmo site com as fotos e os artigos embutidos num único arquivo. Ele abre direto, com dois cliques, sem precisar de mais nada. Use este arquivo quando precisar mandar o site inteiro para alguém ou para outra IA.
