@@ -342,6 +342,7 @@ footer b{font-weight:500}
 @media(max-width:600px){.logo img{height:50px}.logo b{font-size:17px}.logo small{font-size:10px}}
 @media(max-width:600px){.hcred{grid-template-columns:1fr}.hcred>*+*{border-left:0;border-top:1px solid var(--line)}}
 
+.wafab{position:fixed;right:22px;bottom:22px;z-index:35;width:58px;height:58px;border-radius:50%;background:var(--wa);color:#fff;display:grid;place-items:center;box-shadow:0 10px 24px -8px rgba(13,32,54,.45);transition:transform .15s}.wafab:hover{transform:scale(1.06)}.wafab svg{width:30px;height:30px}@media(max-width:600px){.wafab{display:none}}
 </style>
 </head>
 <body>
@@ -598,6 +599,7 @@ footer b{font-weight:500}
   <div><b>Contato</b>WhatsApp (65) 99922-3115<br><a data-book href="#">Agendamento online →</a></div>
 </div><div class="wrap legal">Conteúdo informativo. Não substitui a consulta médica.</div></footer>
 
+<a class="wafab" data-wa href="#" aria-label="Conversar no WhatsApp" title="Conversar no WhatsApp"><svg><use href="#i-wa"/></svg></a>
 <div class="mbar"><a class="btn b-gold" data-book href="#"><svg><use href="#i-cal"/></svg>Agendar</a><a class="btn b-wa" data-wa href="#"><svg><use href="#i-wa"/></svg>WhatsApp</a></div>
 
 <div class="reader" id="reader" role="dialog" aria-modal="true" aria-label="Artigo"><div class="rbar"><a class="btn b-ghost" href="#artigos" style="min-height:40px">← Artigos</a><a class="btn b-gold" data-book href="#" style="min-height:40px">Agendar</a></div><article class="rin" id="rin"></article></div>
