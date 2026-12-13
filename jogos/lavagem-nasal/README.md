@@ -1,7 +1,5 @@
-# Mini jogo: lavagem-nasal (draft for approval)
+# Jogo: Missão soro (lavagem nasal)
 
-- Open `index.html` (no CDN, no external requests). Single-file version: `/workspace/site-crysthian/Dr-Crysthian-jogo-lavagem-nasal.html`.
-- Shared core (`js/sons-base.js`, `js/nucleo.js`, `css/nucleo.css`) is a copy of `/workspace/site-crysthian/jogos-extras-dev/comum` (sync with `sincroniza.sh`).
-- Tests: `node ferramentas/testar.cjs` (mobile 430x932, desktop, dark, reduced motion, keyboard). Screenshots go in `capturas/`.
-- Single-file build: `python3 ferramentas/gerar-arquivo-unico.py`.
-- Illustrations and sounds are original (SVG and Web Audio synthesis). There are no third-party assets.
+Versão oficial escolhida pelo Dr. Crysthian em 13/12. Arquivo único (`index.html`), sem bibliotecas externas.
+
+Ajustes do site: sem confete, sem som de comemoração no fim e sem títulos de festa ("Lavagem feita"). A tela final mantém a orientação de procurar a avaliação do otorrino.

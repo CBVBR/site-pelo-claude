@@ -3,22 +3,314 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Jogo: Lavagem nasal · Dr. Crysthian de Brida Vieira, Otorrino</title>
-<meta name="description" content="Mini jogo educativo: aprenda a técnica da lavagem nasal com soro. Cabeça para frente, boca aberta, pressão contínua. Ilustração simplificada, não substitui a consulta.">
+<title>Jogo: lavagem nasal com soro do jeito certo · Dr. Crysthian de Brida Vieira, Otorrino</title>
+<meta name="claude:search" content="Mini jogo educativo em português que ensina a lavagem nasal com soro. A pessoa ajusta a posição do corpo e da cabeça, coloca o bico sem mirar diretamente no septo e aperta o frasco com suavidade, vendo o nariz por dentro. Ilustrações em SVG, estrelas, recorde e quiz de verdadeiro ou falso.">
+<meta name="description" content="Mini jogo educativo: como fazer a lavagem nasal com soro do jeito certo: posição da cabeça, respiração pela boca, pressão suave e cuidados com o frasco. Ilustração simplificada, não substitui a avaliação do otorrino.">
 <meta name="color-scheme" content="light dark">
 <meta name="robots" content="noindex">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Crect width=%2764%27 height=%2764%27 rx=%2716%27 fill=%27%2313304f%27/%3E%3Cpath d=%27M32 14c8 12 12 18 12 24a12 12 0 0 1-24 0c0-6 4-12 12-24z%27 fill=%27%237fd3ff%27/%3E%3C/svg%3E">
-<link rel="stylesheet" href="css/nucleo.css">
-<link rel="stylesheet" href="css/jogo.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Crect width=%2764%27 height=%2764%27 rx=%2716%27 fill=%27%2313304f%27/%3E%3Cpath d=%27M32 12C24 26 20 32 20 39a12 12 0 0 0 24 0c0-7-4-13-12-27z%27 fill=%27%237fd3ff%27/%3E%3Ccircle cx=%2727%27 cy=%2740%27 r=%274%27 fill=%27%23fff%27 opacity=%27.7%27/%3E%3C/svg%3E">
+<style>
+/* Missão soro: lavagem nasal do jeito certo — Dr. Crysthian de Brida Vieira (Otorrino).
+   Módulo independente, sem CDN. Paleta e fontes iguais às do site e dos outros jogos.
+   Tema: automático ou ?tema=claro|escuro. ?embed=1 tira margens e fundo. ?movimento=reduzido desliga animações. */
+:root{
+  --marinho:#13304f; --marinho-2:#0d2238; --marinho-3:#1d4470;
+  --nevoa:#f1f4f7; --aco:#8fa6bf; --aco-claro:#c9d5e2;
+  --petroleo:#174f55; --menta:#cfe6e2; --ciano:#7fd3ff; --menta-v:#8ef0d0; --ambar:#ffc27a;
+  --fundo:#ffffff; --superficie:#ffffff; --superficie-2:#f6f8fb;
+  --texto:#1a2838; --texto-2:#4a5b6e; --borda:#dfe6ee; --titulo:var(--marinho);
+  --primario:var(--marinho); --primario-txt:#fff;
+  --cena1:#eef6fb; --cena2:#d6e5f0; --grade:rgba(19,48,79,.07);
+  --sombra:0 1px 2px rgba(19,48,79,.06),0 8px 28px rgba(19,48,79,.08);
+  --raio:18px;
+  --serif:"Fraunces",Georgia,"Times New Roman",serif;
+  --sans:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+  --ruim:#d9534f; --medio:#e8a23a; --bom:#1f9d6b; --azul:#2b9fe0; --estrela:#f0a530;
+  color-scheme:light dark;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-tema=claro]){
+    --fundo:#0b1622; --superficie:#132435; --superficie-2:#0f1d2c;
+    --texto:#e4ebf2; --texto-2:#a9b8c8; --borda:#22374c; --titulo:#eef3f8;
+    --primario:#c9d9ea; --primario-txt:#0b1622;
+    --cena1:#10263d; --cena2:#050d16; --grade:rgba(127,211,255,.08);
+    --sombra:0 1px 2px rgba(0,0,0,.3),0 8px 28px rgba(0,0,0,.25);
+    --bom:#2fc489; --estrela:#ffc27a;
+  }
+}
+:root[data-tema=escuro]{
+  --fundo:#0b1622; --superficie:#132435; --superficie-2:#0f1d2c;
+  --texto:#e4ebf2; --texto-2:#a9b8c8; --borda:#22374c; --titulo:#eef3f8;
+  --primario:#c9d9ea; --primario-txt:#0b1622;
+  --cena1:#10263d; --cena2:#050d16; --grade:rgba(127,211,255,.08);
+  --sombra:0 1px 2px rgba(0,0,0,.3),0 8px 28px rgba(0,0,0,.25); --bom:#2fc489; --estrela:#ffc27a;
+  color-scheme:dark;
+}
+:root[data-tema=claro]{color-scheme:light}
+*,*::before,*::after{box-sizing:border-box}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;font-family:var(--sans);font-size:1rem;line-height:1.55;color:var(--texto);background:var(--fundo);-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent}
+html.embed body{background:transparent}
+button{font:inherit;color:inherit}
+.so-leitor{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+
+.jogo{position:relative;max-width:1080px;margin:0 auto;padding:max(12px,env(safe-area-inset-top)) max(12px,env(safe-area-inset-right)) max(16px,env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left))}
+html.embed .jogo{padding:0}
+.jogo-topo{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}
+.jogo-marca{display:flex;align-items:center;gap:10px;min-width:0}
+.jogo-selo{flex:none;display:grid;place-items:center;width:40px;height:40px;border-radius:12px;background:var(--marinho);color:#fff;font:600 .78rem/1 var(--sans);letter-spacing:.06em}
+:root[data-tema=escuro] .jogo-selo{background:#1d3a5a}
+@media (prefers-color-scheme:dark){:root:not([data-tema=claro]) .jogo-selo{background:#1d3a5a}}
+.jogo-sobre{margin:0;font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--texto-2);font-weight:600}
+.jogo h1{margin:0;font-family:var(--serif);font-weight:500;font-size:clamp(1.08rem,3.4vw,1.55rem);line-height:1.15;color:var(--titulo)}
+.jogo h2{font-family:var(--serif);font-weight:500;color:var(--titulo);line-height:1.15;margin:.2em 0 .4em;font-size:clamp(1.35rem,4.4vw,1.9rem)}
+.jogo h3{font-family:var(--serif);font-weight:500;color:var(--titulo);line-height:1.2;margin:1.1em 0 .3em;font-size:1.2rem}
+.jogo-acoes-topo{display:flex;gap:6px;flex:none}
+.btn-icone{width:44px;height:44px;border-radius:12px;border:1px solid var(--borda);background:var(--superficie);display:grid;place-items:center;cursor:pointer}
+.btn-icone svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.btn-icone .som-off{display:none}
+.btn-icone[aria-pressed=true] .som-on{display:none}
+.btn-icone[aria-pressed=true] .som-off{display:inline}
+button:focus-visible,a:focus-visible,.cena:focus-visible{outline:3px solid var(--ciano);outline-offset:2px}
+
+.jogo-corpo{display:grid;gap:12px}
+
+/* ---------- cena ---------- */
+.cena{position:relative;border-radius:22px;overflow:hidden;box-shadow:var(--sombra);border:1px solid var(--borda);aspect-ratio:480/440;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;background:var(--cena2)}
+.cena svg{display:block;width:100%;height:100%}
+.camada{transition:none}
+
+/* fala do Theo */
+.fala{position:absolute;right:3%;top:3%;max-width:58%;padding:8px 14px;border-radius:16px;background:var(--superficie);border:1px solid var(--borda);box-shadow:var(--sombra);font-weight:600;font-size:clamp(.82rem,2.6vw,1rem);line-height:1.25;color:var(--texto);opacity:0;transform:scale(.85);transform-origin:20% 100%;transition:opacity .25s ease,transform .25s ease;pointer-events:none;z-index:2}
+.fala::after{content:"";position:absolute;left:18px;bottom:-9px;width:16px;height:16px;background:var(--superficie);border-right:1px solid var(--borda);border-bottom:1px solid var(--borda);transform:rotate(45deg) skew(8deg,8deg)}
+.fala.vis{opacity:1;transform:scale(1)}
+.fala.pop{animation:balao-pop .45s cubic-bezier(.3,1.6,.5,1)}
+@keyframes balao-pop{0%{transform:scale(.82)}100%{transform:scale(1)}}
+
+/* cartão da ideia (fase 1) */
+.ideia{position:absolute;left:3%;right:3%;bottom:3%;display:grid;gap:2px;padding:10px 14px;border-radius:16px;background:color-mix(in srgb,var(--superficie) 94%,transparent);border:1px solid var(--borda);box-shadow:var(--sombra);z-index:2;pointer-events:none}
+.ideia.entra{animation:sobe .45s cubic-bezier(.2,1.2,.4,1)}
+.ideia-n{font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;font-weight:700;color:var(--texto-2)}
+.ideia strong{font-family:var(--serif);font-weight:500;font-size:clamp(1.02rem,3.6vw,1.3rem);line-height:1.2;color:var(--titulo)}
+
+.confete{display:none!important}
+.cena.treme{animation:treme .18s linear 2}
+@keyframes treme{25%{transform:translateX(-3px)}75%{transform:translateX(3px)}}
+
+/* HUD da retirada: ritmo + saída */
+.hud{position:absolute;left:3%;bottom:3%;width:min(56%,260px);padding:8px 10px;border-radius:14px;background:color-mix(in srgb,var(--superficie) 92%,transparent);border:1px solid var(--borda);box-shadow:var(--sombra);font-size:.74rem;font-weight:600;color:var(--texto-2);display:grid;gap:7px;z-index:2;pointer-events:none}
+.hud-linha{display:grid;grid-template-columns:42px 1fr 40px;align-items:center;gap:6px}
+.hud-linha em{font-style:normal;text-align:right;color:var(--texto)}
+.ritmo-trilho{position:relative;height:10px;display:flex}
+.ritmo-trilho i{height:100%}
+.z-lento{flex:12;background:var(--aco-claro);border-radius:99px 0 0 99px}
+.z-ideal{flex:58;background:var(--bom)}
+.z-rapido{flex:30;background:var(--ruim);border-radius:0 99px 99px 0}
+#ritmo-agulha{position:absolute;top:-4px;left:0;width:5px;height:18px;margin-left:-2.5px;border-radius:3px;background:var(--texto);box-shadow:0 0 0 2px var(--superficie);transition:left .08s linear}
+.hud.rapido{animation:cutuca .35s ease}
+
+/* ---------- sobrepostos ---------- */
+.sobreposto{position:absolute;inset:0;display:grid;place-items:center;padding:16px;background:color-mix(in srgb,var(--fundo) 55%,transparent);backdrop-filter:blur(5px);-webkit-backdrop-filter:blur(5px);z-index:5}
+.cartao{max-width:500px;background:var(--superficie);border:1px solid var(--borda);border-radius:var(--raio);padding:18px 20px;box-shadow:var(--sombra);text-align:left}
+.cartao p{margin:.4em 0 .8em;color:var(--texto-2);font-size:.97rem}
+.cartao p strong,.cartao li strong{color:var(--texto)}
+.nota{font-size:.82rem!important;color:var(--texto-2)}
+.como{list-style:none;margin:.2em 0 1em;padding:0;display:grid;gap:6px}
+.como li{display:flex;gap:10px;align-items:center;font-size:.88rem;line-height:1.3;color:var(--texto-2)}
+.como li b{flex:none;display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--superficie-2);border:1px solid var(--borda);color:var(--texto);font-size:.8rem}
+.recorde{font-size:.85rem!important;font-weight:600}
+.inicio{touch-action:pan-y}
+.inicio .cartao{max-height:100%;overflow:auto;overscroll-behavior:contain}
+.inicio .btn{margin:2px 0 6px}
+.final{position:fixed;align-items:start;overflow:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;z-index:20}
+html.embed .final{position:absolute}
+.cartao-final{margin:auto;animation:sobe .55s cubic-bezier(.2,1.2,.4,1)}
+@keyframes sobe{from{opacity:0;transform:translateY(24px)}}
+.lista{margin:.2em 0 .8em;padding-left:1.15em;color:var(--texto-2);font-size:.95rem}
+.lista li{margin:.25em 0}
+.alerta-caixa{margin:.6em 0 .9em;padding:10px 12px;border-radius:14px;border:1.5px solid var(--ruim);background:color-mix(in srgb,var(--ruim) 9%,var(--superficie))}
+.alerta-caixa h3{margin-top:0}
+.alerta-caixa .lista{margin-bottom:.2em}
+.final-botoes{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0 8px}
+.assinatura{font-size:.76rem!important;margin-bottom:0!important}
+.fontes{font-size:.78rem!important}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 20px;border-radius:999px;font-weight:600;font-size:1rem;text-decoration:none;cursor:pointer;border:1px solid transparent}
+.btn-primario{background:var(--primario);color:var(--primario-txt)}
+.btn-secundario{background:transparent;border-color:var(--borda);color:var(--texto)}
+
+.placar{list-style:none;margin:.6em 0;padding:0;display:grid;gap:6px}
+.placar li{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 12px;border-radius:12px;background:var(--superficie-2);border:1px solid var(--borda);font-weight:600;font-size:.93rem}
+.estrelas{display:inline-flex;gap:3px}
+.estrelas i{display:block;width:22px;height:22px;background:var(--borda);clip-path:polygon(50% 0,61% 35%,98% 35%,68% 57%,79% 91%,50% 70%,21% 91%,32% 57%,2% 35%,39% 35%)}
+.estrelas i.acesa{background:var(--estrela);animation:none}
+@keyframes estrela-pop{0%{transform:scale(.2) rotate(-30deg)}100%{transform:scale(1)}}
+.tempo{font-size:.88rem!important}
+
+.quiz ol{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.quiz li{padding:10px 12px;border-radius:14px;border:1px solid var(--borda);background:var(--superficie-2)}
+.quiz li p{margin:0 0 8px;color:var(--texto);font-weight:600}
+.quiz-botoes{display:flex;gap:8px}
+.quiz-botoes button{flex:1;min-height:44px;border-radius:999px;border:1.5px solid var(--borda);background:var(--superficie);font-weight:600;cursor:pointer}
+.quiz-botoes button:disabled{cursor:default;opacity:.55}
+.quiz-botoes button.certa{border-color:var(--bom);background:color-mix(in srgb,var(--bom) 16%,var(--superficie));opacity:1}
+.quiz-botoes button.errada{border-color:var(--ruim);background:color-mix(in srgb,var(--ruim) 14%,var(--superficie));opacity:1}
+.quiz .quiz-exp{margin:8px 0 0!important;font-size:.9rem}
+.quiz-total{font-weight:600;color:var(--texto)!important}
+
+/* ---------- painel ---------- */
+.painel{display:grid;gap:10px}
+.passos{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.passos li{display:flex;align-items:center;gap:6px;padding:7px 8px;border-radius:12px;background:var(--superficie-2);border:1px solid var(--borda);font-size:.78rem;font-weight:600;color:var(--texto-2);line-height:1.15;transition:background .3s,color .3s,border-color .3s}
+.passos li span{flex:none;display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--borda);color:var(--texto);font-size:.75rem}
+.passos li.atual{border-color:var(--azul);color:var(--texto);background:color-mix(in srgb,var(--azul) 10%,var(--superficie))}
+.passos li.atual span{background:var(--azul);color:#fff}
+.passos li.feito span{background:var(--bom);color:#fff}
+.dica{display:grid;gap:2px;padding:12px 14px;border-radius:16px;background:var(--superficie);border:1px solid var(--borda);box-shadow:var(--sombra);min-height:96px;align-content:start}
+.dica strong{font-family:var(--serif);font-weight:500;font-size:1.12rem;color:var(--titulo)}
+.dica span{color:var(--texto-2);font-size:.95rem}
+.dica.alerta{animation:cutuca .4s ease}
+.dica.bom{border-color:color-mix(in srgb,var(--bom) 55%,var(--borda))}
+.dica.ruim{border-color:color-mix(in srgb,var(--ruim) 55%,var(--borda))}
+@keyframes cutuca{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+.ferramentas{display:grid;grid-template-columns:1fr 1fr 1.45fr;gap:8px}
+.ferramentas[data-n="4"]{grid-template-columns:1fr 1fr}
+.ferramenta{display:flex;align-items:center;justify-content:center;gap:8px;min-height:56px;padding:6px 10px;border-radius:14px;border:1.5px solid var(--borda);background:var(--superficie);cursor:pointer;font-weight:600;font-size:.92rem;transition:transform .15s,border-color .2s,background .2s,opacity .2s;touch-action:manipulation;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.ferramenta .ico{display:contents}
+.ferramenta svg{width:30px;height:30px;flex:none}
+.ferramenta:disabled{opacity:.45;cursor:default}
+.ferramenta[aria-pressed=true]{border-color:var(--azul);background:color-mix(in srgb,var(--azul) 14%,var(--superficie));box-shadow:0 0 0 3px color-mix(in srgb,var(--azul) 25%,transparent)}
+.ferramenta.chama:not(:disabled){animation:chama 1.1s ease-in-out infinite}
+@keyframes chama{50%{transform:translateY(-3px);box-shadow:0 6px 16px rgba(43,159,224,.35)}}
+.ferramenta.nao{animation:cutuca .35s ease;border-color:var(--ruim);background:color-mix(in srgb,var(--ruim) 12%,var(--superficie));opacity:1}
+.ferramenta.sim{border-color:var(--bom);background:color-mix(in srgb,var(--bom) 14%,var(--superficie));opacity:1}
+.acao{color:var(--texto);font-size:.88rem;line-height:1.15;text-align:left;position:relative;overflow:hidden}
+.acao svg{width:20px;height:20px}
+.acao.segurando{border-color:var(--azul);background:color-mix(in srgb,var(--azul) 18%,var(--superficie))}
+.medidor{display:grid;gap:5px}
+.medidor-rotulo{display:flex;justify-content:space-between;font-size:.8rem;font-weight:600;color:var(--texto-2)}
+.trilho{height:12px;border-radius:99px;background:var(--superficie-2);border:1px solid var(--borda);overflow:hidden}
+.trilho i{display:block;height:100%;width:0;border-radius:inherit;background:linear-gradient(90deg,#7fd3ff,var(--azul));transition:width .6s cubic-bezier(.3,1.2,.5,1),background-color .4s}
+.hud .trilho{height:10px}
+.hud .trilho i{transition:none}
+.aviso{margin:2px 0 0;font-size:.78rem;color:var(--texto-2)}
+.teclas{margin:0;font-size:.76rem;color:var(--texto-2)}
+@media (pointer:coarse){.teclas{display:none}}
+
+@media (max-width:520px){
+  .jogo{padding-top:8px}
+  .jogo-selo{width:34px;height:34px;font-size:.7rem}
+  .jogo-sobre{font-size:.66rem}
+  .passos li{font-size:.72rem;padding:6px}
+  .dica{min-height:84px;padding:10px 12px}
+  .dica strong{font-size:1.02rem} .dica span{font-size:.9rem}
+  .ferramenta{min-height:52px;font-size:.84rem;padding:6px 8px;gap:6px}
+  .ferramenta svg{width:26px;height:26px}
+  .hud{font-size:.68rem;padding:6px 8px}
+  .hud-linha{grid-template-columns:38px 1fr 34px}
+  .ideia{padding:8px 12px}
+}
+
+
+@media (prefers-reduced-motion:reduce){
+  .ferramenta.chama,.cena.treme,.dica.alerta,.hud.rapido,.ferramenta.nao,.ideia.entra,.fala.pop{animation:none!important}
+  .cartao-final,.estrelas i.acesa{animation:none}
+}
+html.mov-reduzido *{animation-duration:.001s!important;animation-iteration-count:1!important}
+
+
+/* ---------- partes do desenho ---------- */
+.fantasma{pointer-events:none}
+.fantasma .dedo{fill:#fff;fill-opacity:.96;stroke:#1f7fb8;stroke-width:2.4;stroke-linejoin:round}
+.gesto{pointer-events:none}
+.fantasma .onda{fill:none;stroke:#2b9fe0;stroke-width:2}
+.rot{font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;font-weight:600;font-size:9px;fill:#13304f;paint-order:stroke;stroke:#fff;stroke-width:2.8px;stroke-linejoin:round}
+.rot-claro{fill:#fff;stroke:#2a1f30}
+.rot-peq{font-size:7px}
+.rot-num{font-size:11px;fill:#2b9fe0}
+.rot-septo{font-size:7px;fill:#13304f;stroke:#f6b5bc;stroke-width:1.6px}
+.rot-placa{font-size:10px;stroke:none}
+.rot-pill{font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;font-weight:700;font-size:12px;fill:#fff}
+.rot-linha{stroke:#13304f;stroke-width:.8;fill:none;opacity:.7}
+.t-titulo{font-family:Fraunces,Georgia,"Times New Roman",serif;font-weight:600;font-size:22px;fill:#13304f}
+.t-sub{font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;font-weight:600;font-size:12px;fill:#4a5b6e}
+.t-rotulo{font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;font-weight:800;font-size:12px;fill:#1f7fb8}
+.t-rotulo-g{font-size:15px;fill:#13304f}
+.zona{cursor:pointer}
+.zona-caixa{stroke-width:2.4}
+.zona-kit .zona-caixa{fill:#e9f6f3;fill-opacity:.88;stroke:#1f9d6b}
+.zona-fora .zona-caixa{fill:#f6f2f2;fill-opacity:.92;stroke:#d9534f;stroke-dasharray:7 5}
+.zona-titulo{font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;font-weight:700;font-size:13px;fill:#fff}
+.zona.certa .zona-caixa{stroke-dasharray:none;stroke-width:4;animation:pulsa-zona 1s ease-in-out 3}
+@keyframes pulsa-zona{50%{stroke-width:7}}
+.item{cursor:grab}
+.suj-polen{fill:#f2c230;stroke:#b8860b;stroke-width:.6}
+.suj-muco{fill:#cfd66a;stroke:#9aa23a;stroke-width:1}
+.suj-crosta{fill:#a9774f;stroke:#6e4a2e;stroke-width:1}
+.alvo{fill:rgba(127,211,255,.22);stroke:#2b9fe0;stroke-width:1.2;stroke-dasharray:2 2;transform-box:fill-box;transform-origin:center;animation:pulsa 1.2s ease-in-out infinite}
+@keyframes pulsa{50%{transform:scale(1.3);stroke-opacity:.4}}
+.vapor{animation:vapor 2.4s ease-in-out infinite}
+@keyframes vapor{50%{transform:translateY(-4px);opacity:.4}}
+.agua-anim{stroke-dasharray:6 6;animation:tracejado 1s linear infinite}
+@keyframes tracejado{to{stroke-dashoffset:-60}}
+html.mov-reduzido .vapor,html.mov-reduzido .agua-anim,html.mov-reduzido .alvo{animation:none}
+@media (prefers-reduced-motion:reduce){.vapor,.agua-anim,.alvo,.zona.certa .zona-caixa{animation:none}}
+.rot-g{font-size:14px;font-weight:700}
+.rot-m{font-size:12px}
+.rot-septo{font-size:10px}
+
+/* ---------- específicos da lavagem ---------- */
+.pressao .z-fraca{flex:25;background:var(--aco-claro);border-radius:99px 0 0 99px}
+.pressao .z-suave{flex:40;background:var(--bom)}
+.pressao .z-atencao{flex:13;background:var(--medio,#f0a530)}
+.pressao .z-forte{flex:22;background:var(--ruim);border-radius:0 99px 99px 0}
+.hud.no-topo{top:3%;bottom:auto}
+.hud.a-direita{left:auto;right:3%}
+.hud-linha em{white-space:nowrap}
+.lista-num{padding-left:1.4em}
+.alerta-caixa h3+.lista+h3{margin-top:.5em}
+.zona.sobre .zona-caixa{stroke-width:4.5;stroke-dasharray:none}
+.item.arrastando{cursor:grabbing}
+.cena.sem-fala .fala{display:none}
+.acao.chama:not(:disabled){animation:chama 1.1s ease-in-out infinite}
+@media (prefers-reduced-motion:reduce){.acao.chama{animation:none!important}}
+.mov-reduzido .acao.chama,.mov-reduzido .ferramenta.chama{animation:none!important}
+.ferramentas[data-v="1"]{grid-template-columns:1fr}
+.ferramentas[data-v="2"]{grid-template-columns:1fr 1fr}
+.ferramentas[data-v="3"]{grid-template-columns:1fr 1fr 1fr}
+.ferramentas[data-v="1"] .acao{min-height:64px;justify-content:center;font-size:1rem}
+
+/* ---------- imagem e textos juntos, numa coluna só ---------- */
+.jogo-corpo{grid-template-columns:minmax(0,1fr);gap:10px;width:100%;max-width:780px;margin-inline:auto}
+html:not(.embed) .jogo-corpo{max-width:min(780px,max(320px,calc((100svh - 300px) * 480 / 440)))}
+.palco{border-radius:22px;overflow:hidden;box-shadow:var(--sombra);border:1px solid var(--borda);background:var(--superficie)}
+.palco .cena{border:0;border-radius:0;box-shadow:none;width:100%}
+.legenda{display:grid;gap:9px;padding:10px 12px 12px;border-top:1px solid var(--borda);background:var(--superficie)}
+.legenda .dica{border:0;box-shadow:none;border-radius:0;background:transparent;padding:1px 2px 1px 12px;border-left:4px solid var(--azul);min-height:68px;align-content:center}
+.legenda .dica.bom{border-left-color:var(--bom)}
+.legenda .dica.ruim{border-left-color:var(--ruim)}
+.legenda .ferramentas[hidden]{display:none}
+.painel{gap:6px}
+@media (max-width:520px){.legenda{padding:8px 10px 10px;gap:7px}.legenda .dica{min-height:60px;padding-left:10px}}
+
+/* força do aperto */
+.hud .hud-linha:first-child{display:none}
+.acao{--p:0%;--pc:#9fb3c4}
+.acao::before{content:"";position:absolute;left:0;top:0;bottom:0;width:var(--p);background:var(--pc);opacity:.28;transition:none;pointer-events:none}
+.acao>*{position:relative}
+.alerta-caixa>p{margin:.5em 0 .1em}
+
+</style>
 </head>
 <body>
 <main class="jogo" id="jogo" data-estado="inicio" aria-labelledby="jogo-titulo">
+
   <header class="jogo-topo">
     <div class="jogo-marca">
       <span class="jogo-selo" aria-hidden="true">ORL</span>
       <div>
         <p class="jogo-sobre">Mini jogo educativo</p>
-        <h1 id="jogo-titulo">Lavagem nasal: o jeito certo</h1>
+        <h1 id="jogo-titulo">Missão soro: lavagem nasal do jeito certo</h1>
       </div>
     </div>
     <div class="jogo-acoes-topo">
@@ -32,232 +324,554 @@
   </header>
 
   <div class="jogo-corpo">
-    <div class="cena" id="cena">
-      <svg id="svg" viewBox="0 0 470 440" role="img" aria-labelledby="cena-desc" preserveAspectRatio="xMidYMid meet">
-        <title id="cena-desc">Ilustração em estilo de atlas: pessoa de perfil sobre a pia, com um corte mostrando o interior do nariz e da garganta, segurando um frasco de soro na narina.</title>
+    <!-- ===================== CENA ===================== -->
+    <ol class="passos" aria-label="Etapas">
+        <li data-passo="1"><span>1</span>Posição</li>
+        <li data-passo="2"><span>2</span>Lavar</li>
+        <li data-passo="3"><span>3</span>Depois</li>
+      </ol>
+    <div class="palco">
+    <div class="cena" id="cena" tabindex="0" aria-label="Área do jogo" aria-describedby="teclas-desc">
+      <svg id="svg" viewBox="0 0 480 440" role="img" aria-labelledby="cena-desc" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg">
+        <desc id="cena-desc">Ilustração da Bia, de 28 anos, que tem rinite e vai lavar o nariz com soro: o banheiro visto de frente, o rosto de perto e o nariz por dentro visto de cima, mostrando o soro entrando por uma narina e saindo pela outra.</desc>
         <defs>
+<radialGradient id="gl-fundo" cx="50%" cy="40%" r="80%"><stop offset="0" stop-color="#eef6fb"/><stop offset="1" stop-color="#d6e5f0"/></radialGradient>
+<linearGradient id="gl-pele" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f3cdb2"/><stop offset=".55" stop-color="#e6b394"/><stop offset="1" stop-color="#cf9676"/></linearGradient>
+<radialGradient id="gl-rosto" cx="45%" cy="38%" r="70%"><stop offset="0" stop-color="#f6d6bf"/><stop offset=".6" stop-color="#ebbb9d"/><stop offset="1" stop-color="#d69c7c"/></radialGradient>
+<linearGradient id="gl-cabelo" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5a3826"/><stop offset="1" stop-color="#2e1c13"/></linearGradient>
+<linearGradient id="gl-camisa" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3aa39b"/><stop offset="1" stop-color="#25756f"/></linearGradient>
+<linearGradient id="gl-azulejo" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#eaf3f6"/><stop offset="1" stop-color="#d5e4ea"/></linearGradient>
+<linearGradient id="gl-pedra" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f4f1ec"/><stop offset="1" stop-color="#ddd6cc"/></linearGradient>
+<radialGradient id="gl-cuba" cx="50%" cy="35%" r="70%"><stop offset="0" stop-color="#ffffff"/><stop offset=".7" stop-color="#e4ecf1"/><stop offset="1" stop-color="#c3d1da"/></radialGradient>
+<linearGradient id="gl-cromo" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#8d9aa6"/><stop offset=".35" stop-color="#f4f8fb"/><stop offset=".6" stop-color="#b7c3cd"/><stop offset="1" stop-color="#6f7c88"/></linearGradient>
+<linearGradient id="gl-ceu" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9fd8ff"/><stop offset="1" stop-color="#e3f4ff"/></linearGradient>
+<linearGradient id="gl-frasco" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#dfe9f1"/><stop offset=".3" stop-color="#ffffff"/><stop offset=".75" stop-color="#eef4f8"/><stop offset="1" stop-color="#c8d6e1"/></linearGradient>
+<linearGradient id="gl-soro" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#cfe7f7" stop-opacity=".9"/><stop offset=".35" stop-color="#f4fbff" stop-opacity=".95"/><stop offset="1" stop-color="#b6d6ec" stop-opacity=".9"/></linearGradient>
+<linearGradient id="gl-agua" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9edcff" stop-opacity=".85"/><stop offset="1" stop-color="#4fb3ec" stop-opacity=".85"/></linearGradient>
+<!-- corte -->
+<linearGradient id="gc-osso" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f7eedb"/><stop offset="1" stop-color="#e2d0ab"/></linearGradient>
+<linearGradient id="gc-cartilagem" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e3eef4"/><stop offset="1" stop-color="#cbdfe9"/></linearGradient>
+<radialGradient id="gc-mucosa" cx="50%" cy="50%" r="70%"><stop offset="0" stop-color="#f6b5bc"/><stop offset=".7" stop-color="#e58f9b"/><stop offset="1" stop-color="#cf6f7f"/></radialGradient>
+<linearGradient id="gc-musculo" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#c9605e"/><stop offset="1" stop-color="#a8474a"/></linearGradient>
+<radialGradient id="gc-gordura" cx="50%" cy="60%" r="80%"><stop offset="0" stop-color="#f7dcb5"/><stop offset="1" stop-color="#ebc395"/></radialGradient>
+<radialGradient id="gc-ar" cx="50%" cy="50%" r="70%"><stop offset="0" stop-color="#30253a"/><stop offset="1" stop-color="#2a2032"/></radialGradient>
+<radialGradient id="gc-seio" cx="45%" cy="45%" r="70%"><stop offset="0" stop-color="#55465c"/><stop offset="1" stop-color="#2f2536"/></radialGradient>
+<pattern id="gc-trabeculado" width="7" height="7" patternUnits="userSpaceOnUse"><path d="M0 3.5h7M3.5 0v7" stroke="#d6c296" stroke-width=".5" opacity=".55"/></pattern>
+<pattern id="gl-azulejos" width="40" height="40" patternUnits="userSpaceOnUse"><rect width="40" height="40" fill="none" stroke="#c3d5dd" stroke-width="1.2"/></pattern>
+<filter id="fl-borra" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur stdDeviation="3"/></filter>
 
-          <radialGradient id="g-fundo" cx="70%" cy="45%" r="78%"><stop offset="0" class="st-fundo1"/><stop offset="1" class="st-fundo2"/></radialGradient>
-          <linearGradient id="g-pele" x1="0" y1="0" x2="1" y2=".6">
-            <stop offset="0" stop-color="#e9b493"/><stop offset=".55" stop-color="#f3c7a8"/><stop offset=".85" stop-color="#f6d0b4"/><stop offset="1" stop-color="#eebd9d"/>
-          </linearGradient>
-          <radialGradient id="g-pele-luz" cx="78%" cy="40%" r="40%"><stop offset="0" stop-color="#fff3e6" stop-opacity=".55"/><stop offset="1" stop-color="#fff3e6" stop-opacity="0"/></radialGradient>
-          <linearGradient id="g-asa" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e7a987"/><stop offset="1" stop-color="#f4c7a8"/></linearGradient>
-          <linearGradient id="g-cabelo" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5a4032"/><stop offset=".6" stop-color="#3b2a21"/><stop offset="1" stop-color="#2a1d17"/></linearGradient>
-          <linearGradient id="g-labio" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#b8665f"/><stop offset="1" stop-color="#d98a80"/></linearGradient>
-          <linearGradient id="g-fundo-corte" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9c4a5c"/><stop offset="1" stop-color="#6f2d40"/></linearGradient>
-          <linearGradient id="g-cavidade" x1="1" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f6c2c2"/><stop offset=".55" stop-color="#e79aa3"/><stop offset="1" stop-color="#c76f80"/></linearGradient>
-          <linearGradient id="g-corneto" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f7c3c6"/><stop offset=".45" stop-color="#e48e9b"/><stop offset="1" stop-color="#b95569"/></linearGradient>
-          <linearGradient id="g-corneto-inchado" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f19aa6"/><stop offset=".45" stop-color="#d4677e"/><stop offset="1" stop-color="#a23f59"/></linearGradient>
-          <linearGradient id="g-cartilagem" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f4f9fd"/><stop offset=".6" stop-color="#d4e3ef"/><stop offset="1" stop-color="#aec6da"/></linearGradient>
-          <linearGradient id="g-osso" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f8eed8"/><stop offset=".6" stop-color="#e8d5ae"/><stop offset="1" stop-color="#cdb283"/></linearGradient>
-          <linearGradient id="g-lingua" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e98f97"/><stop offset="1" stop-color="#b9505f"/></linearGradient>
-          <linearGradient id="g-palato-mole" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e48794"/><stop offset="1" stop-color="#b7546a"/></linearGradient>
-          <radialGradient id="g-adenoide" cx="40%" cy="40%" r="70%"><stop offset="0" stop-color="#f2a8b0"/><stop offset="1" stop-color="#c06479"/></radialGradient>
-          <linearGradient id="g-splint" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0" stop-color="#e6f6ff" stop-opacity=".9"/><stop offset=".45" stop-color="#9dd7f7" stop-opacity=".55"/><stop offset="1" stop-color="#5eb2e2" stop-opacity=".72"/>
-          </linearGradient>
-          <linearGradient id="g-metal" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f4f7fa"/><stop offset=".45" stop-color="#c3ccd6"/><stop offset="1" stop-color="#8d99a6"/></linearGradient>
-          <linearGradient id="g-avental" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a6cde4"/><stop offset="1" stop-color="#6fa3c4"/></linearGradient>
-          <pattern id="p-osso" width="7" height="7" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r=".9" fill="#b89a68" opacity=".45"/><circle cx="5.5" cy="5" r=".6" fill="#b89a68" opacity=".35"/></pattern>
-          <path id="janela" d="M336,166 C346,178 356,192 364,204 C370,214 378,226 386,238 C390,246 392,256 390,264 C388,268 386,271 384,273 L366,277 C360,278 354,276 350,278 C346,292 346,312 344,330 C340,342 330,348 316,350 L226,352 C216,350 212,340 212,326 L210,236 C210,214 216,198 228,186 C244,172 266,166 296,164 C312,163 326,163 336,166 Z"/>
-          <clipPath id="clip-janela"><use href="#janela"/></clipPath>
-          <clipPath id="clip-olho"><path id="olho-clip-path" d="M306,151 Q316,146 327,150 Q316,154 306,151 Z"/></clipPath>
-          <filter id="f-sombra" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="#0b1a2b" flood-opacity=".22"/></filter>
-          <filter id="f-suave" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur stdDeviation="3"/></filter>
-          <path id="caminho-ar-x" d="M446,306 C424,296 400,284 382,276 C366,268 346,250 322,242 C300,236 276,236 258,236 C240,236 232,248 230,268 C228,290 230,320 229,350"/>
-        
-          <linearGradient id="g-frasco" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#dff3ff"/><stop offset=".5" stop-color="#ffffff"/><stop offset="1" stop-color="#bfe0f2"/></linearGradient>
-          <linearGradient id="g-pia" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#d7e1ea"/></linearGradient>
-          <radialGradient id="g-pia-dentro" cx="50%" cy="30%" r="70%"><stop offset="0" stop-color="#c9d6e2"/><stop offset="1" stop-color="#eef3f7"/></radialGradient>
-          <path id="c-ida" d="M388,276 C376,272 364,268 350,267 C320,266 290,266 264,262 C256,260 251,254 250,246"/>
-          <path id="c-volta" d="M250,246 C254,236 270,232 296,234 C326,236 350,246 366,258 C374,266 380,272 386,278"/>
-          <path id="c-garganta" d="M250,246 C238,250 230,262 228,280 C226,300 226,330 226,356"/>
-          <path id="caminho-ar" d="M446,300 C424,292 404,284 386,277 C366,268 346,250 322,242 C300,236 276,236 258,236 C240,236 232,248 230,268"/>
+<!-- Cabeça da Bia, de frente. Origem = meio do rosto (entre os olhos e a ponta do nariz).
+     Ponta do nariz (0,40); narinas (-10,49) e (10,49); boca (0,78). -->
+<g id="bia-cabeca">
+  <!-- coque e cabelo de trás -->
+  <circle cx="0" cy="-118" r="27" fill="url(#gl-cabelo)"/>
+  <path d="M-12,-136 C-4,-142 8,-142 14,-134" fill="none" stroke="#7a5038" stroke-width="2.4" stroke-linecap="round" opacity=".7"/>
+  <rect x="-16" y="-96" width="32" height="10" rx="4" fill="#ff8fb1"/>
+  <path fill="url(#gl-cabelo)" d="M-82,20 C-92,-46 -60,-108 0,-108 C60,-108 92,-46 82,20 C78,0 74,-10 70,-14 L-70,-14 C-74,-10 -78,0 -82,20 Z"/>
+  <!-- orelhas -->
+  <g fill="url(#gl-pele)">
+    <path d="M-68,-6 C-82,-14 -90,0 -86,16 C-83,30 -74,36 -66,30 Z"/>
+    <path d="M68,-6 C82,-14 90,0 86,16 C83,30 74,36 66,30 Z"/>
+  </g>
+  <path d="M-74,4 C-80,8 -80,18 -74,24 M74,4 C80,8 80,18 74,24" fill="none" stroke="#c48565" stroke-width="2" stroke-linecap="round"/>
+  <!-- rosto -->
+  <path fill="url(#gl-rosto)" d="M-70,-12 C-72,-70 -40,-98 0,-98 C40,-98 72,-70 70,-12 C68,40 46,92 0,104 C-46,92 -68,40 -70,-12 Z"/>
+  <path d="M-58,56 C-44,86 -22,100 0,104 C22,100 44,86 58,56 C46,84 24,98 0,100 C-24,98 -46,84 -58,56 Z" fill="#c98b6c" opacity=".35"/>
+  <!-- franja -->
+  <path fill="url(#gl-cabelo)" d="M-72,-22 C-72,-80 -38,-104 0,-104 C40,-104 72,-80 72,-26 C64,-52 46,-66 20,-72 C4,-58 -30,-50 -72,-22 Z"/>
+  <path d="M-48,-62 C-30,-80 -6,-88 18,-84 M24,-74 C42,-70 58,-58 66,-40" fill="none" stroke="#7a5038" stroke-width="2" stroke-linecap="round" opacity=".6"/>
+  <!-- bochechas -->
+  <ellipse cx="-44" cy="34" rx="15" ry="9" fill="#f08f8f" opacity=".3"/>
+  <ellipse cx="44" cy="34" rx="15" ry="9" fill="#f08f8f" opacity=".3"/>
+  <!-- sobrancelhas -->
+  <path class="b-sobr" d="M-50,-30 C-40,-38 -26,-38 -16,-32 M50,-30 C40,-38 26,-38 16,-32" fill="none" stroke="#3a241a" stroke-width="3.4" stroke-linecap="round"/>
+  <!-- olhos -->
+  <g class="b-olho b-olho-aberto" style="opacity:var(--b-aberto,1)">
+    <ellipse cx="-32" cy="-10" rx="11" ry="7.4" fill="#fff"/><ellipse cx="32" cy="-10" rx="11" ry="7.4" fill="#fff"/>
+    <circle cx="-31" cy="-9.6" r="5.6" fill="#5a3a26"/><circle cx="33" cy="-9.6" r="5.6" fill="#5a3a26"/>
+    <circle cx="-31" cy="-9.6" r="2.6" fill="#1d120c"/><circle cx="33" cy="-9.6" r="2.6" fill="#1d120c"/>
+    <circle cx="-29" cy="-11.6" r="1.7" fill="#fff"/><circle cx="35" cy="-11.6" r="1.7" fill="#fff"/>
+    <path d="M-44,-13 C-38,-20 -26,-20 -20,-13 M44,-13 C38,-20 26,-20 20,-13" fill="none" stroke="#3a241a" stroke-width="2.2" stroke-linecap="round"/>
+  </g>
+  <g class="b-olho b-olho-fechado" style="opacity:var(--b-fechado,0)">
+    <path d="M-43,-10 C-37,-4 -27,-4 -21,-10 M43,-10 C37,-4 27,-4 21,-10" fill="none" stroke="#3a241a" stroke-width="2.6" stroke-linecap="round"/>
+    <path d="M-42,-7 l-3,4 M-36,-5 l-1,4 M42,-7 l3,4 M36,-5 l1,4" stroke="#3a241a" stroke-width="1.4" stroke-linecap="round"/>
+  </g>
+  <g class="b-olho b-olho-aperto" style="opacity:var(--b-aperto,0)">
+    <path d="M-44,-14 L-22,-9 L-44,-4 M44,-14 L22,-9 L44,-4" fill="none" stroke="#3a241a" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <!-- nariz -->
+  <path d="M-6,-22 C-9,0 -12,16 -15,30 C-10,26 -6,10 -4,-8 Z" fill="#c98b6c" opacity=".28"/>
+  <path d="M-20,36 C-26,46 -18,56 -8,52 C-4,57 4,57 8,52 C18,56 26,46 20,36" fill="#e7b092" stroke="#c48565" stroke-width="1.8" stroke-linecap="round"/>
+  <ellipse cx="0" cy="40" rx="9" ry="7" fill="#f3c6a8" opacity=".8"/>
+  <ellipse cx="-10" cy="49.5" rx="5.6" ry="3" fill="#6b3a33" transform="rotate(22 -10 49.5)"/>
+  <ellipse cx="10" cy="49.5" rx="5.6" ry="3" fill="#6b3a33" transform="rotate(-22 10 49.5)"/>
+  <!-- boca -->
+  <g class="b-boca b-boca-sorriso" style="opacity:var(--b-sorriso,1)"><path d="M-20,74 C-8,84 8,84 20,74" fill="none" stroke="#a54b4b" stroke-width="3.4" stroke-linecap="round"/></g>
+  <g class="b-boca b-boca-aaa" style="opacity:var(--b-aaa,0)">
+    <ellipse cx="0" cy="80" rx="14" ry="12" fill="#7a2730"/>
+    <path d="M-10,86 C-4,80 4,80 10,86 C6,91 -6,91 -10,86 Z" fill="#e26f7c"/>
+    <path d="M-12,73 C-6,70 6,70 12,73" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" opacity=".9"/>
+  </g>
+  <g class="b-boca b-boca-tosse" style="opacity:var(--b-tosse,0)">
+    <path d="M-18,80 C-12,72 -6,88 0,80 C6,72 12,88 18,80" fill="none" stroke="#a54b4b" stroke-width="3.4" stroke-linecap="round"/>
+  </g>
+  <g class="b-boca b-boca-reta" style="opacity:var(--b-reta,0)"><path d="M-14,79 L14,79" stroke="#a54b4b" stroke-width="3.4" stroke-linecap="round"/></g>
+</g>
+
+<!-- Frasco de lavagem (squeeze), bico em (0,0) apontando para cima; corpo para baixo. -->
+<g id="frasco-lavagem">
+  <path d="M-3,0 L3,0 L7.5,24 L-7.5,24 Z" fill="#f4f8fb" stroke="#8ea2b3" stroke-width="1.4" stroke-linejoin="round"/>
+  <rect x="-12" y="22" width="24" height="16" rx="3" fill="#2b9fe0" stroke="#1f7fb8" stroke-width="1.4"/>
+  <path d="M-10,27h20M-10,32h20" stroke="#1f7fb8" stroke-width="1"/>
+  <path d="M-26,48 C-26,40 -20,37 -12,37 L12,37 C20,37 26,40 26,48 L28,142 C28,152 20,158 10,158 L-10,158 C-20,158 -28,152 -28,142 Z" fill="url(#gl-frasco)" stroke="#8ea2b3" stroke-width="1.6"/>
+  <rect x="-20" y="78" width="40" height="44" rx="5" fill="#fff" stroke="#c9d5e2" stroke-width="1.2"/>
+  <path d="M-12,92h24M-12,100h18M-12,108h22" stroke="#2b9fe0" stroke-width="2.4" stroke-linecap="round"/>
+  <path d="M-18,48 L-18,140" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".8"/>
+</g>
         </defs>
-        <rect width="470" height="440" fill="url(#g-fundo)"/>
-        <g class="grade" aria-hidden="true"><circle cx="300" cy="250" r="150"/><circle cx="300" cy="250" r="205"/></g>
-        <!-- azulejos do banheiro -->
-        <g opacity=".22" stroke="var(--aco)" stroke-width="1" fill="none" aria-hidden="true"><path d="M300,0 V300 M370,0 V300 M440,0 V300 M300,60 H470 M300,130 H470 M300,200 H470 M300,270 H470"/></g>
-                <g id="escala" transform="translate(12,24) scale(.8)">
-          <g id="corpo-fixo">          <path d="M40,440 C56,414 96,400 140,398 C180,398 230,410 262,420 C280,426 300,432 312,440 Z" fill="url(#g-avental)"/>
-          <path d="M168,404 C196,424 238,428 270,418" fill="none" stroke="#5c8fb0" stroke-width="2" opacity=".55"/></g>
-          <g id="cabeca-rot">
-<!-- ===== Cabeça (perfil) ===== -->
-        <g id="cabeca">
-          <!-- pele -->
-          <path id="rosto" fill="url(#g-pele)" d="M152,440 C148,408 128,382 104,352 C62,300 30,232 34,160 C38,80 100,10 190,-10 L300,-10 C330,10 348,50 350,90 C352,108 352,118 348,128 C344,138 340,146 340,152 C346,168 358,186 368,202 C372,208 374,212 376,214 C384,226 394,238 401,246 C406,251 408,258 405,264 C402,270 394,274 386,275 C376,276 368,278 362,280 C360,288 361,296 364,302 C367,307 371,310 372,313 C371,317 368,320 364,321 C368,324 371,328 370,334 C369,340 364,344 358,348 C356,354 358,362 364,372 C370,384 370,396 362,404 C352,412 336,414 318,414 C300,416 290,424 286,440 Z"/>
-          <path d="M152,440 C148,408 128,382 104,352 C62,300 30,232 34,160 C38,80 100,10 190,-10 L300,-10 C330,10 348,50 350,90 C352,108 352,118 348,128 C344,138 340,146 340,152 C346,168 358,186 368,202 C372,208 374,212 376,214 C384,226 394,238 401,246 C406,251 408,258 405,264 C402,270 394,274 386,275 C376,276 368,278 362,280 C360,288 361,296 364,302 C367,307 371,310 372,313 C371,317 368,320 364,321 C368,324 371,328 370,334 C369,340 364,344 358,348 C356,354 358,362 364,372 C370,384 370,396 362,404 C352,412 336,414 318,414 C300,416 290,424 286,440 Z" fill="url(#g-pele-luz)"/>
-          <!-- sombras do rosto: maçã, mandíbula, sulco nasolabial -->
-          <path d="M196,270 C226,320 262,368 316,398" fill="none" stroke="#c98a6c" stroke-width="4" stroke-linecap="round" opacity=".28"/>
-          <path d="M368,276 C360,290 352,304 348,318" fill="none" stroke="#c98a6c" stroke-width="2.4" stroke-linecap="round" opacity=".45"/>
-          <path d="M356,350 C354,358 356,364 360,370" fill="none" stroke="#c98a6c" stroke-width="2" opacity=".5"/>
-          <!-- orelha -->
-          <g class="orelha">
-            <path d="M180,150 C160,140 140,150 138,180 C136,210 142,240 156,256 C166,266 180,262 186,250 C190,240 186,232 192,222 C200,206 200,176 192,162 C188,155 184,152 180,150 Z" fill="#eab394"/>
-            <path d="M178,162 C162,156 150,166 150,184 C150,204 156,222 166,236" fill="none" stroke="#c98a6c" stroke-width="3" stroke-linecap="round"/>
-            <path d="M184,176 C172,172 166,184 170,200 C174,214 182,214 184,204" fill="#d9987a" opacity=".7"/>
-            <path d="M156,240 C160,252 170,258 178,254" fill="none" stroke="#d9987a" stroke-width="2" stroke-linecap="round"/>
+
+        <!-- ============ VISTA DE LONGE: o banheiro (de frente, do lado do espelho) ============ -->
+        <g id="cam-banheiro" class="camada">
+          <rect width="480" height="440" fill="url(#gl-azulejo)"/>
+          <rect width="480" height="440" fill="url(#gl-azulejos)"/>
+          <rect y="0" width="480" height="440" fill="#13304f" opacity=".03"/>
+          <!-- janela -->
+          <g>
+            <rect x="352" y="30" width="98" height="120" rx="6" fill="#fff" stroke="#c9d5e2" stroke-width="2"/>
+            <rect x="360" y="38" width="82" height="104" rx="3" fill="url(#gl-ceu)"/>
+            <path d="M372,72 c4,-10 18,-10 22,-2 c8,-4 18,2 16,10 h-40 c-6,0 -6,-8 2,-8 Z" fill="#fff" opacity=".9"/>
+            <path d="M401,38 V142 M360,90 H442" stroke="#fff" stroke-width="4"/>
+            <path d="M356,150 h106" stroke="#c9d5e2" stroke-width="5" stroke-linecap="round"/>
           </g>
-          <!-- cabelo -->
-          <path d="M30,230 C20,140 70,30 170,-10 L330,-10 C340,10 344,24 342,40 C320,30 290,34 266,46 C246,56 226,70 212,92 C206,120 204,140 206,160 C196,150 178,140 160,138 C140,140 124,152 118,174 C104,200 96,240 96,290 C70,280 40,262 30,230 Z" fill="url(#g-cabelo)"/>
-          <path d="M120,60 C160,30 220,16 280,18 M100,100 C150,60 210,46 262,46" fill="none" stroke="#7a5a48" stroke-width="2" opacity=".35" stroke-linecap="round"/>
-          <!-- nariz externo: ossos nasais, cartilagens, asa e columela -->
-          <path d="M342,158 C350,174 360,190 370,204" fill="none" stroke="#fff6ec" stroke-width="3" stroke-linecap="round" opacity=".55"/>
-          <path d="M378,218 C386,228 394,238 400,246" fill="none" stroke="#fff6ec" stroke-width="2.4" stroke-linecap="round" opacity=".5"/>
-          <path id="asa" d="M386,240 C374,244 366,256 368,268 C369,273 374,276 380,276 C388,276 396,273 400,268 C404,260 398,244 386,240 Z" fill="url(#g-asa)"/>
-          <path d="M388,241 C376,244 368,254 368,266 C368,272 372,275 376,276" fill="none" stroke="#b97456" stroke-width="2" stroke-linecap="round" opacity=".8"/>
-          <ellipse cx="385" cy="274.2" rx="7.5" ry="2.2" fill="#7b3d33" opacity=".85"/>
-          <path d="M392,272 C384,275 372,277 364,279" fill="none" stroke="#fff3e6" stroke-width="1.3" opacity=".6"/>
-          <circle cx="402" cy="252" r="3" fill="#fff6ec" opacity=".55"/>
-          <!-- filtro e lábios -->
-          <path d="M361,284 C359,292 360,298 363,302" fill="none" stroke="#c98a6c" stroke-width="1.4" opacity=".55"/>
-          <path id="labio-sup" d="M364,302 C367,307 371,310 372,313 C371,317 368,320 364,321 C361,317 360,310 364,302 Z" fill="url(#g-labio)"/>
-          <path id="labio-inf" d="M364,321 C368,324 371,328 370,334 C369,340 364,344 358,348 C357,338 359,328 364,321 Z" fill="url(#g-labio)"/>
-          <path id="boca-abertura" d="M359,321 Q366,321 371,321 Q366,321 359,321 Z" fill="#5e2129"/>
-          <path id="comissura" d="M364,321 Q355,322 347,324" fill="none" stroke="#8c4440" stroke-width="2.2" stroke-linecap="round"/>
-          <!-- olho -->
-          <path id="olho-branco" d="M306,151 Q316,146 327,150 Q316,154 306,151 Z" fill="#fbf7f3"/>
-          <g clip-path="url(#clip-olho)"><circle cx="321" cy="150.5" r="4.6" fill="#5a3b2a"/><circle cx="322" cy="150.5" r="2.1" fill="#1d120d"/><circle cx="323.4" cy="148.6" r="1.2" fill="#fff"/></g>
-          <path id="palpebra" d="M306,151 Q316,146 327,150" fill="none" stroke="#3a281f" stroke-width="2.6" stroke-linecap="round"/>
-          <path id="palpebra-inf" d="M308,152 Q317,155 326,151" fill="none" stroke="#c98a6c" stroke-width="1.3" stroke-linecap="round" opacity=".6"/>
-          <path id="ruga" d="M330,140 C333,145 334,150 333,155" fill="none" stroke="#c98a6c" stroke-width="1.6" stroke-linecap="round"/>
-          <path id="sobrancelha" d="M300,131 Q318,124 338,134" fill="none" stroke="#3a281f" stroke-width="5" stroke-linecap="round"/>
+          <!-- toalheiro e toalha -->
+          <g>
+            <path d="M22,128 H120" stroke="url(#gl-cromo)" stroke-width="5" stroke-linecap="round"/>
+            <circle cx="22" cy="128" r="5" fill="#9aa7b4"/><circle cx="120" cy="128" r="5" fill="#9aa7b4"/>
+            <path d="M38,126 H104 L106,240 C92,246 52,246 36,240 Z" fill="#ffd8a8"/>
+            <path d="M37,212 H105 M37,222 H105" stroke="#f0a530" stroke-width="4"/>
+            <path d="M38,126 H104 L104,140 H38 Z" fill="#000" opacity=".06"/>
+          </g>
+          <!-- Bia: tronco e braços (atrás da bancada) -->
+          <g id="ban-tronco">
+            <path d="M226,186 L254,186 L256,228 L224,228 Z" fill="url(#gl-pele)"/>
+            <path d="M226,214 C232,222 248,222 254,214 L260,222 C240,232 240,232 220,222 Z" fill="#000" opacity=".08"/>
+            <path d="M138,330 C140,266 162,236 204,226 L222,218 C232,228 248,228 258,218 L276,226 C318,236 340,266 342,330 Z" fill="url(#gl-camisa)"/>
+            <path d="M222,218 C232,232 248,232 258,218" fill="none" stroke="#1f625d" stroke-width="3" stroke-linecap="round"/>
+            <path d="M160,262 C150,280 156,300 170,306 M320,262 C330,280 324,300 310,306" fill="none" stroke="#1f625d" stroke-width="2.4" stroke-linecap="round" opacity=".6"/>
+          </g>
+          <!-- bancada e cuba -->
+          <g>
+            <path d="M96,288 L384,288 L480,400 L480,440 L0,440 L0,400 Z" fill="url(#gl-pedra)"/>
+            <path d="M96,288 L384,288" stroke="#cfc6b8" stroke-width="3"/>
+            <ellipse cx="240" cy="338" rx="94" ry="31" fill="#c3cfd8"/>
+            <ellipse cx="240" cy="336" rx="90" ry="28" fill="url(#gl-cuba)"/>
+            <ellipse cx="240" cy="342" rx="74" ry="20" fill="#d7e1e8"/>
+            <ellipse cx="240" cy="348" rx="7" ry="3.2" fill="#8d9aa6"/>
+            <!-- saboneteira -->
+            <ellipse cx="116" cy="352" rx="30" ry="9" fill="#cfe6e2" stroke="#9bc3bd" stroke-width="1.5"/>
+            <rect x="98" y="336" width="36" height="16" rx="8" fill="#ffd1e0" stroke="#e5a4bb" stroke-width="1.4"/>
+            <!-- copo de escovas -->
+            <rect x="380" y="306" width="24" height="32" rx="5" fill="#cfe6e2" stroke="#9bc3bd" stroke-width="1.4"/>
+            <path d="M386,306 L382,282 M396,306 L400,280" stroke="#2b9fe0" stroke-width="3" stroke-linecap="round"/>
+            <path d="M380,280 l4,-6 M398,276 l5,-4" stroke="#fff" stroke-width="3" stroke-linecap="round"/>
+          </g>
+          <!-- mãos apoiadas na bancada -->
+          <g fill="url(#gl-pele)" stroke="#c48565" stroke-width="1.2">
+            <path d="M160,292 C160,282 172,278 182,280 L196,284 C202,286 202,294 196,296 L170,300 C164,300 160,298 160,292 Z"/>
+            <path d="M320,292 C320,282 308,278 298,280 L284,284 C278,286 278,294 284,296 L310,300 C316,300 320,298 320,292 Z"/>
+          </g>
+          <!-- Bia: cabeça (a inclinação é feita pelo jogo) -->
+          <g id="ban-cabeca" transform="translate(240,150) scale(.6)"><use href="#bia-cabeca"/></g>
+          <!-- frasco que aparece na mão na fase 3 -->
+          <g id="ban-frasco" opacity="0" transform="translate(300,262) rotate(-20) scale(.34)"><use href="#frasco-lavagem"/></g>
+          <!-- torneira, em primeiro plano -->
+          <g>
+            <ellipse cx="240" cy="424" rx="22" ry="7" fill="#9aa7b4"/>
+            <rect x="229" y="378" width="22" height="48" rx="6" fill="url(#gl-cromo)"/>
+            <path d="M231,382 C231,356 249,356 249,382 Z" fill="url(#gl-cromo)"/>
+            <rect x="236" y="352" width="8" height="10" rx="3" fill="#8d9aa6"/>
+            <path d="M240,404 l30,-12" stroke="url(#gl-cromo)" stroke-width="7" stroke-linecap="round"/>
+          </g>
+
+          <!-- encarte: a mesma cena vista de lado (fase 2) -->
+          <g id="ban-encarte" opacity="0" transform="translate(84,94)">
+            <circle r="68" fill="#fff" stroke="#13304f" stroke-width="2"/>
+            <clipPath id="clip-encarte"><circle r="66"/></clipPath>
+            <g clip-path="url(#clip-encarte)">
+              <rect x="-70" y="-70" width="140" height="140" fill="#eaf3f6"/>
+              <path d="M-70,-30 H70 M-70,10 H70 M-30,-70 V70 M10,-70 V70" stroke="#d3e2e8" stroke-width="1"/>
+              <!-- pia vista de lado -->
+              <path d="M6,26 H70 V70 H6 Z" fill="#e7e1d7"/>
+              <path d="M14,26 C16,44 30,50 46,50 C60,50 66,40 68,26 Z" fill="#fff" stroke="#b9c7d2" stroke-width="1.5"/>
+              <path d="M2,24 H70" stroke="#cfc6b8" stroke-width="4" stroke-linecap="round"/>
+              <!-- faixa ideal -->
+              <path id="enc-faixa" d="M0,0" fill="#1f9d6b" opacity=".22"/>
+              <!-- pessoa de perfil olhando para a direita -->
+              <g id="enc-pessoa">
+                <path d="M-44,90 L-42,4 C-42,-6 -34,-10 -26,-10 L-14,-10 C-4,-10 0,-4 0,6 L-2,90 Z" fill="url(#gl-camisa)"/>
+                <path d="M-6,30 C4,34 12,30 14,24" fill="none" stroke="url(#gl-pele)" stroke-width="8" stroke-linecap="round"/>
+                <g id="enc-cabeca">
+                  <path d="M-26,-6 L-14,-6 L-12,-22 L-26,-22 Z" fill="url(#gl-pele)"/>
+                  <path d="M-36,-38 C-36,-58 -12,-62 -2,-50 C2,-46 2,-42 3,-40 L8,-34 L3,-32 C3,-26 0,-22 -6,-20 L-22,-18 C-32,-20 -36,-28 -36,-38 Z" fill="url(#gl-pele)"/>
+                  <path d="M-36,-36 C-40,-56 -20,-66 -4,-56 C-12,-54 -18,-48 -22,-40 C-26,-34 -32,-30 -36,-36 Z" fill="url(#gl-cabelo)"/>
+                  <circle cx="-34" cy="-58" r="8" fill="url(#gl-cabelo)"/>
+                  <circle cx="-6" cy="-40" r="1.8" fill="#3a241a"/>
+                  <path d="M-2,-26 L4,-26" stroke="#a54b4b" stroke-width="1.6" stroke-linecap="round"/>
+                </g>
+              </g>
+              <path id="enc-seta" d="M0,0" fill="none" stroke="#2b9fe0" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="4 3" opacity="0"/>
+            </g>
+            <text y="84" text-anchor="middle" class="rot">visto de lado</text>
+            <text id="enc-graus" x="40" y="-50" text-anchor="middle" class="rot rot-num">0°</text>
+          </g>
+
+          <!-- arco da inclinação lateral da cabeça (fase 2) -->
+          <g id="ban-arco" opacity="0">
+            <path id="arco-base" d="M0,0" fill="none" stroke="#13304f" stroke-width="1.6" stroke-dasharray="3 4" opacity=".55"/>
+            <path id="arco-faixa-e" d="M0,0" fill="none" stroke="#1f9d6b" stroke-width="9" stroke-linecap="round" opacity=".35"/>
+            <path id="arco-faixa-d" d="M0,0" fill="none" stroke="#1f9d6b" stroke-width="9" stroke-linecap="round" opacity=".35"/>
+            <line id="arco-agulha" x1="0" y1="0" x2="0" y2="0" stroke="#2b9fe0" stroke-width="2.4" stroke-linecap="round"/>
+            <circle id="arco-ponta" r="5" fill="#2b9fe0"/>
+            <text id="arco-graus" class="rot rot-num" text-anchor="middle" x="0" y="0">0°</text>
+          </g>
         </g>
 
-        
-<!-- ===== Corte sagital (janela tipo atlas) ===== -->
-        <g id="corte" class="corte">
-          <use href="#janela" fill="url(#g-fundo-corte)"/>
-          <g clip-path="url(#clip-janela)">
-            <!-- parede posterior da faringe -->
-            <path d="M200,190 C214,186 220,200 220,222 L222,360 L200,360 Z" fill="#d98593"/>
-            <path d="M219,226 L221,356" stroke="#f4b6bd" stroke-width="2" opacity=".6"/>
-            <!-- cavidade nasal (parede lateral) -->
-            <path d="M340,172 C356,192 372,214 384,238 C388,250 388,262 382,270 L360,272 C330,270 290,268 256,266 C252,240 250,210 254,184 C270,172 300,168 340,172 Z" fill="url(#g-cavidade)"/>
-            <!-- seio esfenoidal (sugestão) -->
-            <path d="M232,182 C240,172 256,170 262,178 C266,188 258,198 246,198 C236,198 230,192 232,182 Z" fill="#c77c8a" opacity=".55"/>
-            <!-- cornetos -->
-            <g id="cornetos" class="cornetos">
-              <path class="corneto" d="M304,188 C292,184 276,186 266,192 C262,196 264,202 270,202 C282,202 296,198 304,194 C308,192 308,189 304,188 Z"/>
-              <path class="meato" d="M268,205 C282,206 296,202 306,197"/>
-              <path class="corneto" d="M342,212 C326,203 296,203 272,211 C262,215 262,228 272,230 C296,233 324,229 338,224 C346,221 348,215 342,212 Z"/>
-              <path class="meato" d="M272,234 C296,237 326,233 342,226"/>
-              <path class="corneto" d="M366,246 C350,235 300,235 268,243 C257,246 255,258 266,262 C300,266 344,263 360,258 C369,255 370,249 366,246 Z"/>
-              <path class="meato" d="M266,265 C300,268 340,266 362,261"/>
-              <path class="brilho" d="M276,239 C300,236 330,236 356,241 M276,208 C296,205 320,205 336,209 M270,189 C282,186 294,186 302,188"/>
-            </g>
-            <!-- tuba auditiva e adenoide -->
-            <ellipse cx="244" cy="246" rx="6" ry="9" fill="#e7a1ab"/><ellipse cx="245.5" cy="247" rx="2.6" ry="5" fill="#8b3a4e"/>
-            <path id="adenoide" d="M222,188 C234,182 246,188 248,200 C250,212 242,222 230,224 C224,225 219,220 218,212 C217,202 216,192 222,188 Z" fill="url(#g-adenoide)"/>
-            <path d="M226,196 C232,194 238,198 240,204 M224,208 C230,207 236,210 238,214" fill="none" stroke="#f7c3c9" stroke-width="1.2" opacity=".7"/>
-            <!-- palato duro (osso), pré-maxila e dente -->
-            <path d="M352,270 C320,268 290,266 256,266 L252,275 C290,277 322,279 348,283 C352,280 354,276 352,270 Z" fill="url(#g-osso)"/>
-            <path d="M352,270 C320,268 290,266 256,266 L252,275 C290,277 322,279 348,283 C352,280 354,276 352,270 Z" fill="url(#p-osso)"/>
-            <path d="M352,270 C358,278 356,292 352,300 L342,302 C344,292 346,284 348,282 Z" fill="url(#g-osso)"/>
-            <path d="M343,298 C348,300 351,312 347,326 C343,327 338,317 338,304 Z" fill="#fbfaf5" stroke="#d9d2c0" stroke-width=".8"/>
-            <!-- palato mole e úvula -->
-            <path id="palato-mole" d="M258,265 C248,274 240,290 236,304 C234,313 226,313 226,304 C228,288 238,272 252,262 Z" fill="url(#g-palato-mole)"/>
-            <!-- língua -->
-            <path d="M340,322 C330,300 300,288 270,292 C250,296 238,312 236,330 L234,356 L344,356 Z" fill="url(#g-lingua)"/>
-            <path d="M330,306 C310,296 286,294 266,300" fill="none" stroke="#f6b9bf" stroke-width="2" opacity=".55" stroke-linecap="round"/>
-            
-            <!-- fluxo do soro (dentro do corte) -->
-            <g id="fluxo">
-              <use href="#c-volta" class="canal canal-volta"/>
-              <use href="#c-ida" class="canal"/><use href="#c-garganta" class="canal"/>
-              <use href="#c-ida" id="soro-ida" class="soro"/>
-              <use href="#c-garganta" id="soro-garganta" class="soro"/>
-              <use href="#c-volta" id="soro-volta" class="soro soro-volta"/>
-              <g id="muco"><ellipse class="muco" rx="7" ry="4.5"/><ellipse class="muco" rx="6" ry="4"/><ellipse class="muco" rx="8" ry="4.6"/><ellipse class="muco" rx="5" ry="3.4"/></g>
-              <g id="particulas"></g>
+        <!-- ============ VISTA DE PERTO: o rosto inclinado sobre a pia ============ -->
+        <g id="cam-perto" class="camada" opacity="0" style="visibility:hidden">
+          <rect width="480" height="440" fill="url(#gl-azulejo)"/>
+          <rect width="480" height="440" fill="url(#gl-azulejos)" opacity=".5"/>
+          <g opacity=".55" filter="url(#fl-borra)">
+            <rect x="372" y="10" width="98" height="120" rx="6" fill="#fff"/>
+            <rect x="380" y="18" width="82" height="104" fill="url(#gl-ceu)"/>
+            <path d="M20,110 H110 L112,230 H18 Z" fill="#ffd8a8"/>
+          </g>
+          <!-- pescoço e ombros -->
+          <path d="M204,300 L276,300 L286,440 L194,440 Z" fill="url(#gl-pele)"/>
+          <path d="M100,440 C110,404 150,384 196,378 C220,392 260,392 284,378 C330,384 370,404 380,440 Z" fill="url(#gl-camisa)"/>
+          <!-- cabeça: o jogo gira em torno do queixo -->
+          <g id="pt-cabeca" transform="translate(240,316) rotate(0) translate(0,-126) scale(1.4)"><use href="#bia-cabeca"/></g>
+          <!-- jato que sai pela outra narina -->
+          <path id="pt-jato" d="M0,0" fill="none" stroke="#7fd3ff" stroke-width="7" stroke-linecap="round" opacity="0"/>
+          <path id="pt-jato-brilho" d="M0,0" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-dasharray="3 12" opacity="0"/>
+          <g id="pt-gotas"></g>
+          <!-- frasco na mão -->
+          <g id="pt-frasco" opacity="0" transform="translate(0,0)">
+            <g id="pt-frasco-corpo"><use href="#frasco-lavagem"/></g>
+            <g fill="url(#gl-pele)" stroke="#c48565" stroke-width="1.4">
+              <rect x="-34" y="70" width="64" height="15" rx="7.5"/>
+              <rect x="-35" y="86" width="66" height="15" rx="7.5"/>
+              <rect x="-34" y="102" width="64" height="15" rx="7.5"/>
+              <rect x="-31" y="118" width="58" height="14" rx="7"/>
+              <path d="M30,74 C44,76 48,92 40,104 C36,110 30,108 28,102 Z"/>
             </g>
           </g>
-          <use href="#janela" fill="none" class="cav-borda"/>
-        </g>
-            <text id="rotulo-volta" class="rotulo-fluxo" x="300" y="226" text-anchor="middle">sai pelo outro lado</text>
-            <!-- frasco de soro (segue a cabeça) -->
-            <g id="frasco" transform="translate(392,282) rotate(28)">
-              <path d="M-3,0 L3,0 L5,14 L-5,14 Z" fill="#7fbfe6"/>
-              <g id="frasco-corpo"><path d="M-14,14 C-16,14 -18,16 -18,20 L-18,82 C-18,88 -14,92 -8,92 L8,92 C14,92 18,88 18,82 L18,20 C18,16 16,14 14,14 Z" fill="url(#g-frasco)" stroke="#7fb4d6" stroke-width="1.4"/>
-              <rect x="-12" y="36" width="24" height="30" rx="3" fill="#2b9fe0" opacity=".85"/><path d="M-6,51 h12 M0,45 v12" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/>
-              <path id="frasco-nivel" d="M-16,30 L16,30 L16,82 C16,87 13,90 8,90 L-8,90 C-13,90 -16,87 -16,82 Z" fill="#bfe9ff" opacity=".5"/></g>
-              <!-- mão (estilizada) -->
-              <path d="M-22,50 C-30,52 -32,64 -26,72 L-14,76 L-14,48 Z M22,50 C30,52 32,64 26,72 L14,76 L14,48 Z" fill="#eab394"/>
-            </g>
+          <!-- borda da cuba, em primeiro plano -->
+          <path d="M0,404 C120,380 360,380 480,404 L480,440 L0,440 Z" fill="url(#gl-cuba)"/>
+          <path d="M0,404 C120,380 360,380 480,404" fill="none" stroke="#c3d1da" stroke-width="3"/>
+          <g id="pt-respingo" opacity="0"><path d="M-10,0 l-6,-10 M0,-2 l0,-12 M10,0 l6,-10" stroke="#7fd3ff" stroke-width="3" stroke-linecap="round"/></g>
+          <!-- rótulos de perto -->
+          <g id="pt-rotulos" opacity="0">
+            <g id="pt-rot-entra"><rect x="-30" y="-11" width="60" height="22" rx="11" fill="#2b9fe0"/><text y="4.5" text-anchor="middle" class="rot-pill">entra</text></g>
+            <g id="pt-rot-sai"><rect x="-26" y="-11" width="52" height="22" rx="11" fill="#1f9d6b"/><text y="4.5" text-anchor="middle" class="rot-pill">sai</text></g>
           </g>
         </g>
-        <!-- pia -->
-        <g id="pia" aria-hidden="true">
-          <path d="M200,402 C200,392 250,386 340,386 C430,386 480,392 480,402 L470,440 L210,440 Z" fill="url(#g-pia)" stroke="#b7c6d4" stroke-width="1.5"/>
-          <ellipse cx="340" cy="398" rx="128" ry="12" fill="url(#g-pia-dentro)" stroke="#b7c6d4" stroke-width="1.2"/>
-          <ellipse cx="350" cy="401" rx="8" ry="2.4" fill="#8fa6bf"/>
-          <ellipse id="poca" cx="350" cy="400" rx="0" ry="0" fill="#bfe9ff" opacity=".7"/>
+
+        <!-- ============ POR DENTRO: a cabeça vista de cima, cortada na altura do nariz ============
+             Desenho simplificado (gerado por tools/gera_corte.py). Nariz (frente) embaixo, nuca em cima, orelhas dos lados.
+             Lado esquerdo da tela = lado direito da Bia. As duas cavidades se encontram atrás do septo, na rinofaringe,
+             onde fica a abertura da tuba auditiva, que leva à orelha média. -->
+        <g id="cam-corte" class="camada" opacity="0" style="visibility:hidden">
+          <rect width="480" height="440" fill="#eaf4fa"/>
+          <!-- cabeça cortada -->
+          <path d="M240,4 C150,4 66,28 36,88 C22,118 16,156 18,196 C20,240 32,284 62,320 C90,352 130,374 168,384 C178,388 182,398 186,408 C190,418 198,424 210,425 C222,426 232,428 240,428 C248,428 258,426 270,425 C282,424 290,418 294,408 C298,398 302,388 312,384 C350,374 390,352 418,320 C448,284 460,240 462,196 C464,156 458,118 444,88 C414,28 330,4 240,4 Z" fill="#f5d9c2"/>
+          <path d="M36,88 C66,28 150,4 240,4 C330,4 414,28 444,88" fill="none" stroke="#4a3426" stroke-width="16" stroke-linecap="round"/>
+          <path d="M240,4 C150,4 66,28 36,88 C22,118 16,156 18,196 C20,240 32,284 62,320 C90,352 130,374 168,384 C178,388 182,398 186,408 C190,418 198,424 210,425 C222,426 232,428 240,428 C248,428 258,426 270,425 C282,424 290,418 294,408 C298,398 302,388 312,384 C350,374 390,352 418,320 C448,284 460,240 462,196 C464,156 458,118 444,88 C414,28 330,4 240,4 Z" fill="none" stroke="#d99d7d" stroke-width="4" stroke-linejoin="round"/>
+          <!-- coluna (vértebra) -->
+          <path d="M240,40 C222,40 208,46 206,58 C204,70 212,78 222,82 C214,86 210,92 214,96 C222,100 258,100 266,96 C270,92 266,86 258,82 C268,78 276,70 274,58 C272,46 258,40 240,40 Z" fill="url(#gc-osso)" stroke="#cdb98f" stroke-width="2"/>
+          <ellipse cx="240" cy="58" rx="13" ry="10" fill="#f6e7b0" stroke="#d6c08a" stroke-width="1.5"/>
+          <circle cx="240" cy="84" r="7" fill="#efe2c6" stroke="#cdb98f" stroke-width="1.5"/>
+          <g id="cl-lado">
+            <!-- orelha (pavilhão), canal e orelha média -->
+            <path d="M22,104 C6,100 -4,118 -2,138 C0,158 8,170 20,168" fill="#f3cdb2" stroke="#c48565" stroke-width="3" stroke-linecap="round"/>
+            <path d="M14,116 C6,124 6,144 12,156" fill="none" stroke="#c48565" stroke-width="2" stroke-linecap="round"/>
+            <path d="M20,134 L50,130" stroke="#d99d7d" stroke-width="9" stroke-linecap="round"/>
+            <path d="M20,134 L50,130" stroke="#f0c2a6" stroke-width="5" stroke-linecap="round"/>
+            <ellipse cx="62" cy="128" rx="12" ry="10" fill="url(#gc-ar)" stroke="#e58f9b" stroke-width="3"/>
+            <path d="M51,122 L52,135" stroke="#b9c7d3" stroke-width="2.2" stroke-linecap="round"/>
+            <!-- tuba auditiva: liga a rinofaringe à orelha média -->
+            <path d="M190,151 C164,146 124,139 72,128" fill="none" stroke="#c76a7a" stroke-width="11" stroke-linecap="round"/>
+            <path d="M190,151 C164,146 124,139 72,128" fill="none" stroke="#f1a7b1" stroke-width="8" stroke-linecap="round"/>
+            <path d="M190,151 C164,146 124,139 72,128" fill="none" stroke="#3a2c44" stroke-width="3" stroke-linecap="round"/>
+            <!-- seio maxilar (seio da face) -->
+            <path d="M158,206 C140,198 106,200 88,214 C72,228 70,262 78,290 C88,318 118,332 148,324 C160,320 162,306 161,288 L159,222 C159,214 160,210 158,206 Z" fill="none" stroke="url(#gc-osso)" stroke-width="13" stroke-linejoin="round"/>
+            <path d="M158,206 C140,198 106,200 88,214 C72,228 70,262 78,290 C88,318 118,332 148,324 C160,320 162,306 161,288 L159,222 C159,214 160,210 158,206 Z" fill="url(#gc-seio)" stroke="url(#gc-mucosa)" stroke-width="6" stroke-linejoin="round"/>
+            <path d="M176,213 L160,211" stroke="#e58f9b" stroke-width="9" stroke-linecap="round"/>
+            <path d="M176,213 L158,211" stroke="#30253a" stroke-width="3.5" stroke-linecap="round"/>
+            <!-- parede de osso da cavidade -->
+            <path d="M228,98 C212,98 186,102 178,116 C172,128 171,148 176,160 C180,170 180,182 176,196 C170,222 168,262 170,300 C172,334 180,358 194,378 C203,392 207,408 210,427" fill="none" stroke="url(#gc-osso)" stroke-width="13" stroke-linejoin="round" stroke-linecap="butt"/>
+
+          </g>
+          <use href="#cl-lado" transform="translate(480,0) scale(-1,1)"/>
+          <!-- ar: rinofaringe e as duas cavidades -->
+          <path d="M240,98 C212,98 186,102 178,116 C172,128 171,148 176,160 C180,170 180,182 176,196 C170,222 168,262 170,300 C172,334 180,358 194,378 C203,392 207,408 210,427 C222,427 232,427 240,427 C248,427 258,427 270,427 C273,408 277,392 286,378 C300,358 308,334 310,300 C312,262 310,222 304,196 C300,182 300,170 304,160 C309,148 308,128 302,116 C294,102 268,98 240,98 Z" fill="url(#gc-ar)"/>
+          <!-- parede de trás da rinofaringe (adenoide) -->
+          <path d="M196,104 C216,112 264,112 284,104" fill="none" stroke="#e8a0aa" stroke-width="7" stroke-linecap="round"/>
+          <g id="cl-lado2">
+            <!-- mucosa da cavidade (só a parede de fora, sem traço no meio) -->
+            <path d="M228,98 C212,98 186,102 178,116 C172,128 171,148 176,160 C180,170 180,182 176,196 C170,222 168,262 170,300 C172,334 180,358 194,378 C203,392 207,408 210,427" fill="none" stroke="#e58f9b" stroke-width="6" stroke-linejoin="round" stroke-linecap="butt"/>
+            <!-- tórus tubário e abertura da tuba -->
+            <ellipse cx="180" cy="136" rx="8" ry="13" fill="url(#gc-mucosa)" stroke="#c76a7a" stroke-width="1.4"/>
+            <ellipse cx="188" cy="152" rx="6" ry="3.6" fill="#1e1626" stroke="#c76a7a" stroke-width="1.4" transform="rotate(-12 188 152)"/>
+            <!-- corneto inferior -->
+            <path d="M175,230 C188,228 203,242 207,264 C211,288 209,316 201,336 C195,350 185,356 176,350 C173,330 172,300 172,270 C172,250 173,238 175,230 Z" fill="#ec9fa9" stroke="#c76a7a" stroke-width="1.6"/>
+            <path d="M190,250 C196,276 196,310 190,334" fill="none" stroke="#f8c9cf" stroke-width="3" stroke-linecap="round" opacity=".85"/>
+
+          </g>
+          <use href="#cl-lado2" transform="translate(480,0) scale(-1,1)"/>
+          <!-- septo -->
+          <path d="M234,182 C234,172 246,172 246,182 L246,404 C246,414 248,420 250,428 L230,428 C232,420 234,414 234,404 Z" fill="url(#gc-mucosa)"/>
+          <path d="M237,186 C237,180 243,180 243,186 L243,400 L237,400 Z" fill="url(#gc-cartilagem)" opacity=".8"/>
+
+          <!-- lavagem -->
+          <path id="fluxo-ouvido" d="M214,168 C206,160 198,154 190,151 C164,146 124,139 72,128" fill="none" stroke="#2b9fe0" stroke-width="5" stroke-linecap="round" stroke-dasharray="7 5" opacity="0"/>
+          <path id="fluxo-rastro" d="M0,0" fill="none" stroke="#7fd3ff" stroke-width="13" stroke-linecap="round" stroke-linejoin="round" opacity=".6"/>
+          <path id="fluxo-movim" d="M0,0" fill="none" stroke="#fff" stroke-width="2.8" stroke-linecap="round" stroke-dasharray="2 11" opacity="0"/>
+          <g id="sujeiras">
+            <g id="suj-a" class="suj suj-polen"><circle r="3" cx="-3" cy="-4"/><circle r="2.6" cx="3" cy="-1"/><circle r="3" cx="-1" cy="4"/><circle r="2.2" cx="5" cy="6"/><circle r="2" cx="-6" cy="3"/></g>
+            <g id="suj-b" class="suj suj-muco"><path d="M-12,-2 C-12,-9 -4,-11 2,-8 C8,-12 15,-6 12,1 C14,7 6,10 0,7 C-6,10 -13,6 -12,-2 Z"/></g>
+            <g id="suj-c" class="suj suj-crosta"><path d="M-5,-10 L6,-8 L8,1 L4,10 L-6,9 L-8,0 Z"/><path d="M-2,-4 L3,4" stroke="#6e4a2e" stroke-width="1"/></g>
+            <g id="suj-d" class="suj suj-polen"><circle r="3" cx="-3" cy="-4"/><circle r="2.6" cx="3" cy="-1"/><circle r="3" cx="-1" cy="4"/><circle r="2.2" cx="4" cy="6"/></g>
+            <g id="suj-e" class="suj suj-muco"><path d="M-8,-2 C-8,-7 -2,-9 2,-6 C7,-8 10,-3 8,2 C9,6 4,8 0,6 C-5,8 -9,4 -8,-2 Z"/></g>
+            <g id="suj-f" class="suj suj-crosta"><path d="M-5,-8 L4,-8 L7,0 L2,8 L-6,6 L-7,-2 Z"/></g>
+            <g id="suj-g" class="suj suj-muco"><path d="M-9,-2 C-9,-8 -2,-10 3,-7 C8,-9 11,-3 8,2 C9,7 3,9 -1,6 C-6,8 -10,4 -9,-2 Z"/></g>
+          </g>
+          <g id="fluxo-gotas"></g>
+          <!-- bico do frasco (o jogo posiciona) -->
+          <path id="mira-zona" d="M0,0" fill="#1f9d6b" opacity="0"/>
+          <line id="mira-linha" x1="0" y1="0" x2="0" y2="0" stroke="#2b9fe0" stroke-width="2.4" stroke-dasharray="5 4" stroke-linecap="round" opacity="0"/>
+          <g id="bico" opacity="0">
+            <path d="M-3,-30 L3,-30 L9,6 L-9,6 Z" fill="#f4f8fb" stroke="#8ea2b3" stroke-width="1.4" stroke-linejoin="round"/>
+            <rect x="-13" y="6" width="26" height="14" rx="3" fill="#2b9fe0" stroke="#1f7fb8" stroke-width="1.2"/>
+            <path d="M-24,20 H24 V60 H-24 Z" fill="url(#gl-frasco)" stroke="#8ea2b3" stroke-width="1.4"/>
+          </g>
+
+          <!-- rótulos -->
+          <g id="corte-rotulos" class="rotulos">
+            <text x="240" y="30" text-anchor="middle" class="rot rot-m">nuca</text>
+            <text x="286" y="64" class="rot">coluna</text>
+            <text x="240" y="128" text-anchor="middle" class="rot rot-g rot-claro">rinofaringe</text>
+            <text x="240" y="142" text-anchor="middle" class="rot rot-claro">os dois lados se juntam</text>
+            <text x="124" y="122" text-anchor="middle" class="rot rot-m">tuba auditiva</text>
+            <text x="124" y="160" text-anchor="middle" class="rot">vai até o ouvido</text>
+            <text x="356" y="122" text-anchor="middle" class="rot rot-m">tuba auditiva</text>
+            <text x="58" y="108" text-anchor="middle" class="rot">ouvido</text>
+            <text x="422" y="108" text-anchor="middle" class="rot">ouvido</text>
+            <text x="118" y="258" text-anchor="middle" class="rot rot-m rot-claro">seio</text>
+            <text x="118" y="273" text-anchor="middle" class="rot rot-m rot-claro">da face</text>
+            <text x="362" y="258" text-anchor="middle" class="rot rot-m rot-claro">seio</text>
+            <text x="362" y="273" text-anchor="middle" class="rot rot-m rot-claro">da face</text>
+            <path class="rot-linha" d="M166,360 L188,334"/>
+            <text x="156" y="374" text-anchor="middle" class="rot rot-m">corneto</text>
+            <path class="rot-linha" d="M314,360 L292,334"/>
+            <text x="324" y="374" text-anchor="middle" class="rot rot-m">corneto</text>
+            <text transform="translate(240.5,372) rotate(-90)" text-anchor="middle" class="rot rot-septo">septo</text>
+          </g>
+          <g id="corte-placa" transform="translate(10,10)">
+            <rect width="132" height="40" rx="10" fill="#fff" stroke="#c9d5e2" stroke-width="1.4" opacity=".95"/>
+            <g transform="translate(22,20)">
+              <ellipse rx="12" ry="14" fill="#f3cdb2" stroke="#c48565" stroke-width="1.2"/>
+              <path d="M-3,13 L0,19 L3,13" fill="#f3cdb2" stroke="#c48565" stroke-width="1.2"/>
+              <path d="M-15,4 H15" stroke="#2b9fe0" stroke-width="2" stroke-dasharray="3 2"/>
+            </g>
+            <text x="42" y="18" class="rot rot-placa">vista de cima,</text>
+            <text x="42" y="31" class="rot rot-placa">por dentro</text>
+          </g>
+          <g id="corte-entra" opacity="0"><rect x="-28" y="-11" width="56" height="22" rx="11" fill="#2b9fe0"/><text y="4.5" text-anchor="middle" class="rot-pill" style="font-size:12px">entra</text></g>
+          <g id="corte-sai" opacity="0"><rect x="-24" y="-11" width="48" height="22" rx="11" fill="#1f9d6b"/><text y="4.5" text-anchor="middle" class="rot-pill" style="font-size:12px">sai</text></g>
+          <!-- força do aperto: mostrador grande -->
+          <g id="forca" opacity="0">
+            <rect id="forca-placa" x="6" y="330" width="128" height="122" rx="16" fill="#fff" fill-opacity=".95" stroke="#c9d5e2" stroke-width="3"/>
+            <path d="M28.0,402.0 A42,42 0 0 1 40.3,372.3" fill="none" stroke="#9fb3c4" stroke-width="14"/><path d="M40.3,372.3 A42,42 0 0 1 89.1,364.6" fill="none" stroke="#1f9d6b" stroke-width="14"/><path d="M89.1,364.6 A42,42 0 0 1 102.4,375.2" fill="none" stroke="#f0a530" stroke-width="14"/><path d="M102.4,375.2 A42,42 0 0 1 112.0,402.0" fill="none" stroke="#d9534f" stroke-width="14"/>
+            <text x="70" y="346" text-anchor="middle" style="font-family:Inter,system-ui,sans-serif;font-weight:800;font-size:10.5px;fill:#4a5b6e;letter-spacing:.08em">FORÇA DO APERTO</text>
+            <g id="forca-agulha" transform="rotate(0 70 402)"><path d="M70,398 L30,402 L70,406 Z" fill="#13304f"/></g>
+            <circle cx="70" cy="402" r="5.5" fill="#13304f"/>
+            <text id="forca-txt" x="70" y="428" text-anchor="middle" style="font-family:Inter,system-ui,sans-serif;font-weight:800;font-size:15px;fill:#4a5b6e">APERTE</text>
+          </g>
+          <g id="orelha-alerta" opacity="0">
+            <circle r="22" fill="#fff" stroke="#d9534f" stroke-width="3"/>
+            <path d="M-5,-12 C7,-14 14,-5 12,5 C10,12 3,12 3,17 C3,21 -5,21 -7,17" fill="none" stroke="#c48565" stroke-width="3" stroke-linecap="round"/>
+            <text x="16" y="-12" class="rot" style="fill:#d9534f;font-size:16px">!</text>
+          </g>
         </g>
-        <g id="gotas" aria-hidden="true"></g>
-        <g id="ar" class="ar" aria-hidden="true"></g>
-        <g id="legendas" class="legendas" aria-hidden="true">
-          <g><path d="M226,224 L120,150"/><text x="60" y="142">Nasofaringe</text></g>
-          <g><path d="M250,232 L190,96"/><text x="150" y="88">Cornetos</text></g>
-          <g><path d="M186,290 L90,330"/><text x="24" y="346">Garganta</text></g>
+
+        <g id="fx" aria-hidden="true"></g>
+        <g id="gesto" class="gesto" opacity="0" aria-hidden="true">
+          <path id="gesto-seta" d="M0,0" fill="none" stroke="#2b9fe0" stroke-width="5" stroke-linecap="round" stroke-dasharray="1 10"/>
+          <path id="gesto-ponta" d="M0,0" fill="#2b9fe0"/>
+          <g id="gesto-rot"><rect id="gesto-caixa" x="-80" y="-14" width="160" height="28" rx="14" fill="#2b9fe0" stroke="#fff" stroke-width="2"/><text id="gesto-txt" y="5" text-anchor="middle" class="rot-pill" style="font-size:13.5px"></text></g>
         </g>
-        <g id="fx"></g>
+        <g id="fantasma" class="fantasma" opacity="0" aria-hidden="true">
+          <circle class="onda" r="16"/>
+          <path class="dedo" d="M0,-2 C4,-2 6,1 6,5 L6,20 C7,17 13,17 14,21 C15,18 21,18 22,23 C23,21 29,21 29,26 L29,40 C29,52 21,58 11,58 L4,58 C-4,58 -9,53 -13,46 L-21,32 C-24,27 -19,22 -14,26 L-6,33 L-6,5 C-6,1 -4,-2 0,-2 Z"/>
+        </g>
       </svg>
-      <div class="balao balao-html" id="balao" aria-hidden="true"><span id="balao-txt">Nariz entupido…</span></div>
-      <canvas class="confete" id="confete" aria-hidden="true"></canvas>
-      <div class="tcharam" id="tcharam" aria-hidden="true"><strong>Prontinho</strong><span>Nariz lavado, ar passando</span></div>
-      <button type="button" class="btn-legendas" id="btn-legendas" aria-pressed="false">Legendas</button>
 
+      <div class="fala" id="fala" aria-hidden="true"><span id="fala-txt"></span></div>
+
+      <div class="ideia" id="ideia" hidden>
+        <span class="ideia-n" id="ideia-n">Item 1 de 8</span>
+        <strong id="ideia-txt"></strong>
+      </div>
+
+      <div class="hud" id="hud" hidden>
+        <div class="hud-linha"><span>Força</span><div class="ritmo-trilho pressao" aria-hidden="true"><i class="z-fraca"></i><i class="z-suave"></i><i class="z-atencao"></i><i class="z-forte"></i><b id="ritmo-agulha"></b></div><em id="ritmo-txt"></em></div>
+        <div class="hud-linha"><span>Limpo</span><div class="trilho" role="progressbar" aria-label="Quanto do lado já foi lavado" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="limpo-barra"><i id="limpo-i"></i></div><em id="limpo-txt">0%</em></div>
+      </div>
+
+      <canvas id="confete" class="confete" aria-hidden="true"></canvas>
+
+      <!-- tela inicial -->
       <div class="sobreposto inicio" id="tela-inicio">
         <div class="cartao">
-          <p class="jogo-sobre">4 passos · 1 minuto</p>
-          <h2>Lavar o nariz do jeito certo</h2>
-          <p>O nariz está entupido de secreção e o médico orientou <strong>lavagem com soro</strong>. Primeiro, veja o erro mais comum; depois, faça a técnica certa.</p>
+          <p class="jogo-sobre">3 passos · cerca de 3 minutos</p>
+          <h2>Lavagem nasal com soro</h2>
+          <p>A <strong>Bia</strong>, de 28 anos, tem rinite e o otorrino indicou lavar o nariz com soro. Feita do jeito certo, a lavagem é simples, segura e alivia bastante. Vamos ajudar?</p>
           <button type="button" class="btn btn-primario" id="btn-comecar">Começar</button>
+          <p class="recorde" id="recorde-inicio" hidden></p>
+          <ul class="como" aria-label="Como jogar">
+            <li><b>1</b>Posição: arraste para inclinar o corpo e virar a cabeça.</li>
+            <li><b>2</b>Lavar: segure para apertar o frasco com suavidade e veja por dentro o caminho do soro.</li>
+            <li><b>3</b>Depois: os cuidados para terminar.</li>
+          </ul>
           <p class="nota">Ilustração lúdica e simplificada, com finalidade educativa.</p>
         </div>
       </div>
     </div>
-
-    <section class="painel" aria-label="Controles do jogo">
-      <ol class="passos" aria-label="Etapas">
-        <li data-passo="1"><span>1</span>O erro comum</li>
-        <li data-passo="2"><span>2</span>Inclinar</li>
-        <li data-passo="3"><span>3</span>Apertar</li>
-        <li data-passo="4"><span>4</span>Respirar</li>
-      </ol>
+    <div class="legenda" id="legenda">
       <div class="dica" id="dica" aria-live="polite" aria-atomic="true">
         <strong id="dica-titulo">Pronto para começar?</strong>
         <span id="dica-texto">Toque em “Começar”.</span>
       </div>
-      <div class="ferramentas" role="group" aria-label="Ações">
+
+      <div class="ferramentas" id="ferramentas" data-n="3" data-v="0" hidden role="group" aria-label="Respostas e ações">
+        <button type="button" class="ferramenta" id="b1" disabled><span class="ico"></span><span class="rot-b">Pela boca</span></button>
+        <button type="button" class="ferramenta" id="b2" disabled><span class="ico"></span><span class="rot-b">Fungando</span></button>
+        <button type="button" class="ferramenta" id="b3" hidden disabled><span class="ico"></span><span class="rot-b">Conversando</span></button>
         <button type="button" class="ferramenta acao" id="btn-acao" disabled>
           <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M14 10l22 14-22 14z" fill="currentColor"/></svg>
-          <span id="btn-acao-txt">Fazer o passo</span>
+          <span id="btn-acao-txt">Segure para apertar</span>
         </button>
       </div>
-      <div class="medidor medidor-forca" id="medidor-forca" hidden>
-        <div class="medidor-rotulo"><span id="forca-rotulo">Pressão no frasco</span><span id="forca-txt">0%</span></div>
-        <div class="trilho faixa" role="progressbar" aria-label="Pressão no frasco" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="forca-barra"><i id="forca-i"></i></div>
+
+      <div class="medidor">
+        <div class="medidor-rotulo"><span id="med-rot">Inclinação do corpo</span><span id="med-val">0°</span></div>
+        <div class="trilho"><i id="med-i"></i></div>
       </div>
-      <div class="medidor medidor-ar">
-        <div class="medidor-rotulo"><span>Nariz</span><span id="ar-txt">Entupido</span></div>
-        <div class="trilho ar-trilho"><i id="ar-i"></i></div>
-      </div>
-      <p class="aviso">Ilustração lúdica e simplificada. Use o soro como o seu médico orientar; não substitui a consulta médica.</p>
+
+    </div>
+    </div>
+
+    <!-- ===================== PAINEL ===================== -->
+    <section class="painel" aria-label="Controles do jogo">
+
+      <p class="teclas" id="teclas-desc">Teclado: 1, 2 e 3 respondem. Na cena (Tab até ela), as setas inclinam o corpo e viram a cabeça, e segurar Espaço aperta o frasco.</p>
+      <p class="aviso">Ilustração lúdica e simplificada; não substitui a avaliação do otorrino. Quando e quantas vezes lavar, quem orienta é o seu otorrino.</p>
     </section>
   </div>
 
+  <p class="so-leitor" id="anuncio" aria-live="assertive"></p>
+
+  <!-- tela final -->
   <div class="sobreposto final" id="tela-final" hidden>
     <div class="cartao cartao-final" role="dialog" aria-modal="false" aria-labelledby="final-titulo" tabindex="-1">
-      <p class="jogo-sobre">Missão cumprida</p>
-      <h2 id="final-titulo">Lavagem nasal: dicas da técnica</h2>
-      <p><strong>Cabeça inclinada para a frente</strong>, sobre a pia, levemente virada para o lado; <strong>boca aberta</strong>, respirando pela boca. Aplique o soro na narina de cima com <strong>pressão contínua e suave</strong>: ele percorre o nariz e sai pela outra narina, levando a secreção.</p>
-      <p>Com a cabeça para trás, o soro tende a descer para a garganta e provocar tosse ou engasgo.</p>
-      <p>Use o soro, o volume e a frequência que <strong>o seu médico orientar</strong>. Mantenha o frasco limpo e seco entre os usos e troque-o periodicamente. Se preparar a solução em casa, use <strong>água filtrada ou fervida</strong> (já fria) e siga a receita indicada.</p>
-      <p>Procure avaliação se houver dor no ouvido, sangramento, febre ou sintomas que não melhoram.</p>
-      <p><strong>Procure avaliação do otorrino:</strong> é ele quem examina o seu caso e define a conduta.</p>
-      <p class="nota">Este jogo é uma ilustração lúdica e simplificada, com finalidade educativa. Não substitui a consulta médica.</p>
+      <p class="jogo-sobre">Fim da missão</p>
+      <h2 id="final-titulo">Lavagem feita</h2>
+      <ul class="placar" aria-label="Sua pontuação">
+        <li><span>Posição</span><span class="estrelas" data-k="pos" role="img" aria-label=""><i></i><i></i><i></i></span></li>
+        <li><span>Lavar</span><span class="estrelas" data-k="lav" role="img" aria-label=""><i></i><i></i><i></i></span></li>
+        <li><span>Depois</span><span class="estrelas" data-k="dep" role="img" aria-label=""><i></i><i></i><i></i></span></li>
+      </ul>
+      <p class="tempo" id="final-tempo"></p>
+
+      <section class="quiz" aria-labelledby="quiz-titulo">
+        <h3 id="quiz-titulo">Verdadeiro ou falso?</h3>
+        <ol>
+          <li data-certa="f">
+            <p>Para lavar o nariz, o certo é inclinar a cabeça para trás.</p>
+            <div class="quiz-botoes"><button type="button" data-r="v">Verdadeiro</button><button type="button" data-r="f">Falso</button></div>
+            <p class="quiz-exp" hidden>Com a cabeça para trás, o soro desce pela garganta e faz engasgar. O certo é inclinar o corpo para a frente, sobre a pia, com a cabeça de lado.</p>
+          </li>
+          <li data-certa="v">
+            <p>O soro que entra por uma narina pode sair pela outra.</p>
+            <div class="quiz-botoes"><button type="button" data-r="v">Verdadeiro</button><button type="button" data-r="f">Falso</button></div>
+            <p class="quiz-exp" hidden>Os dois lados do nariz se encontram lá atrás, na rinofaringe, por trás do septo. Por isso o soro faz a curva e sai pela outra narina.</p>
+          </li>
+          <li data-certa="f">
+            <p>Quanto mais forte apertar o frasco, melhor a limpeza.</p>
+            <div class="quiz-botoes"><button type="button" data-r="v">Verdadeiro</button><button type="button" data-r="f">Falso</button></div>
+            <p class="quiz-exp" hidden>Pressão alta não limpa mais e pode levar soro para o ouvido pela tuba auditiva, com dor ou otite. Aperte com suavidade, num fluxo contínuo.</p>
+          </li>
+          <li data-certa="v">
+            <p>Se o otorrino passou spray nasal de corticoide, ele vai depois da lavagem.</p>
+            <div class="quiz-botoes"><button type="button" data-r="v">Verdadeiro</button><button type="button" data-r="f">Falso</button></div>
+            <p class="quiz-exp" hidden>Primeiro a lavagem tira a secreção; depois o remédio encontra o nariz limpo. Se lavar logo após o spray, ele sai junto com o soro.</p>
+          </li>
+        </ol>
+        <p class="quiz-total" id="quiz-total" aria-live="polite"></p>
+      </section>
+
+      <h3>Passo a passo</h3>
+      <ol class="lista lista-num">
+        <li>Lave e seque as mãos. Use o soro indicado pelo seu otorrino, em temperatura ambiente ou levemente morno.</li>
+        <li>Incline o corpo para a frente sobre a pia e vire a cabeça de lado, com testa e queixo na mesma altura. Não jogue a cabeça para trás.</li>
+        <li>Respire pela boca, de boca aberta. Não fale nem engula durante o jato.</li>
+        <li>Encoste o bico na narina de cima, apontando para trás. Não mire diretamente no septo, a parede do meio do nariz.</li>
+        <li>Aperte com suavidade, num fluxo contínuo. O soro sai pela outra narina. No frasco de 240 mL, cerca de metade vai para cada lado.</li>
+        <li>Vire a cabeça para o outro lado e repita. No fim, assoe de leve. Lave o frasco e deixe secar aberto.</li>
+      </ol>
+      <h3>Erros comuns</h3>
+      <ul class="lista">
+        <li>Jogar a cabeça para trás: o soro desce pela garganta.</li>
+        <li>Apertar com força: o soro pode ir para o ouvido.</li>
+        <li>Mirar diretamente no septo: incomoda e lava menos.</li>
+        <li>Fungar, falar ou engolir durante o jato.</li>
+        <li>Usar soro gelado, direto da geladeira.</li>
+        <li>Guardar sobra de soro dentro do frasco.</li>
+        <li>Assoar com força logo depois.</li>
+      </ul>
+      <h3>Soro e frasco</h3>
+      <ul class="lista">
+        <li><strong>Soro:</strong> use o soro ou a solução que o seu otorrino indicou. Mantenha tampado e use em temperatura ambiente ou levemente morno.</li>
+        <li><strong>Frasco:</strong> depois de cada uso, lave com água e sabão, enxágue e deixe secar aberto. Troque a cada 3 meses, ou antes se rachar ou manchar. Cada pessoa tem o seu.</li>
+      </ul>
+      <h3>Quando a lavagem ajuda</h3>
+      <ul class="lista">
+        <li><strong>Rinite alérgica:</strong> tira pólen, poeira e secreção e alivia os sintomas.</li>
+        <li><strong>Resfriado e sinusite:</strong> ajuda a soltar e eliminar a secreção.</li>
+        <li><strong>Rinossinusite crônica:</strong> como parte do tratamento indicado pelo otorrino.</li>
+        <li><strong>Depois de cirurgia do nariz ou dos seios da face:</strong> remove crostas, conforme a orientação do otorrino.</li>
+      </ul>
+      <h3>Crianças</h3>
+      <p>A lavagem também é usada em crianças, com volume e jeito adequados à idade. Pergunte ao otorrino. Criança maior pode ficar sentada ou em pé, inclinada para a frente. Em bebês, os volumes são pequenos. Nunca force.</p>
+      <div class="alerta-caixa">
+        <h3>Converse com o otorrino antes de lavar, se houver</h3>
+        <ul class="lista">
+          <li>Dor ou pressão no ouvido, ou otite.</li>
+          <li>Cirurgia recente de ouvido ou dos seios da face.</li>
+          <li>Suspeita de objeto dentro do nariz.</li>
+          <li>Imunidade baixa.</li>
+          <li>Nariz totalmente entupido, sem passagem de ar.</li>
+        </ul>
+        <h3>Procure o otorrino se aparecer</h3>
+        <ul class="lista">
+          <li>Sangramento pelo nariz, febre, dor no rosto ou dor de cabeça forte.</li>
+          <li>Dor ou sensação de água no ouvido depois da lavagem.</li>
+        </ul>
+        <p><strong>Em qualquer dúvida, procure a avaliação do otorrino: a conduta é sempre dele.</strong></p>
+      </div>
+      <p class="fontes"><strong>Fontes:</strong> Sociedade Brasileira de Pediatria, Guia Prático de Atualização nº 120 (2023): Lavagem nasal; Cleveland Clinic: Nasal irrigation; MedlinePlus: Nasal wash; UCSF Otolaryngology: How to perform saline rinses; Children’s Minnesota: Nasal saline rinse; Diretriz coreana de irrigação nasal na rinossinusite crônica (Clin Exp Otorhinolaryngol, 2022).</p>
+      <p class="nota">Este jogo é uma ilustração lúdica e simplificada, com finalidade educativa. Não substitui a avaliação do otorrino.</p>
       <div class="final-botoes">
         <a class="btn btn-primario" id="btn-agendar" href="https://agendarconsulta.com/perfil/dr-crysthian-de-brida-vieira-1757166921" target="_blank" rel="noopener">Agendar avaliação</a>
         <button type="button" class="btn btn-secundario" id="btn-denovo">Jogar de novo</button>
@@ -266,9 +880,1101 @@
     </div>
   </div>
 </main>
-<label class="haptico" aria-hidden="true"><input type="checkbox" switch tabindex="-1" id="haptico"></label>
-<script src="js/sons-base.js"></script>
-<script src="js/nucleo.js"></script>
-<script src="js/jogo.js"></script>
+<noscript><p style="text-align:center">Este jogo precisa de JavaScript ativado.</p></noscript>
+<script>
+/* Missão soro — Dr. Crysthian de Brida Vieira (Otorrino).
+   Sem bibliotecas externas: desenho em SVG, sons com Web Audio, confete em canvas.
+   Estados: inicio → posicao → lavar → fim
+   A "câmera" é o viewBox do SVG. Vistas: banheiro (de longe), rosto de perto e o nariz por dentro, visto de cima. */
+(function () {
+  "use strict";
+  var $ = function (s) { return document.querySelector(s); };
+  var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+  var params = new URLSearchParams(location.search);
+  var raiz = document.documentElement;
+  if (params.get("tema") === "escuro" || params.get("tema") === "claro") raiz.setAttribute("data-tema", params.get("tema"));
+  if (params.get("embed") === "1") raiz.classList.add("embed");
+  if (params.get("movimento") === "reduzido") raiz.classList.add("mov-reduzido");
+  function sincTema() {
+    if (params.get("tema")) return;
+    var t = raiz.getAttribute("data-theme");
+    if (t === "dark") raiz.setAttribute("data-tema", "escuro"); else if (t === "light") raiz.setAttribute("data-tema", "claro"); else raiz.removeAttribute("data-tema");
+  }
+  sincTema(); if (window.MutationObserver) new MutationObserver(sincTema).observe(raiz, { attributes: true, attributeFilter: ["data-theme"] });
+  var mmReduz = window.matchMedia ? matchMedia("(prefers-reduced-motion: reduce)") : { matches: false };
+  var reduz = function () { return mmReduz.matches || params.get("movimento") === "reduzido"; };
+
+  var jogo = $("#jogo"), cena = $("#cena"), svg = $("#svg");
+  var NS = "http://www.w3.org/2000/svg";
+  var el = {
+    dica: $("#dica"), dicaT: $("#dica-titulo"), dicaX: $("#dica-texto"), anuncio: $("#anuncio"),
+    b1: $("#b1"), b2: $("#b2"), b3: $("#b3"), acao: $("#btn-acao"), acaoTxt: $("#btn-acao-txt"), ferr: $("#ferramentas"),
+    som: $("#btn-som"), reiniciar: $("#btn-reiniciar"), comecar: $("#btn-comecar"), denovo: $("#btn-denovo"),
+    inicio: $("#tela-inicio"), final: $("#tela-final"), recordeInicio: $("#recorde-inicio"),
+    fala: $("#fala"), falaTxt: $("#fala-txt"), ideia: $("#ideia"), ideiaN: $("#ideia-n"), ideiaTxt: $("#ideia-txt"),
+    hud: $("#hud"), agulha: $("#ritmo-agulha"), ritmoTxt: $("#ritmo-txt"), limpoI: $("#limpo-i"), limpoTxt: $("#limpo-txt"), limpoBarra: $("#limpo-barra"),
+    medRot: $("#med-rot"), medVal: $("#med-val"), medI: $("#med-i"),
+    fx: $("#fx"), fantasma: $("#fantasma"), forca: $("#forca"), forcaAgulha: $("#forca-agulha"), forcaTxt: $("#forca-txt"), forcaPlaca: $("#forca-placa"), gesto: $("#gesto"), gestoSeta: $("#gesto-seta"), gestoPonta: $("#gesto-ponta"), gestoRot: $("#gesto-rot"), gestoCaixa: $("#gesto-caixa"), gestoTxt: $("#gesto-txt"), confete: $("#confete"),
+    finalTitulo: $("#final-titulo"), finalTempo: $("#final-tempo"), quizTotal: $("#quiz-total"),
+    camBan: $("#cam-banheiro"), camPerto: $("#cam-perto"), camCorte: $("#cam-corte"),
+    banCabeca: $("#ban-cabeca"), banFrasco: $("#ban-frasco"), encarte: $("#ban-encarte"), encPessoa: $("#enc-pessoa"), encCabeca: $("#enc-cabeca"),
+    encFaixa: $("#enc-faixa"), encSeta: $("#enc-seta"), encGraus: $("#enc-graus"),
+    arco: $("#ban-arco"), arcoBase: $("#arco-base"), arcoE: $("#arco-faixa-e"), arcoD: $("#arco-faixa-d"), arcoAgulha: $("#arco-agulha"), arcoPonta: $("#arco-ponta"), arcoGraus: $("#arco-graus"),
+    ptCabeca: $("#pt-cabeca"), ptJato: $("#pt-jato"), ptJatoB: $("#pt-jato-brilho"), ptGotas: $("#pt-gotas"), ptFrasco: $("#pt-frasco"),
+    ptRespingo: $("#pt-respingo"), ptRotulos: $("#pt-rotulos"), ptRotEntra: $("#pt-rot-entra"), ptRotSai: $("#pt-rot-sai"),
+    fluxoOuvido: $("#fluxo-ouvido"), rastro: $("#fluxo-rastro"), movim: $("#fluxo-movim"), gotas: $("#fluxo-gotas"),
+    miraZona: $("#mira-zona"), miraLinha: $("#mira-linha"), bico: $("#bico"), corteRot: $("#corte-rotulos"), placa: $("#corte-placa"),
+    corteEntra: $("#corte-entra"), corteSai: $("#corte-sai"), orelha: $("#orelha-alerta")
+  };
+
+  /* ---------------- geometria e utilidades ---------------- */
+  var FULL = { x: 0, y: 0, w: 480 };
+  var dist = function (a, b) { return Math.hypot(a.x - b.x, a.y - b.y); };
+  var clamp = function (v, a, b) { return Math.max(a, Math.min(b, v)); };
+  var easeOut = function (t) { return 1 - Math.pow(1 - t, 3); };
+  var easeInOut = function (t) { return t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; };
+  var linear = function (t) { return t; };
+  var f1 = function (v) { return (+v).toFixed(1); };
+  var RAD = Math.PI / 180;
+  function rot(p, a) { var c = Math.cos(a * RAD), s = Math.sin(a * RAD); return { x: p.x * c - p.y * s, y: p.x * s + p.y * c }; }
+  function svgPt(e) {
+    var m = svg.getScreenCTM && svg.getScreenCTM(); if (!m) return { x: 240, y: 220 };
+    var p = svg.createSVGPoint(); p.x = e.clientX; p.y = e.clientY; return p.matrixTransform(m.inverse());
+  }
+
+  var gen = 0;
+  function anima(dur, fn, fim) {
+    var g = gen, t0 = performance.now();
+    (function passo(now) {
+      if (g !== gen) return;
+      var t = dur <= 1 ? 1 : clamp((now - t0) / dur, 0, 1); fn(t);
+      if (t < 1) requestAnimationFrame(passo); else if (fim) fim();
+    })(t0);
+  }
+  function depois(ms, fn) { var g = gen; return setTimeout(function () { if (g === gen) fn(); }, ms); }
+  function D(ms) { return reduz() ? Math.min(ms, 120) : ms; }
+
+  function compr(pts) { var L = 0; for (var i = 1; i < pts.length; i++) L += dist(pts[i - 1], pts[i]); return L; }
+  function ptEm(pts, s) {
+    if (s <= 0) return { x: pts[0].x, y: pts[0].y };
+    for (var i = 1; i < pts.length; i++) {
+      var d = dist(pts[i - 1], pts[i]);
+      if (s <= d) { var t = d ? s / d : 0; return { x: pts[i - 1].x + (pts[i].x - pts[i - 1].x) * t, y: pts[i - 1].y + (pts[i].y - pts[i - 1].y) * t }; }
+      s -= d;
+    }
+    var u = pts[pts.length - 1]; return { x: u.x, y: u.y };
+  }
+  function projeta(pts, p) {
+    var L = compr(pts), melhor = null;
+    for (var s = 0; s <= L; s += .5) { var q = ptEm(pts, s), d = dist(p, q); if (!melhor || d < melhor.d) melhor = { s: s, d: d }; }
+    return melhor;
+  }
+  function trecho(pts, s0, s1) { // pontos do caminho entre as distâncias s0 e s1
+    var r = [ptEm(pts, s0)], acc = 0;
+    for (var i = 1; i < pts.length; i++) { acc += dist(pts[i - 1], pts[i]); if (acc > s0 && acc < s1) r.push(pts[i]); }
+    r.push(ptEm(pts, s1)); return r;
+  }
+  function caminhoD(pts) { return pts.map(function (p, i) { return (i ? "L" : "M") + f1(p.x) + "," + f1(p.y); }).join(" "); }
+  function suave(pts) { // curva suave (Catmull-Rom) por uma lista de pontos
+    if (pts.length < 3) return caminhoD(pts);
+    var d = "M" + f1(pts[0].x) + "," + f1(pts[0].y);
+    for (var i = 0; i < pts.length - 1; i++) {
+      var p0 = pts[i - 1] || pts[i], p1 = pts[i], p2 = pts[i + 1], p3 = pts[i + 2] || p2;
+      d += " C" + f1(p1.x + (p2.x - p0.x) / 6) + "," + f1(p1.y + (p2.y - p0.y) / 6) + " " + f1(p2.x - (p3.x - p1.x) / 6) + "," + f1(p2.y - (p3.y - p1.y) / 6) + " " + f1(p2.x) + "," + f1(p2.y);
+    }
+    return d;
+  }
+  function arcoD(c, r, a0, a1) { // ângulos medidos a partir da vertical (para cima), sentido horário
+    var p0 = { x: c.x + r * Math.sin(a0 * RAD), y: c.y - r * Math.cos(a0 * RAD) }, p1 = { x: c.x + r * Math.sin(a1 * RAD), y: c.y - r * Math.cos(a1 * RAD) };
+    return "M" + f1(p0.x) + "," + f1(p0.y) + " A" + r + "," + r + " 0 " + (Math.abs(a1 - a0) > 180 ? 1 : 0) + "," + (a1 > a0 ? 1 : 0) + " " + f1(p1.x) + "," + f1(p1.y);
+  }
+  function fatiaD(c, r, a0, a1) { return "M" + f1(c.x) + "," + f1(c.y) + " L" + arcoD(c, r, a0, a1).slice(1) + " Z"; }
+  function noArco(c, r, a) { return { x: c.x + r * Math.sin(a * RAD), y: c.y - r * Math.cos(a * RAD) }; }
+
+  /* ---------------- câmera ---------------- */
+  var cam = { x: 0, y: 0, w: 480, h: 440 };
+  function poeCam(r) { cam = { x: r.x, y: r.y, w: r.w, h: r.w * 11 / 12 }; svg.setAttribute("viewBox", [cam.x, cam.y, cam.w, cam.h].map(function (v) { return v.toFixed(2); }).join(" ")); }
+  function rectEm(c, w) { return { x: c.x - w / 2, y: c.y - w * 11 / 24, w: w }; }
+  function esc() { return cam.w / 480; }
+  function camPara(r, dur, fim) {
+    var a = { x: cam.x, y: cam.y, w: cam.w }, ca = { x: a.x + a.w / 2, y: a.y + a.w * 11 / 24 }, cb = { x: r.x + r.w / 2, y: r.y + r.w * 11 / 24 };
+    anima(D(dur), function (t) {
+      var e = easeInOut(t), w = a.w * Math.pow(r.w / a.w, e);
+      var k = Math.abs(r.w - a.w) < .01 ? e : (a.w - w) / (a.w - r.w);
+      poeCam(rectEm({ x: ca.x + (cb.x - ca.x) * k, y: ca.y + (cb.y - ca.y) * k }, w));
+    }, fim);
+  }
+  function camada(g, op) { g.style.opacity = op; g.style.visibility = op > .001 ? "visible" : "hidden"; }
+  function mapa(g, rDe, rPara) { // desenha g de modo que o retângulo rPara (de g) caia sobre rDe
+    var k = rDe.w / rPara.w;
+    g.setAttribute("transform", "translate(" + f1(rDe.x) + "," + f1(rDe.y) + ") scale(" + k.toFixed(4) + ") translate(" + f1(-rPara.x) + "," + f1(-rPara.y) + ")");
+  }
+  // mergulho: zoom num ponto da vista atual e a vista nova (que fica por cima) aparece no lugar
+  function mergulha(de, para, ptDe, wDe, ptPara, wPara, alvo, fim) {
+    camPara(rectEm(ptDe, wDe), 1000, function () {
+      var rDe = rectEm(ptDe, wDe), rPara = rectEm(ptPara, wPara);
+      mapa(para, rDe, rPara); camada(para, 0);
+      anima(D(450), function (t) { camada(para, t); }, function () {
+        camada(de, 0); para.removeAttribute("transform"); poeCam(rPara);
+        if (alvo) camPara(alvo, 1000, fim); else if (fim) fim();
+      });
+    });
+  }
+  // volta: a vista de cima some e a de baixo aparece, depois o zoom se abre
+  function emerge(de, para, ptDe, wDe, ptPara, wPara, alvo, fim) {
+    camPara(rectEm(ptDe, wDe), 800, function () {
+      var rDe = rectEm(ptDe, wDe), rPara = rectEm(ptPara, wPara);
+      mapa(para, rDe, rPara); camada(para, 1);
+      anima(D(450), function (t) { camada(de, 1 - t); }, function () {
+        camada(de, 0); para.removeAttribute("transform"); poeCam(rPara);
+        camPara(alvo || FULL, 1000, fim);
+      });
+    });
+  }
+
+
+  /* ---------------- som (Web Audio) ---------------- */
+  var Som = (function () {
+    var ctx = null, master = null, ruido = null, mudo = false, rangido = null;
+    try { mudo = localStorage.getItem("jogo-lavagem-nasal-mudo") === "1"; } catch (e) {}
+    function liga() {
+      if (!ctx) {
+        var AC = window.AudioContext || window.webkitAudioContext; if (!AC) return null;
+        ctx = new AC(); master = ctx.createGain(); master.gain.value = mudo ? 0 : .9; master.connect(ctx.destination);
+        ruido = ctx.createBuffer(1, ctx.sampleRate, ctx.sampleRate);
+        var d = ruido.getChannelData(0); for (var i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
+      }
+      if (ctx.state === "suspended") ctx.resume();
+      return ctx;
+    }
+    function fonteRuido() { var s = ctx.createBufferSource(); s.buffer = ruido; s.loop = true; return s; }
+    function env(g, t, a, pico, dec) { g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(pico, t + a); g.gain.exponentialRampToValueAtTime(0.0001, t + a + dec); }
+    function pronto() { return ctx && !mudo && ctx.state !== "closed"; }
+    function tom(tipo, f, t, a, pico, dec) { var o = ctx.createOscillator(), g = ctx.createGain(); o.type = tipo; o.frequency.value = f; o.connect(g); g.connect(master); env(g, t, a, pico, dec); o.start(t); o.stop(t + a + dec + .05); return o; }
+    function chiado(t, dur, f0, f1_, q, pico) {
+      var n = fonteRuido(), bp = ctx.createBiquadFilter(), g = ctx.createGain(); bp.type = "bandpass"; bp.Q.value = q;
+      bp.frequency.setValueAtTime(f0, t); bp.frequency.exponentialRampToValueAtTime(f1_, t + dur);
+      g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(pico, t + dur * .25); g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+      n.connect(bp); bp.connect(g); g.connect(master); n.start(t, Math.random()); n.stop(t + dur + .05);
+    }
+    return {
+      liga: liga,
+      get mudo() { return mudo; },
+      alterna: function () {
+        mudo = !mudo; try { localStorage.setItem("jogo-lavagem-nasal-mudo", mudo ? "1" : "0"); } catch (e) {}
+        if (master) master.gain.setTargetAtTime(mudo ? 0 : .9, ctx.currentTime, .02);
+        if (mudo) this.paraJato(); return mudo;
+      },
+      clique: function () { if (!pronto()) return; tom("triangle", 1500, ctx.currentTime, .003, .12, .05); },
+      erro: function () { if (!pronto()) return; var t = ctx.currentTime; tom("sine", 392, t, .005, .14, .12); tom("sine", 294, t + .1, .005, .14, .18); },
+      acerto: function () { if (!pronto()) return; var t = ctx.currentTime; tom("sine", 659.25, t, .004, .16, .18); tom("sine", 987.8, t + .09, .004, .16, .32); tom("triangle", 1975.5, t + .09, .004, .03, .25); },
+      estrela: function (i) { if (!pronto()) return; var t = ctx.currentTime, f = [880, 1108.7, 1318.5][clamp(i, 0, 2)]; tom("sine", f, t, .004, .16, .5); tom("triangle", f * 2, t, .004, .04, .3); },
+      sopro: function (dur, forca) { if (!pronto()) return; chiado(ctx.currentTime, dur, 320, 1400, 1.1, .3 * forca); },
+      fungada: function () { if (!pronto()) return; var t = ctx.currentTime; chiado(t, .35, 600, 2600, 2, .45); chiado(t + .4, .45, 700, 3000, 2, .5); },
+      spray: function () { if (!pronto()) return; var t = ctx.currentTime; chiado(t, .55, 5200, 3800, .8, .35); },
+      agua: function () { if (!pronto()) return; var t = ctx.currentTime;
+        for (var i = 0; i < 6; i++) { var o = ctx.createOscillator(), g = ctx.createGain(), ti = t + i * .11 + Math.random() * .04;
+          o.type = "sine"; o.frequency.setValueAtTime(300 + Math.random() * 300, ti); o.frequency.exponentialRampToValueAtTime(900 + Math.random() * 500, ti + .07);
+          o.connect(g); g.connect(master); env(g, ti, .004, .18, .08); o.start(ti); o.stop(ti + .12); } },
+      tosse: function () { if (!pronto()) return; var t = ctx.currentTime; [0, .32].forEach(function (dt) { chiado(t + dt, .22, 900, 420, .9, .5); tom("sawtooth", 160, t + dt, .01, .05, .12); }); },
+      pop: function () {
+        if (!pronto()) return; var t = ctx.currentTime;
+        var o = ctx.createOscillator(), g = ctx.createGain(); o.type = "sine";
+        o.frequency.setValueAtTime(980, t); o.frequency.exponentialRampToValueAtTime(130, t + .11);
+        o.connect(g); g.connect(master); env(g, t, .004, .75, .2); o.start(t); o.stop(t + .26);
+        tom("triangle", 1900, t + .02, .002, .12, .05);
+      },
+      iniciaJato: function () {
+        if (!pronto() || rangido) return;
+        var n = fonteRuido(), bp = ctx.createBiquadFilter(), lp = ctx.createBiquadFilter(), g = ctx.createGain();
+        bp.type = "bandpass"; bp.frequency.value = 900; bp.Q.value = .7; lp.type = "lowpass"; lp.frequency.value = 2600;
+        g.gain.value = 0; n.connect(bp); bp.connect(lp); lp.connect(g); g.connect(master); n.start(0, Math.random());
+        rangido = { n: n, bp: bp, g: g };
+      },
+      jato: function (p) {
+        if (!rangido || !ctx) return; var t = ctx.currentTime;
+        rangido.bp.frequency.setTargetAtTime(600 + p * 1600, t, .04);
+        rangido.g.gain.setTargetAtTime(p < .12 ? 0 : .05 + p * .22, t, .05);
+      },
+      paraJato: function () { if (!rangido) return; var r = rangido; rangido = null; r.g.gain.setTargetAtTime(0, ctx.currentTime, .03); r.n.stop(ctx.currentTime + .25); },
+      gota: function () { if (!pronto()) return; var t = ctx.currentTime, o = ctx.createOscillator(), g = ctx.createGain(); o.type = "sine";
+        o.frequency.setValueAtTime(500 + Math.random() * 300, t); o.frequency.exponentialRampToValueAtTime(1300 + Math.random() * 500, t + .06);
+        o.connect(g); g.connect(master); env(g, t, .003, .12, .07); o.start(t); o.stop(t + .1); },
+      alarme: function () { if (!pronto()) return; var t = ctx.currentTime; [0, .16, .32].forEach(function (d) { tom("square", 880, t + d, .004, .05, .1); }); },
+      fervura: function () { if (!pronto()) return; var t = ctx.currentTime; for (var i = 0; i < 8; i++) { var ti = t + i * .07 + Math.random() * .05; tom("sine", 180 + Math.random() * 220, ti, .003, .08, .05); } }
+    };
+  })();
+
+
+  function vibra(p) { try { if (navigator.vibrate) navigator.vibrate(p); } catch (e) {} }
+
+  /* ---------------- conteúdo ---------------- */
+  var RESP = [
+    { k: "boca", rot: "Pela boca, aberta", certa: true, fala: "Aaaaa…",
+      exp: "Isso! Boca aberta, respirando pela boca. Fazer “Aaaa” ajuda a fechar a passagem para a garganta. Sem falar e sem engolir durante o jato." },
+    { k: "fungar", rot: "Fungando", certa: false, fala: "Glup! Cof!",
+      exp: "Fungar puxa o soro para a garganta e faz engasgar. Respire pela boca, de boca aberta." },
+    { k: "falar", rot: "Conversando", certa: false, fala: "Blub blub…",
+      exp: "Falar durante o jato faz o soro escorrer para a garganta. Fique em silêncio, respirando pela boca." }
+  ];
+  var DEPOIS = [
+    { n: "Depois dos dois lados", txt: "Como tirar o soro que sobrou?", b: [["leve", "Assoar de leve"], ["forte", "Assoar com força"]], certa: "leve", fala: "Fuuu…",
+      ok: "Isso! Assoe de leve para tirar o restinho de soro e de secreção.",
+      erro: "Com força, não. A pressão pode empurrar soro e secreção para os ouvidos. Assoe de leve." },
+    { n: "Remédio no nariz", txt: "E o spray de corticoide que o otorrino passou?", b: [["antes", "Antes da lavagem"], ["depois", "Depois da lavagem"]], certa: "depois", fala: "Agora o spray!",
+      ok: "Isso! Primeiro a lavagem tira a secreção; depois o remédio encontra o nariz limpo.",
+      erro: "Antes, não: o spray sairia junto com o soro. Ele vai depois da lavagem." }
+  ];
+  var IC = function (d) { return '<svg viewBox="0 0 48 48" aria-hidden="true">' + d + "</svg>"; };
+  var ICO = {
+    boca: IC('<circle cx="24" cy="24" r="18" fill="#f6d6bf" stroke="#c48565" stroke-width="2"/><ellipse cx="24" cy="30" rx="7" ry="6" fill="#7a2730"/><circle cx="17" cy="19" r="2" fill="#3a241a"/><circle cx="31" cy="19" r="2" fill="#3a241a"/>'),
+    fungar: IC('<circle cx="24" cy="24" r="18" fill="#f6d6bf" stroke="#c48565" stroke-width="2"/><path d="M18 31h12" stroke="#a54b4b" stroke-width="2.6" stroke-linecap="round"/><path d="M19 22c2 2 8 2 10 0" fill="none" stroke="#c48565" stroke-width="2"/><path d="M8 10l6 6M40 10l-6 6" stroke="#2b9fe0" stroke-width="2.4" stroke-linecap="round"/>'),
+    falar: IC('<path d="M6 10h26a4 4 0 0 1 4 4v12a4 4 0 0 1-4 4H18l-8 7v-7H6a4 4 0 0 1-4-4V14a4 4 0 0 1 4-4z" fill="#e9f3fb" stroke="#2b9fe0" stroke-width="2.4"/><path d="M10 18h18M10 23h12" stroke="#2b9fe0" stroke-width="2.4" stroke-linecap="round"/>'),
+    leve: IC('<rect x="10" y="12" width="28" height="26" rx="5" fill="#fff" stroke="#8fa6bf" stroke-width="2.4"/><path d="M18 22c2-3 10-3 12 0" fill="none" stroke="#1f9d6b" stroke-width="2.6" stroke-linecap="round"/><path d="M24 4v6" stroke="#1f9d6b" stroke-width="2.4" stroke-linecap="round"/>'),
+    forte: IC('<rect x="10" y="12" width="28" height="26" rx="5" fill="#fff" stroke="#8fa6bf" stroke-width="2.4"/><path d="M14 4l5 6M24 2v8M34 4l-5 6" stroke="#d9534f" stroke-width="2.6" stroke-linecap="round"/><path d="M17 24h14" stroke="#d9534f" stroke-width="3" stroke-linecap="round"/>'),
+    antes: IC('<rect x="16" y="14" width="16" height="28" rx="5" fill="#e9f3fb" stroke="#2b9fe0" stroke-width="2.4"/><path d="M21 14V7h6v7" fill="#fff" stroke="#2b9fe0" stroke-width="2.4"/><text x="24" y="33" text-anchor="middle" font-size="11" font-weight="700" fill="#2b9fe0" font-family="sans-serif">1º</text>'),
+    depois: IC('<rect x="16" y="14" width="16" height="28" rx="5" fill="#e9f3fb" stroke="#2b9fe0" stroke-width="2.4"/><path d="M21 14V7h6v7" fill="#fff" stroke="#2b9fe0" stroke-width="2.4"/><text x="24" y="33" text-anchor="middle" font-size="11" font-weight="700" fill="#2b9fe0" font-family="sans-serif">2º</text>'),
+    seca: IC('<path d="M18 8h12l2 8v24a4 4 0 0 1-4 4h-8a4 4 0 0 1-4-4V16z" fill="#fff" stroke="#8ea2b3" stroke-width="2.4" transform="rotate(180 24 26)"/><path d="M40 10c2 3 2 6 0 8M6 10c-2 3-2 6 0 8" fill="none" stroke="#f0a530" stroke-width="2.4" stroke-linecap="round"/>'),
+    sobra: IC('<path d="M18 8h12l2 8v24a4 4 0 0 1-4 4h-8a4 4 0 0 1-4-4V16z" fill="#fff" stroke="#8ea2b3" stroke-width="2.4"/><path d="M17 30h14v10a4 4 0 0 1-4 4h-6a4 4 0 0 1-4-4z" fill="#b9b27a"/><circle cx="21" cy="35" r="1.6" fill="#6e6a3e"/><circle cx="27" cy="38" r="1.4" fill="#6e6a3e"/>')
+  };
+
+  /* ---------------- estado ---------------- */
+  var estado = "inicio", sub = "", ocupado = false, arrasto = null, dedo = null;
+  var iDepois = 0, L = 0, T = 0, segura = null;
+  var lado = 1, ladoN = 1, lv = null, mira = 0;
+  var placar;
+  function zeraPlacar() { placar = { t0: 0, tempo: 0, voltouTras: false, respErros: 0, forte: 0, depoisErros: 0, vol: [0, 0] }; }
+
+  function dicaLivre(titulo, texto, tom) {
+    el.dicaT.textContent = titulo; el.dicaX.textContent = texto;
+    el.dica.classList.toggle("bom", tom === "bom"); el.dica.classList.toggle("ruim", tom === "ruim" || tom === "alerta");
+    if (tom === "alerta" || tom === "ruim") { el.dica.classList.remove("alerta"); void el.dica.offsetWidth; el.dica.classList.add("alerta"); }
+  }
+  function anuncia(txt) { el.anuncio.textContent = ""; setTimeout(function () { el.anuncio.textContent = txt; }, 30); }
+  function fala(txt) {
+    if (!txt) { el.fala.classList.remove("vis", "pop"); return; }
+    el.falaTxt.textContent = txt; el.fala.classList.remove("pop"); void el.fala.offsetWidth; el.fala.classList.add("vis", "pop");
+  }
+  function passoVisual(n) {
+    $$(".passos li").forEach(function (li) {
+      var k = +li.dataset.passo; li.classList.toggle("atual", k === n); li.classList.toggle("feito", k < n);
+      if (k === n) li.setAttribute("aria-current", "step"); else li.removeAttribute("aria-current");
+    });
+  }
+  function medidor(rot, val, frac, cor) {
+    el.medRot.textContent = rot; el.medVal.textContent = val; el.medI.style.width = Math.round(clamp(frac, 0, 1) * 100) + "%"; el.medI.style.background = cor || "";
+  }
+  function ideia(n, txt) {
+    if (!txt) { el.ideia.hidden = true; return; }
+    el.ideiaN.textContent = n; el.ideiaTxt.textContent = txt; el.ideia.hidden = false;
+    el.ideia.classList.remove("entra"); void el.ideia.offsetWidth; el.ideia.classList.add("entra");
+  }
+  var ROSTO = { aberto: 1, fechado: 0, aperto: 0, sorriso: 1, aaa: 0, tosse: 0, reta: 0 };
+  function rosto(g, olho, boca) { // o rosto é um <use>: o estado passa por variáveis CSS, que atravessam o <use>
+    ["aberto", "fechado", "aperto"].forEach(function (o) { g.style.setProperty("--b-" + o, o === olho ? 1 : 0); });
+    ["sorriso", "aaa", "tosse", "reta"].forEach(function (b) { g.style.setProperty("--b-" + b, b === boca ? 1 : 0); });
+  }
+
+  /* ---------------- botões do painel ---------------- */
+  function botao(b, ico, rotulo) {
+    b.querySelector(".ico").innerHTML = ICO[ico]; b.querySelector(".rot-b").textContent = rotulo; b.hidden = false;
+    b.classList.remove("sim", "nao", "chama"); b.disabled = false;
+  }
+  function semBotoes() { [el.b1, el.b2, el.b3].forEach(function (b) { b.disabled = true; b.classList.remove("chama"); }); }
+  function configura(modo) {
+    [el.b1, el.b2, el.b3].forEach(function (b) { b.classList.remove("sim", "nao", "chama"); });
+    if (modo === "resp") { RESP.forEach(function (r, i) { botao([el.b1, el.b2, el.b3][i], r.k, r.rot); }); el.ferr.dataset.n = "4"; }
+    else if (modo === "depois") { var d = DEPOIS[iDepois]; botao(el.b1, d.b[0][0], d.b[0][1]); botao(el.b2, d.b[1][0], d.b[1][1]); el.b3.hidden = true; el.ferr.dataset.n = "3"; }
+    arrumaPainel();
+  }
+  function modoAcao() {
+    if (ocupado) return null;
+    if (estado === "lavar" && sub === "apertar") return "segurar";
+    return null;
+  }
+  function arrumaPainel() { // só aparecem os botões que servem agora
+    el.acao.hidden = !(estado === "lavar" && sub === "apertar");
+    var v = [el.b1, el.b2, el.b3, el.acao].filter(function (b) { return !b.hidden; }).length;
+    el.ferr.hidden = v === 0; el.ferr.dataset.v = v;
+  }
+  function escondeBotoes() { [el.b1, el.b2, el.b3].forEach(function (b) { b.hidden = true; b.disabled = true; b.classList.remove("sim", "nao", "chama"); }); arrumaPainel(); }
+  function rotuloAcao() {
+    var r = "Continuar";
+    if (estado === "posicao") r = sub === "pronto" ? "Aguarde" : sub === "inclinar" ? "Incline o corpo" : sub === "virar" ? "Vire a cabeça" : "Escolha uma resposta";
+    else if (estado === "lavar") r = sub === "apertar" ? "Segure para apertar" : sub === "trocar" ? "Vire para o outro lado" : sub === "depois" ? "Escolha uma resposta" : "Aguarde";
+    else if (estado === "fim") r = "Fim da missão";
+    el.acaoTxt.textContent = r; el.acao.disabled = !modoAcao(); arrumaPainel();
+  }
+  function marca(b, ok) { b.classList.remove("sim", "nao"); void b.offsetWidth; b.classList.add(ok ? "sim" : "nao"); }
+
+  /* ---------------- efeitos ---------------- */
+  function faisca(x, y, cor) {
+    var k = esc(), g = document.createElementNS(NS, "g"); el.fx.appendChild(g);
+    for (var i = 0; i < 6; i++) { var a = i / 6 * Math.PI * 2 + .3, l = document.createElementNS(NS, "line");
+      l.setAttribute("x1", x + Math.cos(a) * 5 * k); l.setAttribute("y1", y + Math.sin(a) * 5 * k); l.setAttribute("x2", x + Math.cos(a) * 13 * k); l.setAttribute("y2", y + Math.sin(a) * 13 * k);
+      l.setAttribute("stroke", cor); l.setAttribute("stroke-width", 2 * k); l.setAttribute("stroke-linecap", "round"); g.appendChild(l); }
+    anima(380, function (t) { g.setAttribute("opacity", 1 - t); g.setAttribute("transform", "translate(" + x + "," + y + ") scale(" + (1 + t * .8) + ") translate(" + -x + "," + -y + ")"); }, function () { g.remove(); });
+  }
+  function texto(x, y, txt, cor, tam) {
+    var t = document.createElementNS(NS, "text"), k = esc(); t.textContent = txt;
+    t.setAttribute("x", x); t.setAttribute("y", y); t.setAttribute("text-anchor", "middle");
+    t.setAttribute("style", "font:700 " + (tam || 20) * k + "px/1 Georgia,serif;fill:" + cor + ";paint-order:stroke;stroke:#fff;stroke-width:" + 4 * k + "px;stroke-linejoin:round");
+    el.fx.appendChild(t); return t;
+  }
+  function sobeTexto(x, y, txt, cor, tam) {
+    var t = texto(x, y, txt, cor, tam), k = esc();
+    anima(reduz() ? 700 : 1500, function (q) { t.setAttribute("transform", "translate(0," + f1(-q * 22 * k) + ")"); t.setAttribute("opacity", q < .7 ? 1 : (1 - (q - .7) / .3).toFixed(2)); }, function () { t.remove(); });
+  }
+  function estrelinhas(n) { sobeTexto(cam.x + cam.w / 2, cam.y + cam.h * .3, "★★★".slice(0, n) + "☆☆☆".slice(0, 3 - n), "#f0a530", 24); }
+  function limpaFx() { while (el.fx.firstChild) el.fx.removeChild(el.fx.firstChild); }
+  function confete() { return;
+    var cv = el.confete, r = cena.getBoundingClientRect(), dpr = Math.min(2, window.devicePixelRatio || 1);
+    var cx = null; try { cx = cv.getContext && cv.getContext("2d"); } catch (e) {} if (!cx || !r.width) return;
+    cv.width = r.width * dpr; cv.height = r.height * dpr; cx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    var cores = ["#7fd3ff", "#8ef0d0", "#ffc27a", "#b9a6ff", "#ff8fb1", "#1d4470"], n = reduz() ? 0 : 150, pecas = [];
+    for (var i = 0; i < n; i++) { var esq = i % 2 === 0;
+      pecas.push({ x: esq ? -10 : r.width + 10, y: r.height * (.55 + Math.random() * .3), vx: (esq ? 1 : -1) * (3 + Math.random() * 6), vy: -(7 + Math.random() * 8), g: .22 + Math.random() * .1,
+        w: 6 + Math.random() * 6, h: 4 + Math.random() * 6, a: Math.random() * 6, va: (Math.random() - .5) * .4, cor: cores[i % cores.length] }); }
+    if (!n) return; var t0 = performance.now(), g0 = gen;
+    (function laco(now) {
+      cx.clearRect(0, 0, r.width, r.height); if (g0 !== gen) return; var vivo = false;
+      pecas.forEach(function (p) { p.vy += p.g; p.vx *= .99; p.vy *= .99; p.x += p.vx; p.y += p.vy; p.a += p.va; if (p.y < r.height + 20) vivo = true;
+        cx.save(); cx.translate(p.x, p.y); cx.rotate(p.a); cx.scale(1, Math.cos(p.a * 2)); cx.fillStyle = p.cor; cx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h); cx.restore(); });
+      if (vivo && now - t0 < 4500) requestAnimationFrame(laco); else cx.clearRect(0, 0, r.width, r.height);
+    })(t0);
+  }
+  function pinga(grupo, x, y, alt, cor) { // uma gota caindo
+    var c = document.createElementNS(NS, "path"); c.setAttribute("d", "M0,-4 C2,-1 3,1 3,2.5 A3,3 0 0 1 -3,2.5 C-3,1 -2,-1 0,-4 Z");
+    c.setAttribute("fill", cor || "#7fd3ff"); grupo.appendChild(c);
+    anima(D(520), function (t) { c.setAttribute("transform", "translate(" + f1(x) + "," + f1(y + alt * t * t) + ")"); c.setAttribute("opacity", (1 - t * .6).toFixed(2)); }, function () { c.remove(); });
+  }
+
+  /* =====================================================================
+     PASSO 1 — POSIÇÃO: corpo para a frente, cabeça de lado, boca aberta
+     ===================================================================== */
+  var FAIXA_L = [30, 60], FAIXA_T = [30, 55], NA_FAIXA_MS = 650;
+  var BAN = { Y: 150, S: .6, sy: 1 };
+  function poeCabecaBan() {
+    BAN.Y = 150 + Math.max(0, L) * .75 + Math.min(0, L) * .4;
+    BAN.S = .6 * (1 + Math.max(0, L) / 400);
+    BAN.sy = L < 0 ? 1 + L / 140 : 1;
+    el.banCabeca.setAttribute("transform", "translate(240," + f1(BAN.Y) + ") scale(" + BAN.S.toFixed(4) + "," + (BAN.S * BAN.sy).toFixed(4) + ") rotate(" + f1(T) + " 0 96)");
+  }
+  function ptBan(p) { // ponto do rosto (coordenadas da cabeça) → banheiro
+    var q = rot({ x: p.x, y: p.y - 96 }, T); return { x: 240 + BAN.S * q.x, y: BAN.Y + BAN.S * BAN.sy * (q.y + 96) };
+  }
+  // encarte "visto de lado": quadril em (-22,70), pescoço em (-20,-8)
+  var QUADRIL = { x: -22, y: 70 }, PESCOCO = { x: -20, y: -8 }, CENTRO_CAB = { x: -16, y: -38 };
+  function giraEm(p, c, a) { var q = rot({ x: p.x - c.x, y: p.y - c.y }, a); return { x: c.x + q.x, y: c.y + q.y }; }
+  function cabecaEnc(l) { return giraEm(giraEm(CENTRO_CAB, PESCOCO, l * .45), QUADRIL, l * .55); }
+  function anguloDe(c, p) { return Math.atan2(p.x - c.x, -(p.y - c.y)) / RAD; }
+  function poeEncarte() {
+    el.encPessoa.setAttribute("transform", "rotate(" + f1(L * .55) + " " + QUADRIL.x + " " + QUADRIL.y + ")");
+    el.encCabeca.setAttribute("transform", "rotate(" + f1(L * .45) + " " + PESCOCO.x + " " + PESCOCO.y + ")");
+    var a0 = anguloDe(QUADRIL, cabecaEnc(FAIXA_L[0])), a1 = anguloDe(QUADRIL, cabecaEnc(FAIXA_L[1])), r = dist(QUADRIL, cabecaEnc(45)) + 18;
+    el.encFaixa.setAttribute("d", fatiaD(QUADRIL, r, a0, a1));
+    var dentro = L >= FAIXA_L[0] && L <= FAIXA_L[1];
+    el.encGraus.textContent = Math.round(L) + "°"; el.encGraus.style.fill = dentro ? "#1f9d6b" : L < 0 ? "#d9534f" : "#2b9fe0";
+    var aq = anguloDe(QUADRIL, cabecaEnc(L)), am = (a0 + a1) / 2, rr = r - 6;
+    if (!dentro && sub === "inclinar") { el.encSeta.setAttribute("d", arcoD(QUADRIL, rr, aq, am)); el.encSeta.setAttribute("opacity", .9); }
+    else el.encSeta.setAttribute("opacity", 0);
+    el.encFaixa.setAttribute("opacity", dentro ? .4 : .22);
+  }
+  function poeArco() {
+    var c = ptBan({ x: 0, y: 96 }), R = 150;
+    el.arcoBase.setAttribute("d", arcoD(c, R, -62, 62));
+    el.arcoE.setAttribute("d", arcoD(c, R, -FAIXA_T[1], -FAIXA_T[0])); el.arcoD.setAttribute("d", arcoD(c, R, FAIXA_T[0], FAIXA_T[1]));
+    var dentro = Math.abs(T) >= FAIXA_T[0] && Math.abs(T) <= FAIXA_T[1];
+    var p = noArco(c, R, T), pi = noArco(c, R - 22, T), pt = noArco(c, R + 16, T);
+    el.arcoAgulha.setAttribute("x1", f1(pi.x)); el.arcoAgulha.setAttribute("y1", f1(pi.y)); el.arcoAgulha.setAttribute("x2", f1(p.x)); el.arcoAgulha.setAttribute("y2", f1(p.y));
+    el.arcoPonta.setAttribute("cx", f1(p.x)); el.arcoPonta.setAttribute("cy", f1(p.y));
+    var cor = dentro ? "#1f9d6b" : "#2b9fe0";
+    el.arcoPonta.setAttribute("fill", cor); el.arcoAgulha.setAttribute("stroke", cor);
+    el.arcoGraus.setAttribute("x", f1(pt.x)); el.arcoGraus.setAttribute("y", f1(pt.y + 4)); el.arcoGraus.textContent = Math.round(Math.abs(T)) + "°"; el.arcoGraus.style.fill = cor;
+    el.arcoE.setAttribute("opacity", dentro && T < 0 ? .6 : .32); el.arcoD.setAttribute("opacity", dentro && T > 0 ? .6 : .32);
+  }
+  function estrelasPos() { return clamp(3 - (placar.voltouTras ? 1 : 0) - Math.min(2, placar.respErros), 1, 3); }
+
+  function comecaPosicao() {
+    estado = "posicao"; jogo.dataset.estado = estado; sub = "intro"; ocupado = true; passoVisual(1); escondeBotoes(); rotuloAcao();
+    L = -18; T = 0; poeCabecaBan(); rosto(el.banCabeca, "aberto", "reta");
+    medidor("Inclinação do corpo", Math.round(L) + "°", 0, "var(--ruim)");
+    depois(D(700), function () {
+      fala("Minha avó lavava com a cabeça para trás…"); Som.tosse && Som.tosse(); rosto(el.banCabeca, "aperto", "tosse");
+      dicaLivre("Passo 1 · Posição", "Com a cabeça para trás, o soro desce pela garganta e faz engasgar. Incline o corpo para a frente, sobre a pia.", "alerta");
+      anuncia("Passo 1, posição. Incline o corpo para a frente, sobre a pia. Use as setas para cima e para baixo.");
+      el.encarte.setAttribute("opacity", 0); poeEncarte();
+      anima(D(450), function (t) { el.encarte.setAttribute("opacity", t.toFixed(2)); }, function () {
+        depois(D(900), function () { rosto(el.banCabeca, "aberto", "reta"); });
+        sub = "inclinar"; ocupado = false; naFaixaDesde = 0; rotuloAcao(); poeEncarte(); vigia(); acorda();
+      });
+    });
+  }
+  var naFaixaDesde = 0, avisouDemais = false;
+  function inclina(d) {
+    if (estado !== "posicao" || sub !== "inclinar") return;
+    L = clamp(L + d, -32, 85); poeCabecaBan(); poeEncarte();
+    var dentro = L >= FAIXA_L[0] && L <= FAIXA_L[1];
+    medidor("Inclinação do corpo", Math.round(L) + "°", clamp((L + 30) / 110, 0, 1), dentro ? "var(--bom)" : L < 0 ? "var(--ruim)" : "");
+    if (L < -26 && !placar.voltouTras) {
+      placar.voltouTras = true; Som.erro(); fala("Glup! Desceu pela garganta!"); rosto(el.banCabeca, "aperto", "tosse");
+      dicaLivre("Para trás, não!", "A cabeça para trás manda o soro para a garganta. É para o outro lado: corpo para a frente, sobre a pia.", "ruim");
+      depois(D(1200), function () { if (sub === "inclinar") rosto(el.banCabeca, "aberto", "reta"); });
+    } else if (L > 72 && !avisouDemais) {
+      avisouDemais = true; dicaLivre("Não precisa dobrar tanto", "Basta inclinar o corpo para a frente, uns 45°, numa posição confortável sobre a pia.", "alerta");
+    }
+  }
+  function vira(d) {
+    if (sub !== "virar" && sub !== "trocar") return;
+    var lim = sub === "trocar" ? 60 : 70;
+    T = clamp(T + d, -lim, lim);
+    if (sub === "virar") { poeCabecaBan(); poeArco(); }
+    else poeCabecaPerto();
+    var a = Math.abs(T), dentro = a >= FAIXA_T[0] && a <= FAIXA_T[1] && (sub === "virar" || Math.sign(T) === -lado);
+    medidor(sub === "trocar" ? "Para o outro lado" : "Cabeça de lado", Math.round(a) + "°", a / 60, dentro ? "var(--bom)" : "");
+    if (a > 62 && !avisouDemais) { avisouDemais = true; dicaLivre("Não precisa virar tanto", "Uns 45° bastam: uma orelha mais perto da pia, testa e queixo na mesma altura.", "alerta"); }
+  }
+  function vigia() { // confere se a posição ficou na faixa certa por um instante
+    var g0 = gen;
+    (function q(now) {
+      if (g0 !== gen) return;
+      var ok = false;
+      if (estado === "posicao" && sub === "inclinar") ok = L >= FAIXA_L[0] && L <= FAIXA_L[1];
+      else if (estado === "posicao" && sub === "virar") ok = Math.abs(T) >= FAIXA_T[0] && Math.abs(T) <= FAIXA_T[1];
+      else if (estado === "lavar" && sub === "trocar") ok = Math.sign(T) === -lado && Math.abs(T) >= FAIXA_T[0] && Math.abs(T) <= FAIXA_T[1];
+      else return;
+      var segurando = !!dedo || teclaSeg;
+      if (ok && !segurando) { if (!naFaixaDesde) naFaixaDesde = now; if (now - naFaixaDesde >= (reduz() ? 120 : NA_FAIXA_MS)) { naFaixaDesde = 0; posicaoOk(); return; } }
+      else if (!ok) naFaixaDesde = 0;
+      requestAnimationFrame(q);
+    })(performance.now());
+  }
+  var teclaSeg = false;
+  function posicaoOk() {
+    Som.acerto(); vibra(20); avisouDemais = false; paraGuia();
+    if (sub === "inclinar") {
+      sub = "ok"; ocupado = true; rotuloAcao(); rosto(el.banCabeca, "aberto", "sorriso"); fala("Assim, sobre a pia?");
+      dicaLivre("Isso!", "Corpo para a frente, sobre a pia: o soro escorre para fora, e não para a garganta.", "bom");
+      anuncia("Isso! Corpo inclinado para a frente.");
+      depois(D(1700), function () {
+        anima(D(400), function (t) { el.encarte.setAttribute("opacity", (1 - t).toFixed(2)); });
+        sub = "virar"; ocupado = false; T = 0; poeArco(); fala("");
+        el.arco.setAttribute("opacity", 0); anima(D(400), function (t) { el.arco.setAttribute("opacity", t.toFixed(2)); });
+        medidor("Cabeça de lado", "0°", 0);
+        dicaLivre("Agora, cabeça de lado", "Vire a cabeça de lado, com uma orelha mais perto da pia. Testa e queixo na mesma altura. Arraste para o lado ou use as setas.");
+        anuncia("Vire a cabeça de lado. Use as setas para a esquerda e para a direita.");
+        rotuloAcao(); vigia(); acorda();
+      });
+    } else if (sub === "virar") {
+      lado = T > 0 ? 1 : -1; sub = "ok"; ocupado = true; rotuloAcao();
+      dicaLivre("Isso!", "Cabeça de lado: o soro entra pela narina de cima e sai pela de baixo.", "bom");
+      anuncia("Isso! Cabeça de lado.");
+      depois(D(1500), function () {
+        anima(D(400), function (t) { el.arco.setAttribute("opacity", (1 - t).toFixed(2)); });
+        sub = "respirar"; ocupado = false; configura("resp"); rotuloAcao();
+        ideia("Durante o jato", "Como a Bia deve respirar?");
+        dicaLivre("E a respiração?", "Escolha como a Bia respira enquanto o soro passa pelo nariz.");
+        anuncia("Como a Bia deve respirar durante o jato? 1, pela boca, aberta. 2, fungando. 3, conversando.");
+        acorda();
+      });
+    } else if (sub === "trocar") trocouLado();
+  }
+  function respondeResp(i) {
+    if (estado !== "posicao" || sub !== "respirar") return;
+    var r = RESP[i], b = [el.b1, el.b2, el.b3][i]; if (b.disabled) return;
+    marca(b, r.certa); paraGuia();
+    if (r.certa) {
+      Som.acerto(); vibra(15); semBotoes(); b.classList.add("sim");
+      rosto(el.banCabeca, "aberto", "aaa"); fala(r.fala); dicaLivre("Isso!", r.exp, "bom"); anuncia("Isso! " + r.exp);
+      sub = "pronto"; ocupado = true; var n = estrelasPos(); estrelinhas(n); Som.estrela(n - 1); rotuloAcao(); paraGuia();
+      depois(D(2400), comecaLavar);
+    } else {
+      placar.respErros++; Som.erro(); vibra([30, 40, 30]); b.disabled = true;
+      rosto(el.banCabeca, "aperto", "tosse"); fala(r.fala); dicaLivre("Assim não", r.exp, "ruim"); anuncia(r.exp);
+      depois(D(1300), function () { if (sub === "respirar") { rosto(el.banCabeca, "aberto", "reta"); fala(""); } });
+    }
+  }
+
+
+  /* =====================================================================
+     PASSO 3 — LAVAR: bico na narina de cima, mira, aperto suave, outro lado
+     ===================================================================== */
+  var PIVO_PERTO = { x: 240, y: 316 };
+  function ptPerto(p) { return (function (q) { return { x: PIVO_PERTO.x + q.x, y: PIVO_PERTO.y + q.y }; })(rot({ x: p.x * 1.4, y: -126 + p.y * 1.4 }, T)); }
+  var NAR_E = { x: -10, y: 49.5 }, NAR_D = { x: 10, y: 49.5 }, NARIZ = { x: 0, y: 40 };
+  function narCima(t) { return (t === undefined ? T : t) >= 0 ? NAR_E : NAR_D; }
+  function narBaixo() { return T >= 0 ? NAR_D : NAR_E; }
+  var frascoNaMao = false;
+  function poeCabecaPerto() {
+    el.ptCabeca.setAttribute("transform", "translate(240,316) rotate(" + f1(T) + ") translate(0,-126) scale(1.4)");
+    if (frascoNaMao) poeFrascoPerto();
+  }
+  function poeFrascoPerto() {
+    var n = ptPerto(narCima()), sgn = T >= 0 ? 1 : -1;
+    el.ptFrasco.setAttribute("transform", "translate(" + f1(n.x) + "," + f1(n.y) + ") rotate(" + (30 * sgn) + ") scale(" + (sgn > 0 ? .95 : -.95) + ",.95)");
+    var e = ptPerto({ x: narCima().x * 3.4, y: 78 }), s = ptPerto({ x: narBaixo().x * 4.2, y: 70 });
+    el.ptRotEntra.setAttribute("transform", "translate(" + f1(e.x - sgn * 58) + "," + f1(e.y + 6) + ")");
+    el.ptRotSai.setAttribute("transform", "translate(" + f1(s.x + sgn * 52) + "," + f1(s.y + 28) + ")");
+  }
+  function jatoPerto(op) {
+    var lo = ptPerto(narBaixo()), s = T >= 0 ? 1 : -1;
+    var d = "M" + f1(lo.x) + "," + f1(lo.y) + " C" + f1(lo.x + s * 3) + "," + f1(lo.y + 30) + " " + f1(lo.x + s * 5) + "," + f1(lo.y + 70) + " " + f1(lo.x + s * 5) + ",402";
+    el.ptJato.setAttribute("d", d); el.ptJatoB.setAttribute("d", d);
+    el.ptJato.setAttribute("opacity", (op * .85).toFixed(2)); el.ptJatoB.setAttribute("opacity", (op * .9).toFixed(2));
+    return lo;
+  }
+  function poeFrascoBan() {
+    var n = ptBan(narCima(T)), sgn = T >= 0 ? 1 : -1;
+    el.banFrasco.setAttribute("transform", "translate(" + f1(n.x) + "," + f1(n.y) + ") rotate(" + (30 * sgn) + ") scale(" + (sgn > 0 ? .36 : -.36) + ",.36)");
+  }
+
+  /* ----- o corte: caminhos no referencial "entra pela narina da esquerda da tela" ----- */
+  var P_CANON = [[220, 404], [220, 380], [220, 340], [220, 300], [220, 260], [220, 220], [219, 194], [222, 176], [230, 164], [240, 160], [250, 164], [258, 176], [261, 194], [260, 220], [260, 260], [260, 300], [260, 340], [260, 380], [260, 404], [261, 424], [262, 446]];
+  var B_CANON = [[219, 410], [216, 380], [214, 340], [213, 300], [213, 262], [210, 236], [198, 220], [182, 213], [160, 211]];
+  var N_CANON = { x: 220, y: 440 };
+  var SUJ = [ // lado: 1 = primeiro lado lavado, 2 = segundo; via: caminho principal (p) ou lateral (b)
+    { id: "a", lado: 1, via: "p", x: 220, y: 320, thr: 14, tipo: "polen" },
+    { id: "d", lado: 1, via: "b", x: 205, y: 228, thr: 34, tipo: "polen" },
+    { id: "b", lado: 1, via: "p", x: 240, y: 162, thr: 52, tipo: "muco" },
+    { id: "e", lado: 1, via: "b", x: 172, y: 212, thr: 72, tipo: "muco" },
+    { id: "c", lado: 1, via: "p", x: 260, y: 230, thr: 92, tipo: "crosta" },
+    { id: "f", lado: 2, via: "b", x: 204, y: 228, thr: 36, tipo: "crosta" },
+    { id: "g", lado: 2, via: "b", x: 172, y: 212, thr: 76, tipo: "muco" }
+  ];
+  var TIPO_TXT = { polen: "Pólen e poeira: alívio na rinite", muco: "Secreção: resfriado e sinusite", crosta: "Crostas: depois de cirurgia" };
+  var VOL_LADO = 120, MIRA_OK = [-32, -6];
+  var sg = 1; // sinal do lado que está sendo lavado: +1 entra pela narina da esquerda da tela (direita da Bia)
+  function MX(x, s) { return (s === undefined ? sg : s) > 0 ? x : 480 - x; }
+  function pontos(lista, s) { return lista.map(function (p) { return { x: MX(p[0], s), y: p[1] }; }); }
+  function nomeLado(s) { return s > 0 ? "direita" : "esquerda"; } // a narina da esquerda da tela é a direita da Bia
+  var rastroB = null;
+  function N() { return { x: MX(N_CANON.x), y: N_CANON.y }; }
+  function telaMira() { return mira * sg; }
+  function pontaBico() { var n = N(), q = rot({ x: 0, y: -30 }, telaMira()); return { x: n.x + q.x, y: n.y + q.y }; }
+  function caminhoP() { return [pontaBico()].concat(pontos(P_CANON)); }
+  function caminhoB() { var b = pontos(B_CANON); b[0] = pontaBico(); return b; }
+  function poeBico() {
+    var n = N(), a = telaMira(), tip = pontaBico();
+    el.bico.setAttribute("transform", "translate(" + f1(n.x) + "," + f1(n.y) + ") rotate(" + f1(a) + ")");
+    var dir = rot({ x: 0, y: -1 }, a);
+    el.miraLinha.setAttribute("x1", f1(tip.x)); el.miraLinha.setAttribute("y1", f1(tip.y));
+    el.miraLinha.setAttribute("x2", f1(tip.x + dir.x * 90)); el.miraLinha.setAttribute("y2", f1(tip.y + dir.y * 90));
+    var a0 = MIRA_OK[0] * sg, a1 = MIRA_OK[1] * sg;
+    el.miraZona.setAttribute("d", fatiaD(n, 118, Math.min(a0, a1), Math.max(a0, a1)));
+    var dentro = mira >= MIRA_OK[0] && mira <= MIRA_OK[1];
+    el.miraLinha.setAttribute("stroke", dentro ? "#1f9d6b" : mira > 6 ? "#d9534f" : "#2b9fe0");
+  }
+  function preparaCorte(s, novo) {
+    sg = s;
+    el.bico.setAttribute("opacity", 1); el.miraZona.setAttribute("opacity", 0); el.miraLinha.setAttribute("opacity", 0);
+    el.rastro.setAttribute("d", "M0,0"); el.rastro.setAttribute("stroke-width", 13); el.rastro.setAttribute("stroke", "#7fd3ff"); el.movim.setAttribute("d", "M0,0"); el.forca.setAttribute("opacity", 0); el.movim.setAttribute("opacity", 0);
+    if (!rastroB) { rastroB = el.rastro.cloneNode(); rastroB.id = "fluxo-rastro-b"; rastroB.setAttribute("stroke-width", 7); el.rastro.parentNode.insertBefore(rastroB, el.rastro.nextSibling); }
+    rastroB.setAttribute("d", "M0,0");
+    el.fluxoOuvido.setAttribute("opacity", 0); el.orelha.setAttribute("opacity", 0);
+    el.fluxoOuvido.setAttribute("transform", sg > 0 ? "translate(480,0) scale(-1,1)" : "");
+    while (el.gotas.firstChild) el.gotas.removeChild(el.gotas.firstChild);
+    el.corteEntra.setAttribute("opacity", 0); el.corteSai.setAttribute("opacity", 0);
+    el.placa.setAttribute("opacity", 1);
+    if (novo) SUJ.forEach(function (d) { // posições na tela: o primeiro lado define o espelho de cada sujeira
+      var sLado = d.lado === 1 ? lado : -lado, g = $("#suj-" + d.id);
+      d.px = MX(d.x, sLado); d.py = d.y; d.estado = "preso"; d.prog = 0;
+      g.setAttribute("transform", "translate(" + f1(d.px) + "," + f1(d.py) + ")"); g.setAttribute("opacity", 1);
+    });
+    mira = 0; poeBico();
+  }
+  function entraCorte() {
+    var s = ladoN === 1 ? lado : -lado;
+    preparaCorte(s, ladoN === 1);
+    var nP = ptPerto(narCima()), alvoN = N();
+    dicaLivre("Por dentro do nariz", "Assim é o nariz por dentro, visto de cima. O soro entra por uma narina, faz a curva lá atrás, na rinofaringe, e sai pela outra. Ali atrás também abre a tuba auditiva, que vai até o ouvido.");
+    mergulha(el.camPerto, el.camCorte, nP, 60, alvoN, 60, FULL, comecaJatoCorte);
+  }
+  function comecaJatoCorte() {
+    sub = "ok"; ocupado = true; cena.classList.add("sem-fala");
+    var e = N(); el.corteEntra.setAttribute("transform", "translate(" + f1(e.x - sg * 46) + "," + f1(e.y - 6) + ")"); el.corteEntra.setAttribute("opacity", 1);
+    sobeTexto(240, 300, "Não mire diretamente no septo", "#d9534f", 14);
+    dicaLivre("Bico na narina de cima", "Bico encostado, apontando para trás. Não mire diretamente no septo, a parede do meio do nariz.");
+    anuncia("Bico encostado na narina de cima, apontando para trás. Não mire diretamente no septo.");
+    depois(D(1800), comecaAperto);
+  }
+  /* ----- o aperto ----- */
+  function comecaAperto() {
+    sub = "apertar"; ocupado = false;
+    lv = { p: 0, vol: 0, front: 0, frontB: 0, segura: false, travado: false, forteT: 0, fracoT: 0, avisouFraco: false, penal: false, gotaT: 0, dash: 0, ult: performance.now(), suaveT: 0 };
+    var P = caminhoP(), B = caminhoB(); lv.P = P; lv.L = compr(P); lv.B = B; lv.LB = compr(B);
+    lv.suj = SUJ.filter(function (d) { return d.lado === ladoN; });
+    lv.suj.forEach(function (d) { var pr = projeta(d.via === "p" ? P : B, { x: d.px, y: d.py }); d.s = pr.s; d.sAt = pr.s; });
+    el.forca.setAttribute("opacity", 1);
+    el.hud.hidden = false; el.hud.classList.add("no-topo"); el.hud.classList.toggle("a-direita", sg < 0);
+    if (sg > 0) el.placa.setAttribute("opacity", 0);
+    pressaoHud(0); limpoHud(0);
+    medidor("Soro na narina " + nomeLado(sg), "0 de " + VOL_LADO + " mL", 0);
+    dicaLivre("Aperte com suavidade", "Segure para apertar o frasco e solte para aliviar. Olhe o mostrador de força: deixe o ponteiro no verde, um jato suave e contínuo.");
+    anuncia("Segure a barra de espaço, o botão ou a cena para apertar o frasco. Solte para aliviar. Mantenha a força no verde.");
+    Som.iniciaJato(); rotuloAcao(); laco(); acorda();
+  }
+  var ZONA_FORCA = [ // até, palavra, cor
+    [.04, "APERTE", "#4a5b6e"], [.25, "FRACA", "#5f7d96"], [.65, "SUAVE ✓", "#1f9d6b"], [.78, "CUIDADO", "#c97f12"], [2, "FORTE DEMAIS", "#d9534f"]
+  ];
+  function zonaForca(p) { return ZONA_FORCA[p < .04 ? 0 : p < .25 ? 1 : p <= .65 ? 2 : p <= .78 ? 3 : 4]; }
+  function pressaoHud(p) {
+    p = clamp(p, 0, 1);
+    el.agulha.style.left = (p * 100).toFixed(1) + "%";
+    var z = zonaForca(p);
+    el.ritmoTxt.textContent = z[1].toLowerCase();
+    el.forcaAgulha.setAttribute("transform", "rotate(" + (p * 180).toFixed(1) + " 70 402)");
+    if (el.forcaTxt.textContent !== z[1]) { el.forcaTxt.textContent = z[1]; el.forcaTxt.style.fill = z[2]; }
+    el.forcaPlaca.setAttribute("stroke", p > .65 ? z[2] : p >= .25 ? "#1f9d6b" : "#c9d5e2");
+    el.forcaPlaca.setAttribute("stroke-width", p > .78 ? 5 : 3);
+    el.acao.style.setProperty("--p", (p * 100).toFixed(1) + "%"); el.acao.style.setProperty("--pc", z[2]);
+    if (lv && lv.P && p > .04) { el.rastro.setAttribute("stroke-width", (6 + p * 14).toFixed(1)); el.rastro.setAttribute("stroke", p > .78 ? "#ff9b8f" : p > .65 ? "#ffd08a" : "#7fd3ff"); }
+  }
+  function limpoHud(f) { var v = Math.round(f * 100); el.limpoI.style.width = v + "%"; el.limpoTxt.textContent = v + "%"; el.limpoBarra.setAttribute("aria-valuenow", v); el.limpoI.style.background = f >= 1 ? "var(--bom)" : ""; }
+  function segurar(on) {
+    if (estado !== "lavar" || sub !== "apertar" || !lv) return;
+    if (on && lv.travado) return;
+    lv.segura = on; el.acao.classList.toggle("segurando", on);
+    if (on) { paraGuia(); Som.liga(); Som.iniciaJato(); } else { lv.travado = false; acorda(); }
+  }
+  function laco() {
+    var g0 = gen;
+    (function q(agora) {
+      if (g0 !== gen || estado !== "lavar" || sub !== "apertar" || !lv) return;
+      var dt = Math.min(.05, (agora - lv.ult) / 1000); lv.ult = agora;
+      passoAperto(dt);
+      if (sub === "apertar") requestAnimationFrame(q);
+    })(performance.now());
+  }
+  function passoAperto(dt) {
+    var v = lv;
+    if (v.segura) v.p = Math.min(1, v.p + dt * .3); else v.p = Math.max(0, v.p - dt * .9);
+    var flui = v.p > .12, rate = flui ? v.p * 55 : 0;
+    if (flui) {
+      v.vol = Math.min(VOL_LADO, v.vol + rate * dt);
+      v.front = Math.min(v.L, v.front + dt * (260 + v.p * 520));
+      if (v.front > 18) v.frontB = Math.min(v.LB, v.frontB + dt * (90 + v.p * 240));
+      v.dash -= dt * (40 + v.p * 160);
+    }
+    // forte demais: o soro sobe pela tuba auditiva
+    if (v.p > .78) { v.forteT += dt; if (v.forteT > .25 && !v.penal) ouvido(); } else v.forteT = 0;
+    if (v.segura && v.p < .25 && v.p > 0) { v.fracoT += dt; if (v.fracoT > 1.6 && !v.avisouFraco && v.front < v.L) { v.avisouFraco = true; dicaLivre("Fraquinho", "Assim o soro só pinga. Aperte um pouco mais, até o ponteiro chegar no verde.", "alerta"); } } else v.fracoT = 0;
+    if (v.p >= .25 && v.p <= .65 && flui) { v.suaveT += dt; if (v.suaveT > .8 && v.suaveT - dt <= .8 && !v.penal) dicaLivre("Isso, suave e contínuo", "O soro entra por uma narina, contorna o septo lá atrás e sai pela outra.", "bom"); }
+    Som.jato(flui ? v.p : 0);
+    // desenho do fluxo
+    if (v.front > 1) {
+      el.rastro.setAttribute("d", suave(trecho(v.P, 0, v.front)));
+      el.movim.setAttribute("d", el.rastro.getAttribute("d")); el.movim.setAttribute("opacity", flui ? .9 : .35);
+      el.movim.style.strokeDashoffset = v.dash.toFixed(1);
+    }
+    if (v.frontB > 1) rastroB.setAttribute("d", suave(trecho(v.B, 0, v.frontB)));
+    if (v.front >= v.L - 2) {
+      if (el.corteSai.getAttribute("opacity") === "0") { var sa = v.P[v.P.length - 2]; el.corteSai.setAttribute("transform", "translate(" + f1(sa.x + sg * 34) + "," + f1(sa.y + 8) + ")"); el.corteSai.setAttribute("opacity", 1); Som.gota(); }
+      if (flui) { v.gotaT -= dt; if (v.gotaT <= 0) { v.gotaT = .16 - v.p * .08; var ex = v.P[v.P.length - 2]; pinga(el.gotas, ex.x + (Math.random() - .5) * 6, ex.y + 4, 26); } }
+    }
+    // sujeiras
+    var feito = 0;
+    v.suj.forEach(function (d) {
+      var g = $("#suj-" + d.id);
+      if (d.estado === "preso" && v.vol >= d.thr && (d.via === "p" ? v.front : v.frontB) >= d.s - 2) {
+        d.estado = "solto"; Som.pop(); faisca(d.px, d.py, "#fff");
+        if (!TIPO_VISTO[d.tipo]) { TIPO_VISTO[d.tipo] = true; sobeTexto(d.px + (d.px < 240 ? -10 : 10), d.py - 16, TIPO_TXT[d.tipo], "#13304f", 11); }
+      }
+      if (d.estado === "solto" && flui) {
+        if (d.via === "p") {
+          d.sAt += dt * (70 + v.p * 230); var q = ptEm(v.P, d.sAt);
+          g.setAttribute("transform", "translate(" + f1(q.x) + "," + f1(q.y) + ") rotate(" + f1(d.sAt * 2) + ")");
+          if (d.sAt >= v.L - 6) { d.estado = "fora"; g.setAttribute("opacity", 0); }
+        } else {
+          d.prog = Math.min(1, d.prog + dt * (.8 + v.p)); var k = 1 - d.prog;
+          g.setAttribute("transform", "translate(" + f1(d.px) + "," + f1(d.py - d.prog * 6) + ") scale(" + Math.max(.05, k).toFixed(2) + ")"); g.setAttribute("opacity", k.toFixed(2));
+          if (d.prog >= 1) d.estado = "fora";
+        }
+      }
+      feito += d.estado === "fora" ? 1 : d.estado === "solto" ? .5 : 0;
+    });
+    var limpo = v.suj.length ? feito / v.suj.length : 1;
+    pressaoHud(v.p); limpoHud(Math.min(limpo, v.vol / VOL_LADO * 1.05));
+    medidor("Soro na narina " + nomeLado(sg), Math.round(v.vol) + " de " + VOL_LADO + " mL", v.vol / VOL_LADO, "linear-gradient(90deg,#7fd3ff,var(--azul))");
+    if (v.vol >= VOL_LADO && limpo >= 1) fimLado();
+    else if (v.vol >= VOL_LADO) v.suj.forEach(function (d) { if (d.estado === "preso") { d.estado = "solto"; } }); // o restinho sai com o fim do jato
+    if (v.vol >= VOL_LADO && !flui) v.p = .3; // mantém o fluxo até a última sujeira sair
+  }
+  var TIPO_VISTO = {};
+  function ouvido() {
+    var v = lv; v.penal = true; v.travado = true; v.segura = false; el.acao.classList.remove("segurando");
+    placar.forte++; Som.alarme(); vibra([60, 40, 60]);
+    var x = sg > 0 ? 418 : 62;
+    el.orelha.setAttribute("transform", "translate(" + x + ",128)");
+    anima(D(500), function (t) { el.fluxoOuvido.setAttribute("opacity", (t * .9).toFixed(2)); el.orelha.setAttribute("opacity", t.toFixed(2)); });
+    sobeTexto(sg > 0 ? 380 : 100, 182, "Ai, o ouvido!", "#d9534f", 16);
+    dicaLivre("Forte demais!", "Com pressão alta, o soro pode subir pela tuba auditiva até o ouvido e causar dor ou otite. Solte e aperte de novo, com suavidade. Se o ouvido doer, procure o otorrino.", "ruim");
+    anuncia("Forte demais! O soro pode ir para o ouvido. Solte e aperte de novo, com suavidade. Se o ouvido doer, procure o otorrino.");
+    depois(D(2200), function () {
+      anima(D(600), function (t) { el.fluxoOuvido.setAttribute("opacity", ((1 - t) * .9).toFixed(2)); el.orelha.setAttribute("opacity", (1 - t).toFixed(2)); });
+      if (lv) lv.penal = false;
+    });
+  }
+  function fimLado() {
+    var v = lv; sub = "ok"; ocupado = true; v.segura = false; el.acao.classList.remove("segurando"); Som.paraJato(); paraGuia();
+    placar.vol[ladoN - 1] = Math.round(v.vol); rotuloAcao(); pressaoHud(0); el.forca.setAttribute("opacity", 0);
+    Som.acerto(); sobeTexto(240, 196, "Narina " + nomeLado(sg) + ": limpa!", "#1f9d6b", 18);
+    dicaLivre("Lado " + nomeLado(sg) + " limpo!", ladoN === 1 ? "Cerca de 120 mL, metade do frasco, entraram por uma narina e saíram pela outra." : "Os dois lados limpos, com o frasco inteiro: 240 mL.", "bom");
+    anuncia("Narina " + nomeLado(sg) + " limpa!");
+    var mov = { x: 0 }; el.movim.setAttribute("opacity", 0);
+    depois(D(1500), function () {
+      el.hud.hidden = true; cena.classList.remove("sem-fala");
+      var nP = ptPerto(narCima());
+      emerge(el.camCorte, el.camPerto, N(), 60, nP, 60, FULL, function () {
+        // de perto: o soro escorrendo pela narina de baixo
+        var g0 = gen, t0 = performance.now(), lo = jatoPerto(0); el.ptRotulos.setAttribute("opacity", 1);
+        fala("Saiu pela outra narina!"); Som.agua();
+        anima(D(1600), function (t) { jatoPerto(t < .7 ? Math.min(1, t * 4) : (1 - t) / .3); if (Math.random() < .25) pinga(el.ptGotas, lo.x + (Math.random() - .5) * 8, lo.y + 60 + Math.random() * 40, 50); }, function () {
+          jatoPerto(0);
+          if (ladoN === 1) pedeTroca(); else comecaDepois();
+        });
+      });
+    });
+  }
+  function pedeTroca() {
+    sub = "trocar"; ocupado = false; avisouDemais = false; naFaixaDesde = 0; frascoNaMao = false;
+    anima(D(350), function (t) { el.ptFrasco.setAttribute("opacity", (1 - t).toFixed(2)); el.ptRotulos.setAttribute("opacity", (1 - t).toFixed(2)); });
+    ocupado = true; rosto(el.ptCabeca, "aberto", "sorriso"); fala("Agora o outro lado!");
+    dicaLivre("Agora, o outro lado", "A Bia vira a cabeça para o outro lado: a outra narina fica em cima.");
+    anuncia("Agora o outro lado. A Bia vira a cabeça.");
+    medidor("Para o outro lado", "", 0); rotuloAcao();
+    var t0 = T, t1 = -lado * 42;
+    depois(D(900), function () {
+      anima(D(1300), function (t) { T = t0 + (t1 - t0) * easeInOut(t); poeCabecaPerto(); medidor("Para o outro lado", Math.round(Math.abs(T)) + "°", t); }, trocouLado);
+    });
+  }
+  function trocouLado() {
+    sub = "ok"; ocupado = true; ladoN = 2; rotuloAcao();
+    dicaLivre("Isso!", "Agora a outra narina está em cima. Mesmo cuidado: bico para trás, sem mirar diretamente no septo, e aperto suave.", "bom");
+    rosto(el.ptCabeca, "aberto", "aaa"); fala("Aaaaa…"); frascoNaMao = true; poeFrascoPerto();
+    anima(D(350), function (t) { el.ptFrasco.setAttribute("opacity", t.toFixed(2)); el.ptRotulos.setAttribute("opacity", t.toFixed(2)); });
+    depois(D(1400), function () { fala(""); entraCorte(); });
+  }
+  function comecaLavar() {
+    estado = "lavar"; jogo.dataset.estado = estado; sub = "intro"; ocupado = true; passoVisual(2); escondeBotoes(); ladoN = 1; TIPO_VISTO = {};
+    ideia(); semBotoes(); rotuloAcao();
+    poeFrascoBan(); el.banFrasco.setAttribute("opacity", 0);
+    anima(D(450), function (t) { el.banFrasco.setAttribute("opacity", t.toFixed(2)); });
+    fala("Bico na narina de cima…");
+    dicaLivre("Passo 2 · Lavar", "Frasco cheio: 240 mL. O bico vai encostado na narina de cima, a " + nomeLado(lado) + ".");
+    anuncia("Passo 2, lavar. O bico vai na narina de cima.");
+    medidor("Frasco", "240 mL", 1, "linear-gradient(90deg,#7fd3ff,var(--azul))");
+    depois(D(1700), function () {
+      fala("");
+      // de longe para perto: o rosto da Bia ocupa a tela
+      frascoNaMao = true; poeCabecaPerto(); rosto(el.ptCabeca, "aberto", "aaa"); el.ptFrasco.setAttribute("opacity", 1); el.ptRotulos.setAttribute("opacity", 1);
+      jatoPerto(0);
+      mergulha(el.camBan, el.camPerto, ptBan(NARIZ), 130, ptPerto(NARIZ), 130 * 1.4 / BAN.S, FULL, function () {
+        dicaLivre("De perto", "Bico encostado na narina de cima, sem empurrar para dentro. Boca aberta. O soro vai sair pela narina de baixo.");
+        depois(D(2200), entraCorte);
+      });
+    });
+  }
+
+  /* ----- depois da lavagem ----- */
+  function comecaDepois() {
+    sub = "ok"; ocupado = true; frascoNaMao = false; rotuloAcao();
+    anima(D(400), function (t) { el.ptFrasco.setAttribute("opacity", (1 - t).toFixed(2)); el.ptRotulos.setAttribute("opacity", (1 - t).toFixed(2)); });
+    var t0 = T;
+    anima(D(900), function (t) { T = t0 * (1 - easeInOut(t)); poeCabecaPerto(); }, function () {
+      rosto(el.ptCabeca, "aberto", "sorriso"); fala("Pronto, os dois lados!");
+      iDepois = 0; passoVisual(3); perguntaDepois();
+    });
+  }
+  function perguntaDepois() {
+    var d = DEPOIS[iDepois]; sub = "depois"; ocupado = false; configura("depois");
+    ideia(d.n, d.txt); dicaLivre("Passo 3 · Depois", d.txt + " Escolha uma resposta.");
+    anuncia(d.txt + " 1: " + d.b[0][1] + ". 2: " + d.b[1][1] + ".");
+    rotuloAcao(); acorda();
+  }
+  function respondeDepois(i) {
+    if (estado !== "lavar" || sub !== "depois") return;
+    var d = DEPOIS[iDepois], b = [el.b1, el.b2][i], k = d.b[i][0], ok = k === d.certa; if (b.disabled) return;
+    marca(b, ok); paraGuia();
+    if (ok) { Som.acerto(); vibra(15); semBotoes(); b.classList.add("sim"); fala(d.fala); dicaLivre("Isso!", d.ok, "bom"); anuncia(d.ok); sub = "depois-resp"; ocupado = true; rotuloAcao(); paraGuia(); depois(D(2600), proximoDepois); }
+    else { placar.depoisErros++; Som.erro(); vibra([30, 40, 30]); b.disabled = true; dicaLivre("Assim não", d.erro, "ruim"); anuncia(d.erro); }
+  }
+  function proximoDepois() {
+    if (sub !== "depois-resp") return;
+    if (iDepois >= DEPOIS.length - 1) { finaliza(); return; }
+    iDepois++; perguntaDepois();
+  }
+  function estrelasLav() { return clamp(3 - Math.min(2, placar.forte), 1, 3); }
+  function estrelasDep() { return clamp(3 - Math.min(2, placar.depoisErros), 1, 3); }
+  function finaliza() {
+    estado = "fim"; jogo.dataset.estado = estado; sub = ""; ocupado = true; ideia(); escondeBotoes(); rotuloAcao(); paraGuia();
+    placar.tempo = Math.round((performance.now() - placar.t0) / 1000);
+    passoVisual(4); fala("Nariz limpinho!"); rosto(el.ptCabeca, "aberto", "sorriso");
+    dicaLivre("Lavagem feita", "A Bia lavou os dois lados do jeito certo. Quando e quantas vezes lavar, quem orienta é o otorrino.", "bom");
+    anuncia("Lavagem feita nos dois lados.");
+    depois(D(2000), mostraResultado);
+  }
+
+
+  /* ---------------- dedo-guia quando a pessoa fica parada ---------------- */
+  var ociosoT = null, fantasmaTok = 0;
+  function acorda() {
+    clearTimeout(ociosoT); paraGuia();
+    var arrasta = estado === "posicao" && (sub === "inclinar" || sub === "virar");
+    if (arrasta) { ociosoT = depois(guiaVisto[sub] ? 2200 : D(350), mostraGuia); }
+    else if (estado === "posicao" || estado === "lavar") ociosoT = depois(5500, mostraGuia);
+  }
+  var guiaVisto = {};
+  function pontaSeta(a, b) { // triângulo na ponta b, vindo de a
+    var dx = b.x - a.x, dy = b.y - a.y, n = Math.sqrt(dx * dx + dy * dy) || 1, ux = dx / n, uy = dy / n, px = -uy, py = ux;
+    return "M" + f1(b.x + ux * 6) + "," + f1(b.y + uy * 6) + " L" + f1(b.x - ux * 12 + px * 10) + "," + f1(b.y - uy * 12 + py * 10) + " L" + f1(b.x - ux * 12 - px * 10) + "," + f1(b.y - uy * 12 - py * 10) + " Z";
+  }
+  function gesto(a, b, txt, ptTxt, dupla) { // seta tracejada e etiqueta mostrando o arrasto
+    el.gestoSeta.setAttribute("d", "M" + f1(a.x) + "," + f1(a.y) + " L" + f1(b.x) + "," + f1(b.y));
+    el.gestoPonta.setAttribute("d", pontaSeta(a, b) + (dupla ? " " + pontaSeta(b, a) : ""));
+    var w = Math.round(txt.length * 7.6 + 30);
+    el.gestoCaixa.setAttribute("x", -w / 2); el.gestoCaixa.setAttribute("width", w);
+    el.gestoTxt.textContent = txt;
+    el.gestoRot.setAttribute("transform", "translate(" + f1(ptTxt.x) + "," + f1(ptTxt.y) + ")");
+    el.gesto.setAttribute("opacity", 1);
+  }
+  function paraGuia() {
+    fantasmaTok++; el.fantasma.setAttribute("opacity", 0); el.gesto.setAttribute("opacity", 0);
+    [el.b1, el.b2, el.b3, el.acao].forEach(function (b) { b.classList.remove("chama"); });
+  }
+  function chama(bs) { bs.forEach(function (b) { if (!b.disabled && !b.hidden) b.classList.add("chama"); }); }
+  function mostraGuia() {
+    if (ocupado || dedo !== null || teclaSeg || (lv && lv.segura)) { acorda(); return; }
+    var B = { x: 240, y: BAN.Y + 20 * BAN.S };
+    if (estado === "posicao" && sub === "inclinar") {
+      var desce = L < FAIXA_L[0]; guiaVisto.inclinar = true;
+      fantasma({ x: 240, y: desce ? B.y - 30 : B.y + 40 }, { x: 240, y: desce ? B.y + 50 : B.y - 20 }, "arrasto");
+      gesto({ x: 338, y: desce ? B.y - 40 : B.y + 50 }, { x: 338, y: desce ? B.y + 50 : B.y - 40 }, desce ? "Clique e arraste para baixo" : "Arraste para cima", { x: 338, y: desce ? B.y - 66 : B.y + 76 });
+    } else if (estado === "posicao" && sub === "virar") {
+      guiaVisto.virar = true;
+      fantasma({ x: 240, y: B.y }, { x: 320, y: B.y }, "arrasto");
+      gesto({ x: 170, y: B.y + 96 }, { x: 310, y: B.y + 96 }, "Clique e arraste para o lado", { x: 240, y: B.y + 128 }, true);
+    }
+    else if (sub === "respirar" || sub === "depois") chama([el.b1, el.b2, el.b3]);
+    else if (sub === "apertar") { var n = N(); fantasma({ x: n.x, y: n.y - 70 }, { x: n.x, y: n.y - 70 }, "segura"); chama([el.acao]); }
+  }
+  function fantasma(de, para, modo) {
+    var tok = ++fantasmaTok, t0 = performance.now(), P = modo === "segura" ? 2600 : 2300, k = esc();
+    var g = el.fantasma, onda = g.querySelector(".onda");
+    (function q(now) {
+      if (tok !== fantasmaTok) { g.setAttribute("opacity", 0); return; }
+      var t = ((now - t0) % P) / P, x = de.x, y = de.y, op = 1, press = 0;
+      if (t < .12) op = t / .12;
+      else if (t < .22) press = (t - .12) / .1;
+      else if (t < .72) { var e = easeInOut((t - .22) / .5); x = de.x + (para.x - de.x) * e; y = de.y + (para.y - de.y) * e; press = 1; }
+      else if (t < .86) { x = para.x; y = para.y; press = 1 - (t - .72) / .14; }
+      else { x = para.x; y = para.y; op = 1 - (t - .86) / .14; }
+      if (reduz()) { x = para.x; y = para.y; op = 1; press = .5; }
+      g.setAttribute("opacity", (op * .95).toFixed(2));
+      g.setAttribute("transform", "translate(" + f1(x) + "," + f1(y) + ") scale(" + (k * (1 - .18 * press)).toFixed(3) + ")");
+      onda.setAttribute("r", (16 + press * 12).toFixed(1)); onda.setAttribute("opacity", (press * .8).toFixed(2));
+      if (!reduz()) requestAnimationFrame(q);
+    })(t0);
+  }
+
+  /* ---------------- resultado, recorde e quiz ---------------- */
+  function calculaEstrelas() { var e = { pos: estrelasPos(), lav: estrelasLav(), dep: estrelasDep() }; e.total = e.pos + e.lav + e.dep; return e; }
+  var CHAVE_REC = "jogo-lavagem-nasal-recorde";
+  function leRecorde() { try { return JSON.parse(localStorage.getItem(CHAVE_REC) || "null"); } catch (e) { return null; } }
+  function salvaRecorde(r) { try { localStorage.setItem(CHAVE_REC, JSON.stringify(r)); } catch (e) {} }
+  function mostraRecordeInicio() {
+    var r = leRecorde(); el.recordeInicio.hidden = !r;
+    if (r) el.recordeInicio.textContent = "Seu melhor: " + r.e + " de 9 estrelas, em " + r.t + " s.";
+  }
+  function mostraResultado() {
+    var e = calculaEstrelas(), rec = leRecorde(), novo = !rec || e.total > rec.e || (e.total === rec.e && placar.tempo < rec.t);
+    if (novo) salvaRecorde({ e: e.total, t: placar.tempo });
+    el.finalTitulo.textContent = "Lavagem feita";
+    el.finalTempo.textContent = "Tempo: " + placar.tempo + " s · " + e.total + " de 9 estrelas" + (novo ? "" : " · Seu melhor: " + rec.e + " estrelas, " + rec.t + " s");
+    var ordem = [["pos", e.pos], ["lav", e.lav], ["dep", e.dep]];
+    $$(".estrelas i").forEach(function (i) { i.classList.remove("acesa"); });
+    ordem.forEach(function (o) { $('.estrelas[data-k="' + o[0] + '"]').setAttribute("aria-label", o[1] + " de 3 estrelas"); });
+    ocupado = false; el.final.hidden = false;
+    var c = el.final.querySelector(".cartao-final"); try { c.focus({ preventScroll: true }); } catch (x) {} el.final.scrollTop = 0;
+    var k = 0;
+    ordem.forEach(function (o) {
+      var is = $$('.estrelas[data-k="' + o[0] + '"] i');
+      for (var j = 0; j < o[1]; j++) (function (i, n) { depois(reduz() ? 0 : 350 + k * 180, function () { i.classList.add("acesa"); }); k++; })(is[j], j);
+    });
+    avisaAltura();
+  }
+  var quizAcertos = 0, quizResp = 0, QUIZ_N = $$(".quiz li").length;
+  $$(".quiz li").forEach(function (li) {
+    var exp = li.querySelector(".quiz-exp"); exp.dataset.base = exp.textContent;
+    li.querySelectorAll("button").forEach(function (b) {
+      b.addEventListener("click", function () {
+        var certa = li.dataset.certa, ok = b.dataset.r === certa;
+        li.querySelectorAll("button").forEach(function (x) { x.disabled = true; if (x.dataset.r === certa) x.classList.add("certa"); });
+        if (!ok) b.classList.add("errada");
+        exp.hidden = false; exp.textContent = (ok ? "Acertou! " : "Não é bem assim. ") + exp.dataset.base;
+        quizResp++; if (ok) { quizAcertos++; Som.estrela(2); } else Som.erro();
+        if (quizResp === QUIZ_N) el.quizTotal.textContent = "Você acertou " + quizAcertos + " de " + QUIZ_N + "." + (quizAcertos === QUIZ_N ? " Excelente!" : "");
+        avisaAltura();
+      });
+    });
+  });
+  function zeraQuiz() {
+    quizAcertos = 0; quizResp = 0; el.quizTotal.textContent = "";
+    $$(".quiz li").forEach(function (li) {
+      li.querySelectorAll("button").forEach(function (x) { x.disabled = false; x.classList.remove("certa", "errada"); });
+      var exp = li.querySelector(".quiz-exp"); exp.hidden = true; exp.textContent = exp.dataset.base;
+    });
+  }
+
+  /* ---------------- ações ---------------- */
+  function clicaAcao() {
+    var m = modoAcao(); if (m !== "clique") return;
+    Som.clique();
+
+  }
+  function ferramenta(i) {
+    var b = [el.b1, el.b2, el.b3][i]; if (!b || b.disabled || b.hidden) return;
+    Som.liga(); acorda();
+    if (estado === "posicao" && sub === "respirar") respondeResp(i);
+    else if (estado === "lavar" && sub === "depois") { if (i < 2) respondeDepois(i); }
+  }
+  [el.b1, el.b2, el.b3].forEach(function (b, i) { b.addEventListener("click", function () { ferramenta(i); }); });
+
+  // botão de ação: clique ou segurar
+  el.acao.addEventListener("click", function () { Som.liga(); clicaAcao(); });
+  el.acao.addEventListener("pointerdown", function (e) {
+    if (modoAcao() !== "segurar") return; Som.liga(); e.preventDefault();
+    try { el.acao.setPointerCapture(e.pointerId); } catch (x) {}
+    segurar(true);
+  });
+  ["pointerup", "pointercancel", "lostpointercapture"].forEach(function (t) { el.acao.addEventListener(t, function () { if (lv && lv.segura) segurar(false); }); });
+  el.acao.addEventListener("keydown", function (e) {
+    if ((e.key === " " || e.key === "Enter") && modoAcao() === "segurar") { if (!e.repeat) { Som.liga(); segurar(true); } e.preventDefault(); }
+  });
+  el.acao.addEventListener("keyup", function (e) { if ((e.key === " " || e.key === "Enter") && lv && lv.segura) { segurar(false); e.preventDefault(); } });
+  el.acao.addEventListener("contextmenu", function (e) { e.preventDefault(); });
+
+  /* ---------------- toque e mouse na cena ---------------- */
+  var ultimo = null;
+  svg.addEventListener("pointerdown", function (e) {
+    if (e.button > 0 || dedo !== null) return;
+    Som.liga(); var p = svgPt(e); arrasto = null;
+    if (estado === "posicao" && sub === "inclinar") arrasto = { tipo: "L" };
+    else if (estado === "posicao" && sub === "virar") arrasto = { tipo: "T" };
+    else if (estado === "lavar" && sub === "apertar") arrasto = { tipo: "aperto" };
+    if (!arrasto) return;
+    e.preventDefault(); dedo = e.pointerId; ultimo = p; paraGuia(); clearTimeout(ociosoT);
+    try { svg.setPointerCapture(e.pointerId); } catch (x) {}
+    cena.classList.add("arrastando");
+    if (arrasto.tipo === "aperto") segurar(true);
+  });
+  svg.addEventListener("pointermove", function (e) {
+    if (dedo === null || e.pointerId !== dedo || !arrasto) return;
+    var p = svgPt(e), dx = p.x - ultimo.x, dy = p.y - ultimo.y; ultimo = p;
+    if (arrasto.tipo === "L") inclina(dy * .45);
+    else if (arrasto.tipo === "T") vira(dx * .45);
+  });
+  function soltaDedo(e, cancelado) {
+    if (dedo === null || (e && e.pointerId !== dedo)) return;
+    var a = arrasto; dedo = null; arrasto = null; cena.classList.remove("arrastando");
+    if (!a) return;
+    if (a.tipo === "aperto") segurar(false);
+    acorda();
+  }
+  svg.addEventListener("pointerup", function (e) { soltaDedo(e, false); });
+  svg.addEventListener("pointercancel", function (e) { soltaDedo(e, true); });
+  svg.addEventListener("contextmenu", function (e) { if (estado === "lavar") e.preventDefault(); });
+
+  /* ---------------- teclado ---------------- */
+  function noFormulario(t) { return t && (t.tagName === "INPUT" || t.tagName === "TEXTAREA" || t.isContentEditable); }
+  document.addEventListener("keydown", function (e) {
+    if (noFormulario(e.target) || !el.inicio.hidden || !el.final.hidden || e.ctrlKey || e.metaKey || e.altKey) return;
+    var k = e.key, feito = true;
+    if (k === "1" || k === "2" || k === "3") {
+      var i = +k - 1;
+      if ((estado === "posicao" && sub === "respirar") || (estado === "lavar" && sub === "depois" && i < 2)) ferramenta(i);
+      else feito = false;
+    } else if (k === "ArrowUp" || k === "ArrowDown") {
+      if (estado === "posicao" && sub === "inclinar") { teclaSeg = true; inclina(k === "ArrowDown" ? 3 : -3); } else feito = false;
+    } else if (k === "ArrowLeft" || k === "ArrowRight") {
+      var s = k === "ArrowRight" ? 1 : -1;
+      if (sub === "virar") { teclaSeg = true; vira(s * 3); }
+      else feito = false;
+    } else feito = false;
+    if (feito) { Som.liga(); acorda(); e.preventDefault(); }
+  });
+  document.addEventListener("keyup", function (e) { if (/^Arrow/.test(e.key)) teclaSeg = false; });
+  cena.addEventListener("keydown", function (e) {
+    if (e.target !== cena) return;
+    if (e.key === " " || e.key === "Enter") {
+      var m = modoAcao();
+      if (m === "segurar") { if (!e.repeat) { Som.liga(); segurar(true); } e.preventDefault(); }
+    }
+  });
+  cena.addEventListener("keyup", function (e) { if ((e.key === " " || e.key === "Enter") && lv && lv.segura) { segurar(false); e.preventDefault(); } });
+
+  /* ---------------- som, começar, recomeçar ---------------- */
+  el.som.setAttribute("aria-pressed", Som.mudo); el.som.setAttribute("aria-label", Som.mudo ? "Ligar o som" : "Desligar o som");
+  el.som.addEventListener("click", function () { Som.liga(); var m = Som.alterna(); el.som.setAttribute("aria-pressed", m); el.som.setAttribute("aria-label", m ? "Ligar o som" : "Desligar o som"); });
+
+  function cenaInicial() {
+    [el.camPerto, el.camCorte].forEach(function (g) { camada(g, 0); g.removeAttribute("transform"); });
+    camada(el.camBan, 1); el.camBan.removeAttribute("transform"); poeCam(FULL);
+    L = 0; T = 0; poeCabecaBan(); rosto(el.banCabeca, "aberto", "reta"); rosto(el.ptCabeca, "aberto", "reta");
+    el.banFrasco.setAttribute("opacity", 0); el.encarte.setAttribute("opacity", 0); el.arco.setAttribute("opacity", 0);
+    el.hud.hidden = true; el.hud.classList.remove("no-topo", "a-direita"); cena.classList.remove("sem-fala", "arrastando");
+    el.acao.classList.remove("segurando");
+    frascoNaMao = false; el.ptFrasco.setAttribute("opacity", 0); el.ptRotulos.setAttribute("opacity", 0); poeCabecaPerto(); jatoPerto(0);
+    while (el.ptGotas.firstChild) el.ptGotas.removeChild(el.ptGotas.firstChild);
+    el.bico.setAttribute("opacity", 0); el.miraZona.setAttribute("opacity", 0); el.miraLinha.setAttribute("opacity", 0);
+    el.rastro.setAttribute("d", "M0,0"); el.movim.setAttribute("d", "M0,0"); if (rastroB) rastroB.setAttribute("d", "M0,0");
+    el.fluxoOuvido.setAttribute("opacity", 0); el.orelha.setAttribute("opacity", 0); el.corteEntra.setAttribute("opacity", 0); el.corteSai.setAttribute("opacity", 0);
+    while (el.gotas.firstChild) el.gotas.removeChild(el.gotas.firstChild);
+    limpaFx(); ideia(); fala("");
+    try { var cx = el.confete.getContext("2d"); cx.clearRect(0, 0, el.confete.width, el.confete.height); } catch (x) {}
+  }
+  function comeca() {
+    gen++; clearTimeout(ociosoT); paraGuia(); guiaVisto = {}; Som.paraJato();
+    estado = "inicio"; sub = ""; ocupado = false; arrasto = null; dedo = null; teclaSeg = false;
+    iDepois = 0; lado = 1; ladoN = 1; lv = null; mira = 0; avisouDemais = false; naFaixaDesde = 0; TIPO_VISTO = {};
+    zeraPlacar(); zeraQuiz(); placar.t0 = performance.now();
+    el.inicio.hidden = true; el.final.hidden = true;
+    cenaInicial(); comecaPosicao();
+  }
+  el.comecar.addEventListener("click", function () { Som.liga(); Som.clique(); comeca(); try { cena.focus({ preventScroll: true }); } catch (x) {} });
+  el.reiniciar.addEventListener("click", function () { Som.liga(); comeca(); });
+  el.denovo.addEventListener("click", function () { Som.liga(); comeca(); try { cena.focus({ preventScroll: true }); } catch (x) {} });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !el.final.hidden) el.denovo.focus(); });
+  // se a aba perde o foco no meio de um "segurar", solta
+  window.addEventListener("blur", function () {
+    teclaSeg = false;
+    if (dedo !== null) soltaDedo(null, true);
+    if (lv && lv.segura) segurar(false);
+  });
+
+  /* ---------------- incorporação (iframe) ---------------- */
+  function avisaAltura() {
+    if (window.parent === window) return;
+    var h = document.documentElement.scrollHeight;
+    if (!el.final.hidden) { var c = el.final.querySelector(".cartao-final"); h = Math.max(h, c.offsetHeight + 40); }
+    try { window.parent.postMessage({ tipo: "jogo-lavagem-nasal:altura", altura: h }, "*"); } catch (e) {}
+  }
+  window.addEventListener("resize", avisaAltura); window.addEventListener("load", avisaAltura);
+
+  /* estado inicial */
+  zeraPlacar(); cenaInicial(); passoVisual(0); rotuloAcao(); mostraRecordeInicio();
+
+  /* auxiliares para testes automatizados */
+  window.JOGO_LAVAGEM = {
+    versao: 1,
+    estado: function () { return estado; }, sub: function () { return sub; }, ocupado: function () { return ocupado; },
+    placar: function () { return JSON.parse(JSON.stringify(placar)); }, estrelas: calculaEstrelas,
+    sg: function () { return sg; }, L: function () { return L; }, T: function () { return T; }, mira: function () { return mira; }, lado: function () { return lado; }, ladoN: function () { return ladoN; },
+    lv: function () { return lv && { p: lv.p, vol: lv.vol, segura: lv.segura, travado: lv.travado }; },
+    inclina: inclina, vira: vira, segurar: segurar, ferramenta: ferramenta,
+    RESP: RESP, DEPOIS: DEPOIS, FAIXA_L: FAIXA_L, FAIXA_T: FAIXA_T
+  };
+})();
+
+</script>
 </body>
 </html>
