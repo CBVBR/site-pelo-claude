@@ -9,7 +9,7 @@ Site do Dr. Crysthian de Brida, otorrinolaringologista em Tangará da Serra (MT)
 - `img/`: fotos do consultório, do médico e dos artigos (`img/art/`)
 - `img/marca/`: o logo (símbolo em cor e em branco, e a versão horizontal)
 - `img/fotos/`: fotos do centro cirúrgico, do laser Fotona e dos cursos
-- `jogos/`: os 7 jogos educativos para pacientes (epistaxe, espinha, miçanga, NightLase, ouvido, splint e tubo de ventilação). Abra `jogos/index.html` para ver todos.
+- `jogos/`: os 8 jogos educativos para pacientes (epistaxe, espinha, lavagem nasal, miçanga, NightLase, ouvido, splint e tubo de ventilação). Abra `jogos/index.html` para ver todos.
 
 ## Como ver o site no seu computador
 
