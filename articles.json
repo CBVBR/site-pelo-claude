@@ -21,7 +21,9 @@
 "## Depois do tratamento",
 "A audição é acompanhada com novas audiometrias. Quando fica alguma perda, aparelhos auditivos e outras formas de reabilitação ajudam a ouvir melhor, e o zumbido também pode ser tratado.",
 "Se você perdeu a audição de um ouvido de repente, procure um otorrinolaringologista o quanto antes, de preferência no mesmo dia. A avaliação e a conduta são do otorrino."
-]
+],
+"img": "img/art/surdez-subita.jpg",
+"alt": "Homem em casa pela manhã com a mão no ouvido e expressão de estranhamento, como quem percebe que não está ouvindo bem de um lado"
 },
 {
 "id": "nariz-entope-ao-deitar-de-lado",
@@ -44,7 +46,9 @@
 "## O que ajuda",
 "O mais importante é tratar a causa. Na rinite, a lavagem nasal e os sprays de corticoide usados com orientação costumam melhorar bastante. Elevar um pouco a cabeceira pode trazer alívio. Evite descongestionantes nasais vendidos sem receita: eles aliviam na hora, mas o uso contínuo causa efeito rebote e dependência. Quando há desvio de septo ou cornetos muito aumentados, a cirurgia pode ser uma opção.",
 "Se o nariz entope sempre do mesmo lado, mesmo sentado ou em pé, ou se o nariz entupido atrapalha o seu sono, procure um otorrinolaringologista. A avaliação e a conduta são do otorrino."
-]
+],
+"img": "img/art/nariz-entope-ao-deitar-de-lado.jpg",
+"alt": "Mulher deitada de lado na cama à noite, com a mão perto do nariz, como quem sente a narina de baixo entupida"
 },
 {
 "id": "ronco-em-criancas",
@@ -98,7 +102,7 @@
 "Se você respira mal pelo nariz há muito tempo, vale uma avaliação com o otorrinolaringologista."
 ],
 "img": "img/art/desvio-de-septo.jpg",
-"alt": "Médico examinando o nariz de um paciente com endoscópio no consultório"
+"alt": "Mãos do médico com luvas fazendo endoscopia nasal em um paciente sentado, com a imagem do interior do nariz no monitor"
 },
 {
 "id": "polissonografia-tipo-3-resmed",
@@ -164,7 +168,7 @@
 "Amamentação, vacinação em dia, evitar fumaça de cigarro e não dar mamadeira com a criança deitada ajudam a prevenir."
 ],
 "img": "img/art/otite.jpg",
-"alt": "Médico examinando o ouvido de uma criança no colo da mãe"
+"alt": "Mãos do médico examinando com otoscópio o ouvido de uma menina no colo da mãe"
 },
 {
 "id": "rinite-alergica",
