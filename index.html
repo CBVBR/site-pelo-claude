@@ -130,6 +130,22 @@ td.n{text-align:right;font-variant-numeric:tabular-nums;font-weight:600;white-sp
 .art:hover{transform:translateY(-3px);box-shadow:var(--sh)}
 .art .cv{aspect-ratio:16/9}.art .tx{padding:18px 20px 20px;display:flex;flex-direction:column;gap:6px;flex:1}
 .art p{margin:0;color:var(--soft);font-size:15px}.tag{font-size:13px;color:var(--gold2);font-weight:600}.d{font-size:13px;color:var(--soft);margin-top:auto;padding-top:8px}
+/* jogos educativos */
+.jgs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-top:30px}
+.jg{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px;display:flex;flex-direction:column;gap:8px;text-align:left;font:inherit;color:inherit;cursor:pointer;transition:transform .15s,box-shadow .15s}
+.jg:hover{transform:translateY(-3px);box-shadow:var(--sh)}
+.jg .ji{width:54px;height:54px;border-radius:14px;background:var(--aqua);color:var(--navy);display:grid;place-items:center;margin-bottom:4px}
+:root[data-theme=dark] .jg .ji{color:var(--gold)}@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .jg .ji{color:var(--gold)}}
+.jg .ji svg{width:32px;height:32px}
+.jg h3{margin:0}.jg p{margin:0;color:var(--soft);font-size:15px}
+.jg .go{margin-top:auto;padding-top:8px;font-weight:600;font-size:15px;color:var(--gold2)}
+.jnote{margin-top:22px;font-size:14px;color:var(--soft)}
+.jmodal{position:fixed;inset:0;z-index:45;background:var(--bg);display:none;flex-direction:column}
+.jmodal.on{display:flex}
+.jmodal .rbar{position:static}
+.jmodal iframe{flex:1;width:100%;border:0;background:var(--bg)}
+@media(max-width:980px){.jgs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.jgs{grid-template-columns:1fr}}
 /* leitor */
 .reader{position:fixed;inset:0;z-index:40;background:var(--bg);overflow-y:auto;display:none}
 .reader.on{display:block}
@@ -350,7 +366,7 @@ footer b{font-weight:500}
 
 <header><div class="top">
   <a class="logo" href="#inicio"><img src="img/marca/simbolo-cor.png" alt="" width="26" height="47"><span><b>Dr. Crysthian de Brida Vieira</b><small>Otorrinolaringologista</small></span></a>
-  <nav><a href="#sobre">Sobre</a><a href="#areas">Áreas</a><a href="#exames">Exames</a><a href="#procedimentos">Cirurgias</a><a href="#atualizacoes">Atualizações</a><a href="#convenios">Convênios</a><a href="#artigos">Artigos</a><a href="#contato">Contato</a></nav>
+  <nav><a href="#sobre">Sobre</a><a href="#areas">Áreas</a><a href="#exames">Exames</a><a href="#procedimentos">Cirurgias</a><a href="#atualizacoes">Atualizações</a><a href="#convenios">Convênios</a><a href="#artigos">Artigos</a><a href="#jogos">Jogos</a><a href="#contato">Contato</a></nav>
   <a class="btn b-gold" data-book href="#"><svg><use href="#i-cal"/></svg>Agendar</a>
 </div></header>
 
@@ -536,7 +552,15 @@ footer b{font-weight:500}
   <div class="arts" id="arts"><p class="note">Carregando artigos…</p></div>
 </div></section>
 
-<section class="band" id="duvidas" style="background:var(--aqua)"><div class="wrap faq">
+<section class="band" id="jogos" style="background:var(--aqua)"><div class="wrap">
+  <div class="kick">Jogos educativos</div>
+  <h2>Aprenda brincando</h2>
+  <p class="lead">Pequenos jogos sobre nariz, ouvido e garganta, para adultos e crianças. Cada um leva cerca de um minuto e termina com uma explicação simples.</p>
+  <div class="jgs" id="jogoList"></div>
+  <p class="jnote">Ilustrações lúdicas e simplificadas, com finalidade educativa. Não substituem a consulta: em caso de dúvida, procure avaliação do otorrino.</p>
+</div></section>
+
+<section class="band" id="duvidas"><div class="wrap faq">
   <div class="kick">Dúvidas frequentes</div>
   <h2>Perguntas comuns</h2>
   <details><summary>Atende crianças e bebês?</summary><p>Sim. Atendo bebês, crianças e adultos. Ronco, otites de repetição, respiração pela boca e adenoide estão entre os motivos mais comuns de consulta na infância.</p></details>
@@ -574,6 +598,8 @@ footer b{font-weight:500}
 <div class="mbar"><a class="btn b-gold" data-book href="#"><svg><use href="#i-cal"/></svg>Agendar</a><a class="btn b-wa" data-wa href="#"><svg><use href="#i-wa"/></svg>WhatsApp</a></div>
 
 <div class="reader" id="reader" role="dialog" aria-modal="true" aria-label="Artigo"><div class="rbar"><a class="btn b-ghost" href="#artigos" style="min-height:40px">← Artigos</a><a class="btn b-gold" data-book href="#" style="min-height:40px">Agendar</a></div><article class="rin" id="rin"></article></div>
+
+<div class="jmodal" id="jmodal" role="dialog" aria-modal="true" aria-label="Jogo"><div class="rbar"><button type="button" class="btn b-ghost" id="jclose" style="min-height:40px">← Voltar ao site</button><a class="btn b-gold" data-book href="#" style="min-height:40px">Agendar</a></div><iframe id="jframe" title="Jogo educativo" allow="autoplay"></iframe></div>
 
 <script>
 {
@@ -653,6 +679,35 @@ function show(){
 }
 addEventListener('hashchange',show);
 addEventListener('keydown',e=>{if(e.key==='Escape'&&reader.classList.contains('on'))location.hash='artigos'});
+/* Jogos educativos (pasta jogos/) */
+const JOGOS=[
+['splint','Missão splint','Nariz','i-nose','Corte o ponto e retire os splints depois da cirurgia de septo. O ar volta a passar.'],
+['epistaxe','Sangramento nasal','Nariz','i-nose','Onde apertar, para que lado inclinar a cabeça e por quanto tempo segurar.'],
+['micanga','Missão miçanga','Crianças','i-kid','Com luz e um gancho, tire a miçanga do nariz da criança sem empurrar para dentro.'],
+['ouvido','Ouvido limpinho','Ouvido','i-ear','Pelo otoscópio, veja a rolha de cera sair e o tímpano aparecer.'],
+['tubo-ventilacao','Tubo de ventilação','Ouvido','i-ear','Otite com secreção atrás do tímpano: pequena abertura, aspiração e o tubinho no lugar.'],
+['espinha','Espinha de peixe','Garganta','i-throat','Abaixe a língua, procure com a luz e retire a espinha presa na amígdala.'],
+['nightlase','Laser e ronco','Sono','i-moon','Veja por que o palato mole vibra e causa ronco, e como o laser age no tecido.']];
+document.getElementById('jogoList').innerHTML=JOGOS.map(([id,t,tag,ic,d])=>`<button type="button" class="jg" data-jogo="${esc(id)}"><span class="ji"><svg><use href="#${ic}"/></svg></span><span class="tag">${esc(tag)}</span><h3>${esc(t)}</h3><p>${esc(d)}</p><span class="go">Jogar →</span></button>`).join('');
+const jm=document.getElementById('jmodal'),jf=document.getElementById('jframe');
+let jInl=null,jUrl='',jVolta=null;
+try{const el=document.getElementById('jogosInline');if(el)jInl=JSON.parse(el.textContent)}catch(e){}
+function abreJogo(id,btn){
+  const j=JOGOS.find(x=>x[0]===id);if(!j)return;jVolta=btn;
+  if(jUrl){URL.revokeObjectURL(jUrl);jUrl=''}
+  if(jInl&&jInl[id]){jUrl=URL.createObjectURL(new Blob([jInl[id]],{type:'text/html'}));jf.src=jUrl}
+  else jf.src='jogos/'+id+'/index.html?embed=1';
+  jm.setAttribute('aria-label',j[1]);jm.classList.add('on');document.body.style.overflow='hidden';document.getElementById('jclose').focus();
+}
+function fechaJogo(){
+  if(!jm.classList.contains('on'))return;
+  jm.classList.remove('on');jf.src='about:blank';document.body.style.overflow='';
+  if(jUrl){URL.revokeObjectURL(jUrl);jUrl=''}
+  if(jVolta)jVolta.focus();
+}
+document.getElementById('jogoList').addEventListener('click',e=>{const b=e.target.closest('[data-jogo]');if(b)abreJogo(b.dataset.jogo,b)});
+document.getElementById('jclose').addEventListener('click',fechaJogo);
+addEventListener('keydown',e=>{if(e.key==='Escape')fechaJogo()});
 links();
 fetch('articles.json').then(r=>r.json()).then(list=>{LIST=list.slice().sort((a,b)=>b.data.localeCompare(a.data));renderList();show()})
  .catch(()=>{document.getElementById('arts').innerHTML='<p class="note">Não foi possível carregar os artigos agora.</p>'});
