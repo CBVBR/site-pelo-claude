@@ -196,3 +196,6 @@ html.embed .final{position:absolute}
 }
 .jogo[data-estado=fim] .balao{opacity:0}
 .ferramenta[aria-disabled=true]{opacity:.6}
+
+/* Sem comemoração no fim (regra do Dr. Crysthian): sem faixa, confete ou brilho */
+.confete,.tcharam,.conquista,.alivio-msg{display:none!important}

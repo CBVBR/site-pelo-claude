@@ -528,7 +528,7 @@
     nivelCorte = 300; at(el.tmAmbar, "opacity", 0); at(el.tuboCorte, "opacity", 1);
   }
   function sucesso() {
-    irPara("fim"); Som.toca("sucesso"); vibra([20, 80, 20]);
+    irPara("fim"); vibra([20, 80, 20]);
     el.conquista.classList.remove("ativo"); void el.conquista.offsetWidth; el.conquista.classList.add("ativo");
     confete();
     depois(reduz() ? 1600 : 3000, function () {

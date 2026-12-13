@@ -448,7 +448,7 @@
     depois(reduz() ? 1400 : 3100, tcharam);
   }
   function tcharam() {
-    irPara("fim"); rosto("feliz"); Som.toca("sucesso"); vibra([20, 60, 20]);
+    irPara("fim"); rosto("feliz"); vibra([20, 60, 20]);
     el.tcharam.classList.remove("ativo"); void el.tcharam.offsetWidth; el.tcharam.classList.add("ativo");
     confete();
     depois(reduz() ? 1500 : 2600, function () {

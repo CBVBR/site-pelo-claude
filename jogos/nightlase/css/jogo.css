@@ -189,3 +189,6 @@ html.embed .final{position:absolute}
   .cartao-final{animation:none}
 }
 html.reduzido .estrelas circle,html.reduzido .cav-borda,html.reduzido .zona,html.reduzido .parc-tremor{animation:none!important}
+
+/* Sem comemoração no fim (regra do Dr. Crysthian): sem faixa, confete ou brilho */
+.confete,.tcharam,.conquista,.alivio-msg{display:none!important}

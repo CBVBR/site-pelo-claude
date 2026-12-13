@@ -554,7 +554,7 @@
     ocupado = true; rotuloAcao();
     var r = reduz(), espera = r ? 2200 : periodo() * 1000 * 1.15;
     setTimeout(function () {
-      irPara("fim"); Som.toca("sucesso"); vibra(12);
+      irPara("fim"); vibra(12);
       el.tcharam.classList.remove("ativo"); void el.tcharam.offsetWidth; el.tcharam.classList.add("ativo");
       brilho();
       setTimeout(function () {

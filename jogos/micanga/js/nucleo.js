@@ -213,7 +213,7 @@
     };
     J.treme = function () { if (reduz()) return; cena.classList.remove("treme"); void cena.offsetWidth; cena.classList.add("treme"); };
     J.tcharam = function () {
-      J.ir("fim"); J.ocupado = true; Som.toca("sucesso"); vibra([20, 60, 20]);
+      J.ir("fim"); J.ocupado = true; vibra([20, 60, 20]);
       el.tcharam.classList.remove("ativo"); void el.tcharam.offsetWidth; el.tcharam.classList.add("ativo");
       confete(el.confete, cena);
       setTimeout(function () { J.ocupado = false; el.final.hidden = false; $(".cartao-final", el.final).focus({ preventScroll: true }); avisaAltura(); }, reduz() ? 1500 : 2600);

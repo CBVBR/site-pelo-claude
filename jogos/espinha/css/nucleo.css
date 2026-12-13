@@ -167,3 +167,6 @@ html.embed .final{position:absolute}
 .balao-html{position:absolute;right:12px;top:12px;z-index:3;max-width:62%;padding:7px 13px;border-radius:14px;background:var(--superficie);border:1px solid var(--borda);box-shadow:var(--sombra);font:600 .84rem/1.25 var(--sans);color:var(--texto);pointer-events:none;transform-origin:30% 100%}
 .balao-html::after{content:"";position:absolute;left:26%;bottom:-8px;width:14px;height:14px;background:inherit;border:inherit;border-top:0;border-left:0;transform:rotate(45deg);border-radius:0 0 3px 0}
 @media (max-width:520px){.balao-html{font-size:.78rem;padding:6px 11px}}
+
+/* Sem comemoração no fim (regra do Dr. Crysthian): sem faixa, confete ou brilho */
+.confete,.tcharam,.conquista,.alivio-msg{display:none!important}

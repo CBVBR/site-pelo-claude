@@ -218,3 +218,6 @@ html.embed .final{position:absolute}
   .cartao-final{animation:none}
 }
 html.reduzido .alvo,html.reduzido .sinal,html.reduzido .seta-empurra,html.reduzido .ferramenta.chama,html.reduzido .cena.treme,html.reduzido .tuba-fechada,html.reduzido .crianca *{animation:none!important}
+
+/* Sem comemoração no fim (regra do Dr. Crysthian): sem faixa, confete ou brilho */
+.confete,.tcharam,.conquista,.alivio-msg{display:none!important}
