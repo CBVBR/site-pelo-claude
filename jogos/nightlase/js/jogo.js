@@ -130,7 +130,7 @@
     feita: ["Sessão {k} concluída", "Agora o tecido precisa de tempo para responder…"],
     noite1: ["Depois da 1ª sessão", "Na simulação, o palato ficou um pouco mais firme e o ronco, mais baixo. A próxima sessão começa sozinha em instantes."],
     noite2: ["Depois da 2ª sessão", "Mais espaço para o ar e menos vibração. Falta uma sessão."],
-    noite3: ["Depois da 3ª sessão", "Escute: a respiração ficou calma nesta simulação."],
+    noite3: ["Depois da 3ª sessão", "Escute: a respiração ficou calma nesta simulação. No consultório são 4 sessões; o jogo resume em 3."],
     fim: ["Noite tranquila", "Simulação concluída. Lembre-se: cada caso é diferente."]
   };
   function dica(chave, alerta) {
