@@ -1,0 +1,1520 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Atlas interativo · Dr. Crysthian de Brida · Otorrino em Tangará da Serra – MT</title>
+<meta name="description" content="Atlas interativo de otorrinolaringologia: amígdalas, adenoide, cornetos, desvio de septo e ronco. Arraste a barra e veja o que cresce e o que entope a passagem do ar.">
+<link rel="icon" type="image/png" href="../img/marca/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lora:wght@500;600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script>(function(){var h=document.documentElement;var e=/[?&]embed=1/.test(location.search);try{e=e||window.self!==window.top}catch(x){e=true}if(e)h.classList.add('embed');if(!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches))h.classList.add('cine')})();</script>
+<style>
+:root{
+  --fundo:#fbfcfd;--fundo-alt:#f1f4f7;--superficie:#ffffff;
+  --texto:#14212f;--texto-2:#566475;--borda:#dde4ea;--titulo:#2C4C5B;
+  --primario:#2C4C5B;--primario-txt:#fff;--realce:#3d5f82;--aco:#A9BDB3;
+  --sombra:0 18px 40px -22px rgba(13,32,54,.35);--raio:18px;
+  --serif:Lora,Georgia,"Times New Roman",serif;--sans:Inter,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+  color-scheme:light}
+*,*::before,*::after{box-sizing:border-box}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;font:16px/1.6 var(--sans);color:var(--texto);background:var(--fundo);overflow-x:hidden;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:var(--serif);color:var(--titulo);font-weight:600;line-height:1.15;margin:0 0 .5em;text-wrap:balance}
+h2{font-size:clamp(28px,3.6vw,42px)}h3{font-size:1.25rem}
+p{margin:0 0 1em}
+a{color:var(--realce)}
+:focus-visible{outline:3px solid #A9BDB3;outline-offset:3px;border-radius:6px}
+.wrap{width:min(1160px,100% - 32px);margin-inline:auto}
+.ic{width:1.15em;height:1.15em;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none;vertical-align:-.2em}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.55em;min-height:48px;padding:.7em 1.3em;border-radius:999px;border:1.5px solid transparent;font:600 1rem/1.2 var(--sans);text-decoration:none;cursor:pointer}
+.btn-primario{background:var(--primario);color:var(--primario-txt)}
+.secao{padding:40px 0 64px}
+.cab{max-width:760px;margin-bottom:28px}
+.cab p:last-child{color:var(--texto-2);margin:0}
+.sobretitulo{font-size:15px;font-weight:600;color:#3d5f82;margin-bottom:10px;display:flex;align-items:center;gap:10px}
+.sobretitulo::before{content:"";width:28px;height:1.5px;background:#A9BDB3}
+.topo{position:sticky;top:0;z-index:10;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px max(4vw,16px);background:color-mix(in srgb,var(--fundo) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--borda)}
+.topo a{text-decoration:none}
+.marca{display:flex;align-items:center;gap:10px;color:var(--titulo);font:600 17px/1.2 var(--serif)}
+.marca img{width:20px;height:auto}
+.marca small{display:block;font:500 10.5px/1.3 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--texto-2)}
+.topo .btn{min-height:40px;padding:.5em 1.1em;font-size:.95rem}
+.voltar{color:var(--titulo);font-weight:600;font-size:.95rem}
+html.embed .topo{display:none}
+html.embed .secao{padding-top:24px}
+@media (max-width:600px){.marca small{display:none}.marca span{font-size:15px}}
+
+/* ---- atlas (copiado do site antigo, versão 4, cores da marca nova) ---- */
+/* Atlas interativo — versão 4 */
+:root{--atlas-papel:#f8f2ec;--atlas-ar:#fdfaf6;--atlas-borda:#eadfd3}
+
+.atlas-sec{background:var(--fundo)}
+.atlas-abas{display:none}
+.atlas-painel{display:grid;gap:18px;margin-bottom:28px}
+.atlas-controles h3{font-size:1.45rem;margin-bottom:.4em}
+.atlas-texto p{color:var(--texto-2)}
+.atlas-graus{list-style:none;padding:0;margin:0 0 14px;display:grid;gap:6px;font-size:.93rem}
+.atlas-graus li{display:flex;gap:10px;align-items:baseline;padding:8px 12px;border-radius:10px;background:var(--superficie);border:1px solid var(--borda);color:var(--texto-2)}
+.atlas-graus strong{min-width:4.6em;color:var(--titulo);font-weight:600}
+.atlas-rodape{display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between;margin-top:8px;padding:18px 20px;border-radius:var(--raio);background:var(--superficie);border:1px solid var(--borda)}
+.atlas-aviso{display:flex;gap:10px;margin:0;flex:1 1 420px;font-size:.93rem;color:var(--texto-2)}
+.atlas-aviso .ic{color:#c98a17;width:22px;height:22px;margin-top:2px}
+.atlas-creditos{font-size:.8rem;color:var(--texto-2);margin:14px 0 4px}
+.atlas-fontes{font-size:.8rem;color:var(--texto-2)}
+.atlas-fontes summary{cursor:pointer;font-weight:600;color:var(--realce);min-height:32px;display:flex;align-items:center}
+.atlas-fontes ul{padding-left:18px;margin:6px 0 0}
+
+/* ---------- Com JavaScript ---------- */
+.atlas-js .atlas-abas{display:flex;gap:6px;padding:5px;margin:0 0 18px;border-radius:999px;background:var(--superficie);border:1px solid var(--borda);overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;scroll-snap-type:x proximity;max-width:100%;width:max-content}
+.atlas-js .atlas-abas::-webkit-scrollbar{display:none}
+.atlas-aba{flex:none;scroll-snap-align:center;min-height:44px;padding:8px 18px;border-radius:999px;border:0;background:transparent;color:var(--texto);font:600 .95rem var(--sans);cursor:pointer;white-space:nowrap;transition:background .2s,color .2s}
+.atlas-aba:hover{background:var(--fundo-alt)}
+.atlas-aba[aria-selected="true"]{background:var(--primario);color:var(--primario-txt)}
+.atlas-js .atlas-painel{grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:34px;align-items:start;margin:0}
+.atlas-js .atlas-painel[hidden]{display:none!important}
+.atlas-figura{position:relative;margin:0}
+.atlas-palco{position:relative;aspect-ratio:1/1;width:100%;border-radius:24px;overflow:hidden;background:var(--atlas-papel);border:1px solid var(--atlas-borda);box-shadow:var(--sombra);touch-action:manipulation;-webkit-user-select:none;user-select:none}
+.atlas-camada{position:absolute;inset:0;width:100%;height:100%;display:block}
+.atlas-camada.anim,.atlas-camada.fluxo{will-change:transform}
+.atlas-camada.frente,.atlas-camada.fundo{transform:translateZ(0)}
+.atlas-palco .atlas-ar{fill:var(--atlas-ar)}
+.atlas-rot{font:700 15px var(--sans);fill:var(--texto-2);letter-spacing:.08em}
+.atlas-ponto{position:absolute;width:30px;height:30px;margin:-15px 0 0 -15px;border-radius:50%;border:0;padding:0;background:transparent;cursor:pointer;z-index:3;-webkit-tap-highlight-color:transparent}
+.atlas-ponto::before{content:"";position:absolute;inset:7px;border-radius:50%;background:rgba(255,255,255,.92);box-shadow:0 0 0 2px rgba(44,76,91,.55),0 2px 8px rgba(0,0,0,.25)}
+.atlas-ponto::after{content:"+";position:absolute;inset:0;display:grid;place-items:center;font:700 13px/1 var(--sans);color:#2C4C5B}
+.atlas-ponto[aria-pressed="true"]::before{background:#2C4C5B;box-shadow:0 0 0 3px #fff,0 2px 10px rgba(0,0,0,.35)}
+.atlas-ponto[aria-pressed="true"]::after{content:"•";color:#fff}
+.cine .atlas-ponto::before{animation:ponto 2.6s ease-in-out infinite}
+@keyframes ponto{0%,100%{box-shadow:0 0 0 2px rgba(44,76,91,.55),0 0 0 0 rgba(255,255,255,.55)}50%{box-shadow:0 0 0 2px rgba(44,76,91,.55),0 0 0 7px rgba(255,255,255,0)}}
+.atlas-balao{position:absolute;z-index:4;transform:translate(-50%,calc(-100% - 20px));padding:6px 12px;border-radius:10px;background:#2C4C5B;color:#fff;font:600 .85rem/1.3 var(--sans);white-space:nowrap;pointer-events:none;box-shadow:0 6px 18px rgba(0,0,0,.3)}
+.atlas-balao.abaixo{transform:translate(-50%,22px)}
+.atlas-sob{display:flex;align-items:flex-start;gap:12px;margin-top:10px}
+.atlas-legenda{margin:0 2px;flex:1;font-size:.9rem;color:var(--texto-2);min-height:2.9em}
+.atlas-som{flex:none;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:8px 16px 8px 12px;border-radius:999px;border:1.5px solid var(--aco);background:var(--superficie);color:var(--titulo);font:600 .92rem var(--sans);cursor:pointer;transition:background .2s,color .2s,border-color .2s}
+.atlas-som svg{width:22px;height:22px;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.atlas-som .alto{fill:currentColor;stroke:none}
+.atlas-som .ondas{display:none}
+.atlas-som.ligado{background:var(--primario);color:var(--primario-txt);border-color:var(--primario)}
+.atlas-som.ligado .ondas{display:block}
+.atlas-som.ligado .x{display:none}
+.cine .atlas-som.ligado .ondas{animation:somOnda 1.2s ease-in-out infinite}
+@keyframes somOnda{50%{opacity:.35}}
+.atlas-som:focus-visible{outline:3px solid #f2b84b;outline-offset:2px}
+.atlas-legenda strong{color:var(--titulo)}
+.pt-mini{display:inline-block;width:14px;height:14px;border-radius:50%;background:#fff;box-shadow:0 0 0 2px rgba(44,76,91,.55);vertical-align:-2px}
+.atlas-onda{position:relative;margin-top:10px;height:64px;border-radius:14px;background:var(--atlas-papel);border:1px solid var(--atlas-borda);overflow:hidden}
+.atlas-onda canvas{position:absolute;inset:0;width:100%;height:100%}
+.onda-rot{position:absolute;left:12px;bottom:6px;font-size:.7rem;letter-spacing:.06em;color:var(--texto-2);background:color-mix(in srgb,var(--atlas-papel) 80%,transparent);padding:0 4px;border-radius:4px}
+.onda-pausa{position:absolute;right:12px;top:8px;font:700 .72rem var(--sans);letter-spacing:.14em;text-transform:uppercase;color:#e0463c}
+
+.atlas-leitura{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:4px 0 16px}
+.atlas-leitura>div{padding:14px 16px;border-radius:16px;background:var(--superficie);border:1px solid var(--borda)}
+.atlas-leitura strong{display:block;font-family:var(--serif);font-size:clamp(1.5rem,3vw,2rem);font-weight:500;line-height:1.1;color:var(--titulo);font-variant-numeric:tabular-nums}
+.atlas-leitura small{display:block;margin-top:4px;font-size:.8rem;color:var(--texto-2);line-height:1.35}
+.atlas-slider label{display:block;font-weight:600;color:var(--titulo);margin-bottom:6px}
+.as-linha{display:flex;align-items:center;gap:8px}
+.as-passo{flex:none;width:44px;height:44px;border-radius:50%;border:1.5px solid var(--aco);background:var(--superficie);color:var(--titulo);font:600 1.3rem/1 var(--sans);cursor:pointer}
+.as-trilho{position:relative;flex:1;touch-action:pan-y;padding:6px 0 0;cursor:pointer}
+.as-trilho input{-webkit-appearance:none;appearance:none;width:100%;height:44px;margin:0;background:transparent;pointer-events:none;--v:50%}
+.as-trilho input:focus-visible{outline:none}
+.as-trilho input::-webkit-slider-runnable-track{height:12px;border-radius:12px;background:linear-gradient(90deg,#2fbf71,#f0a429 55%,#e0463c) 0 0/100% 100%;box-shadow:inset 0 0 0 1px rgba(0,0,0,.08)}
+.as-trilho input::-moz-range-track{height:12px;border-radius:12px;background:linear-gradient(90deg,#2fbf71,#f0a429 55%,#e0463c)}
+.as-trilho input::-webkit-slider-thumb{-webkit-appearance:none;width:36px;height:36px;margin-top:-12px;border-radius:50%;background:#fff;border:3px solid #2C4C5B;box-shadow:0 4px 12px rgba(0,0,0,.28)}
+.as-trilho input::-moz-range-thumb{width:32px;height:32px;border-radius:50%;background:#fff;border:3px solid #2C4C5B;box-shadow:0 4px 12px rgba(0,0,0,.28)}
+.as-trilho input:focus-visible::-webkit-slider-thumb{box-shadow:0 0 0 4px #f2b84b,0 4px 12px rgba(0,0,0,.28)}
+.as-trilho input:focus-visible::-moz-range-thumb{box-shadow:0 0 0 4px #f2b84b}
+.as-marcas{display:flex;justify-content:space-between;padding:0 12px;font-size:.72rem;color:var(--texto-2);font-variant-numeric:tabular-nums}
+.atlas-medidor{margin-top:14px}
+.am-topo{display:flex;justify-content:space-between;gap:10px;font-size:.85rem;margin-bottom:6px}
+.am-rot{font-weight:600;color:var(--titulo)}
+.am-est{color:var(--oc,var(--texto-2));font-weight:600}
+.am-barra{position:relative;height:10px;border-radius:10px;background:var(--fundo-alt);overflow:hidden;border:1px solid var(--borda)}
+.am-barra::before{content:"";position:absolute;inset:0;right:auto;width:calc(100% - var(--o,0%));background:var(--oc,#2fbf71);border-radius:10px;transition:background-color .3s}
+.am-marca{display:none}
+.atlas-explica{margin:16px 0 6px;padding:12px 14px;border-left:4px solid var(--oc-explica,var(--realce));background:var(--superficie);border-radius:0 12px 12px 0;color:var(--texto);min-height:4.4em}
+.atlas-interativo[data-faixa="0"] .atlas-explica,.atlas-interativo[data-faixa="1"] .atlas-explica{--oc-explica:#2fbf71}
+.atlas-interativo[data-faixa="2"] .atlas-explica{--oc-explica:#f0a429}
+.atlas-interativo[data-faixa="3"] .atlas-explica,.atlas-interativo[data-faixa="4"] .atlas-explica{--oc-explica:#e0463c}
+#atlas-ronco .atlas-interativo[data-faixa="2"] .atlas-explica{--oc-explica:#f0a429}
+.atlas-inverte{margin-top:14px}
+.atlas-ajuste{margin-top:14px;border:1px solid var(--borda);border-radius:14px;padding:4px 14px;background:var(--superficie)}
+.atlas-ajuste summary{cursor:pointer;font-weight:600;color:var(--realce);min-height:42px;display:flex;align-items:center}
+.aj-linha{display:grid;grid-template-columns:9.5em 1fr;gap:10px;align-items:center;padding:6px 0;font-size:.9rem;color:var(--texto-2)}
+.aj-linha input{width:100%;height:32px;accent-color:#2C4C5B;touch-action:pan-y}
+.atlas-js .atlas-texto{margin-top:18px}
+.cap .gancho{margin-left:16px}
+@media (max-width:860px){
+  .atlas-js .atlas-painel{grid-template-columns:1fr;gap:12px}
+  .atlas-js .atlas-abas{width:auto;border-radius:16px}
+  .atlas-palco{border-radius:18px}
+  .atlas-rodape{padding:16px}
+  .atlas-rodape .btn{width:100%}
+  .atlas-legenda{min-height:2.6em;font-size:.86rem}
+  .cap .gancho{margin-left:0;display:flex;margin-top:4px}
+  .atlas-controles h3{font-size:1.2rem;margin-bottom:.35em}
+  .atlas-leitura{gap:8px;margin-bottom:10px}
+  .atlas-leitura>div{padding:9px 12px;border-radius:12px}
+  .atlas-leitura strong{font-size:1.3rem}
+  .atlas-leitura small{font-size:.74rem}
+  .atlas-legenda{margin-top:6px;min-height:2.4em}
+  .atlas-medidor{margin-top:8px}
+  .cine .cap .gancho{font-size:.9rem}
+}
+@media (max-width:380px){.atlas-leitura{grid-template-columns:1fr}.aj-linha{grid-template-columns:1fr}}
+@media print{.atlas-abas,.as-linha,.atlas-ponto{display:none}}
+
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 3.500 2.500 20h19z"/><path d="M12 10v4.500M12 17.300v.2"/></symbol><symbol id="i-cal" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17M8.5 3v4M15.5 3v4"/></symbol></svg>
+<header class="topo"><a class="marca" href="../index.html"><img src="../img/marca/simbolo-cor.png" alt=""><span>Dr. Crysthian de Brida Vieira<small>Otorrinolaringologista</small></span></a><span><a class="voltar" href="../index.html#atlas">← Voltar ao site</a></span></header>
+<main>
+<section class="secao atlas-sec" id="atlas" aria-labelledby="atlas-titulo">
+  <div class="wrap">
+    <header class="cab">
+      <p class="sobretitulo">Atlas interativo</p>
+      <h2 id="atlas-titulo" class="divide">Explore a anatomia: o que cresce e o que entope</h2>
+      <p>Arraste a barra para aumentar ou diminuir cada estrutura e veja, em porcentagem, quanto da passagem de ar ela ocupa. Toque nos pontos da imagem para ver o nome de cada parte.</p>
+    </header>
+    <div class="atlas" id="atlas-app">
+      <div class="atlas-abas" role="tablist" aria-label="Estruturas do atlas">
+        <button type="button" class="atlas-aba" role="tab" id="aba-amigdalas" data-vista="amigdalas" aria-controls="atlas-amigdalas" aria-selected="true">Amígdalas</button>
+        <button type="button" class="atlas-aba" role="tab" id="aba-adenoide" data-vista="adenoide" aria-controls="atlas-adenoide" aria-selected="false" tabindex="-1">Adenoide</button>
+        <button type="button" class="atlas-aba" role="tab" id="aba-cornetos" data-vista="cornetos" aria-controls="atlas-cornetos" aria-selected="false" tabindex="-1">Cornetos</button>
+        <button type="button" class="atlas-aba" role="tab" id="aba-septo" data-vista="septo" aria-controls="atlas-septo" aria-selected="false" tabindex="-1">Desvio de septo</button>
+        <button type="button" class="atlas-aba" role="tab" id="aba-ronco" data-vista="ronco" aria-controls="atlas-ronco" aria-selected="false" tabindex="-1">Ronco no sono</button>
+      </div>
+
+      <article class="atlas-painel" id="atlas-amigdalas" data-vista="amigdalas" role="tabpanel" aria-labelledby="aba-amigdalas">
+        <div class="atlas-controles">
+          <h3>Amígdalas (tonsilas palatinas)</h3>
+          <div class="atlas-texto">
+            <p>Ficam dos dois lados da garganta, entre o pilar anterior e o posterior do palato, e fazem parte do sistema de defesa, principalmente na infância. Na consulta, o tamanho é estimado pela parte da largura da orofaringe que elas ocupam (escala de Brodsky).</p>
+            <ol class="atlas-graus" start="0">
+              <li><strong>Grau 0</strong> dentro da loja, entre os pilares</li>
+              <li><strong>Grau 1</strong> menos de 25% da largura</li>
+              <li><strong>Grau 2</strong> de 25% a 50%</li>
+              <li><strong>Grau 3</strong> de 50% a 75%</li>
+              <li><strong>Grau 4</strong> mais de 75%, quase se tocam no meio</li>
+            </ol>
+            <p class="nota">Amígdalas grandes nem sempre causam problema. O que orienta o tratamento são os sintomas, como ronco, pausas na respiração e infecções repetidas.</p>
+          </div>
+        </div>
+      </article>
+
+      <article class="atlas-painel" id="atlas-adenoide" data-vista="adenoide" role="tabpanel" aria-labelledby="aba-adenoide">
+        <div class="atlas-controles">
+          <h3>Adenoide (tonsila faríngea)</h3>
+          <div class="atlas-texto">
+            <p>Fica no alto da garganta, atrás do nariz, na parede de trás da rinofaringe. Não aparece quando se abre a boca: é vista na nasofibroscopia ou na radiografia. Costuma ser maior na infância e diminuir na adolescência.</p>
+            <ol class="atlas-graus" start="1">
+              <li><strong>Grau 1</strong> até 25% da passagem</li>
+              <li><strong>Grau 2</strong> de 25% a 50%</li>
+              <li><strong>Grau 3</strong> de 50% a 75%</li>
+              <li><strong>Grau 4</strong> mais de 75%</li>
+            </ol>
+            <p class="nota">Faixas de obstrução semelhantes às usadas em escalas de nasofibroscopia. O exame também observa se a adenoide encosta na tuba auditiva ou no palato mole.</p>
+          </div>
+        </div>
+      </article>
+
+      <article class="atlas-painel" id="atlas-cornetos" data-vista="cornetos" role="tabpanel" aria-labelledby="aba-cornetos">
+        <div class="atlas-controles">
+          <h3>Cornetos inferiores (conchas nasais)</h3>
+          <div class="atlas-texto">
+            <p>São saliências da parede lateral do nariz, cobertas por mucosa, que aquecem, umedecem e filtram o ar. O inferior é o maior. Ele pode inchar com rinite, frio e ao deitar, e alterna de tamanho ao longo do dia (ciclo nasal).</p>
+            <ol class="atlas-graus" start="1">
+              <li><strong>Grau 1</strong> até 25% do espaço aéreo</li>
+              <li><strong>Grau 2</strong> de 26% a 50%</li>
+              <li><strong>Grau 3</strong> de 51% a 75%</li>
+              <li><strong>Grau 4</strong> de 76% a 100%</li>
+            </ol>
+            <p class="nota">Vista de frente, em corte, como numa tomografia: o lado direito do paciente (D) aparece à esquerda.</p>
+          </div>
+        </div>
+      </article>
+
+      <article class="atlas-painel" id="atlas-septo" data-vista="septo" role="tabpanel" aria-labelledby="aba-septo">
+        <div class="atlas-controles">
+          <h3>Desvio do septo nasal</h3>
+          <div class="atlas-texto">
+            <p>O septo é a parede de cartilagem e osso que divide o nariz em dois lados. Pequenos desvios são muito comuns e geralmente não causam sintomas. Quando o desvio é acentuado, estreita um dos lados, e o corneto do outro lado pode crescer para ocupar o espaço livre.</p>
+            <p class="nota">Não existe uma escala única em porcentagem para o desvio de septo. A intensidade mostrada aqui é ilustrativa; a avaliação considera o exame do nariz, os sintomas e, às vezes, a tomografia.</p>
+          </div>
+        </div>
+      </article>
+
+      <article class="atlas-painel" id="atlas-ronco" data-vista="ronco" role="tabpanel" aria-labelledby="aba-ronco">
+        <div class="atlas-controles">
+          <h3>Ronco: a via aérea durante o sono</h3>
+          <div class="atlas-texto">
+            <p>No sono, os músculos da garganta relaxam. Se o caminho do ar fica estreito, por palato mole longo, língua que recua, amígdalas ou adenoide grandes, o ar acelera e faz os tecidos vibrarem: é o ronco. Quando o fechamento é quase completo, a respiração pode diminuir ou parar por alguns segundos (hipopneia e apneia).</p>
+            <p class="nota">Nem todo ronco é apneia. Só o exame do sono (polissonografia) confirma o diagnóstico.</p>
+          </div>
+        </div>
+      </article>
+
+      <div class="atlas-rodape">
+        <p class="atlas-aviso"><svg class="ic" aria-hidden="true"><use href="#i-alert"/></svg><span><strong>Ilustração educativa e simplificada.</strong> As proporções são aproximadas, não representam nenhum paciente e não servem para diagnóstico. A avaliação do seu caso é feita em consulta, com exame.</span></p>
+        <a class="btn btn-primario ima" data-book href="https://agendarconsulta.com/perfil/dr-crysthian-de-brida-vieira-1757166921" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-cal"/></svg> Agendar avaliação</a>
+      </div>
+      <p class="atlas-creditos">Ilustrações originais feitas para este site, com base em referências anatômicas abertas (Gray’s Anatomy, domínio público; Blausen Medical e Servier Medical Art, CC BY). Escalas: Brodsky (1989), Camacho et al. (2015).</p>
+      <details class="atlas-fontes"><summary>Créditos e fontes do atlas</summary>
+        <ul>
+          <li>Desenhos: ilustrações vetoriais originais (SVG gerado por código), criadas para este site. Não copiam nenhuma imagem de terceiros.</li>
+          <li>Referências visuais de proporção e posição consultadas: Henry Gray, <em>Anatomy of the Human Body</em> (1918), fig. 994, domínio público; Blausen.com staff, “Medical gallery of Blausen Medical 2014”, <em>WikiJournal of Medicine</em>, CC BY 3.0; Servier Medical Art, CC BY 4.0.</li>
+          <li>Brodsky L. Modern assessment of tonsils and adenoids. <em>Pediatr Clin North Am</em>. 1989;36(6):1551-69.</li>
+          <li>Camacho M, et al. Inferior turbinate classification system, grades 1 to 4. <em>Laryngoscope</em>. 2015;125(2):296-302.</li>
+          <li>Cassano P, et al. Adenoid tissue rhinopharyngeal obstruction grading based on fiberendoscopic findings. <em>Int J Pediatr Otorhinolaryngol</em>. 2003;67(12):1303-9. Parikh SR, et al. Validation of a new grading system for endoscopic examination of adenoid hypertrophy. <em>Otolaryngol Head Neck Surg</em>. 2006;135(5):684-7.</li>
+        </ul>
+      </details>
+    </div>
+  </div>
+</section>
+</main>
+<script>
+/* Atlas interativo — Dr. Crysthian de Brida Vieira (versão 4).
+   Ilustrações originais em SVG, geradas por código; sem bibliotecas externas.
+   Cada vista tem camadas: fundo (estático) · fluxo de ar (canvas) · estruturas que mudam · frente (estático). */
+(function () {
+  "use strict";
+  var app = document.getElementById("atlas-app");
+  if (!app || !window.requestAnimationFrame || !window.Path2D) return;
+  var S = window.SITE || {};
+  var NS = "http://www.w3.org/2000/svg";
+  var reduz = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var $ = function (s, r) { return (r || document).querySelector(s); };
+  var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+  var clamp = function (v, a, b) { return v < a ? a : v > b ? b : v; };
+  var suave = function (a, b, x) { x = clamp((x - a) / (b - a), 0, 1); return x * x * (3 - 2 * x); };
+  var f1 = function (n) { return Math.round(n * 10) / 10; };
+  var lerp = function (a, b, k) { return a + (b - a) * k; };
+
+  function el(tag, at, pai) {
+    var e = document.createElementNS(NS, tag);
+    if (at) for (var k in at) e.setAttribute(k, at[k]);
+    if (pai) pai.appendChild(e);
+    return e;
+  }
+  function grad(defs, id, tipo, stops, at) {
+    var g = el(tipo === "r" ? "radialGradient" : "linearGradient", at || {}, defs);
+    g.setAttribute("id", id);
+    stops.forEach(function (s) { el("stop", { offset: s[0], "stop-color": s[1], "stop-opacity": s[2] == null ? 1 : s[2] }, g); });
+    return "url(#" + id + ")";
+  }
+  /* Catmull-Rom -> Bézier */
+  function cr(p, fechado) {
+    var n = p.length, d = "M" + f1(p[0][0]) + " " + f1(p[0][1]), lim = fechado ? n : n - 1;
+    for (var i = 0; i < lim; i++) {
+      var p0 = p[(i - 1 + n) % n], p1 = p[i], p2 = p[(i + 1) % n], p3 = p[(i + 2) % n];
+      if (!fechado) { if (i === 0) p0 = p1; if (i + 2 >= n) p3 = p2; }
+      d += "C" + f1(p1[0] + (p2[0] - p0[0]) / 6) + " " + f1(p1[1] + (p2[1] - p0[1]) / 6) + " " +
+        f1(p2[0] - (p3[0] - p1[0]) / 6) + " " + f1(p2[1] - (p3[1] - p1[1]) / 6) + " " + f1(p2[0]) + " " + f1(p2[1]);
+    }
+    return fechado ? d + "Z" : d;
+  }
+  function blob(cx, cy, rx, ry, n, fase, achata) {
+    var pts = [];
+    for (var i = 0; i < n; i++) {
+      var th = i / n * 6.2832, c = Math.cos(th), s = Math.sin(th);
+      var m = 1 + 0.035 * Math.sin(5 * th + fase) + 0.02 * Math.sin(9 * th + fase * 2);
+      var kx = (achata && c * achata < 0) ? 0.55 : 1;
+      pts.push([cx + rx * c * m * kx, cy + ry * s * m]);
+    }
+    return pts;
+  }
+  var espelha = function (pts) { return pts.map(function (p) { return [400 - p[0], p[1]]; }); };
+  function bez(p0, p1, p2, p3, t) {
+    var u = 1 - t;
+    return [u * u * u * p0[0] + 3 * u * u * t * p1[0] + 3 * u * t * t * p2[0] + t * t * t * p3[0],
+      u * u * u * p0[1] + 3 * u * u * t * p1[1] + 3 * u * t * t * p2[1] + t * t * t * p3[1]];
+  }
+  /* pequena “textura” determinística */
+  function rnd(seed) { var x = Math.sin(seed * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); }
+
+  /* Cores do tecido (iguais no claro e no escuro, como num atlas) */
+  var COR = {
+    mucosa: "#e39297", mucosa2: "#c9606c", fundoG: "#5a1420", osso: "#efe3c9", osso2: "#d7c39c",
+    cart: "#e3ecf0", cart2: "#b8cad3", gord: "#f4dd9c", musc: "#bf5f69", musc2: "#9d4a63", vaso: "#9a2e3f"
+  };
+
+  function camadaSVG(pai, cls) { return el("svg", { viewBox: "0 0 400 400", class: "atlas-camada " + cls, "aria-hidden": "true", focusable: "false", preserveAspectRatio: "xMidYMid meet" }, pai); }
+  function sombraFiltro(defs, id, desvio) {
+    var f = el("filter", { id: id, x: "-20%", y: "-20%", width: "140%", height: "140%" }, defs);
+    el("feGaussianBlur", { stdDeviation: desvio || 4 }, f);
+    return "url(#" + id + ")";
+  }
+
+  /* =====================================================================
+     VISTA 1 — AMÍGDALAS (boca aberta, vista de frente)
+     ===================================================================== */
+  function vistaAmigdalas(pr) {
+    var V = { tipoFluxo: "prof" };
+    V.monta = function (fundo, anim, frente) {
+      var d = el("defs", null, fundo);
+      var gLab = grad(d, pr + "lab", "r", [[0, "#d98a8c"], [0.75, "#c0606a"], [1, "#9e4552"]], { cx: "50%", cy: "50%", r: "55%" });
+      var gCav = grad(d, pr + "cav", "r", [[0, "#6b1a27"], [0.7, "#3c0a14"], [1, "#22050b"]], { cx: "50%", cy: "58%", r: "60%" });
+      var gPar = grad(d, pr + "par", "r", [[0, "#cf6670"], [0.6, "#b04a58"], [1, "#7e2533"]], { cx: "50%", cy: "45%", r: "60%" });
+      var gPP = grad(d, pr + "pp", "l", [[0, "#b54d5a"], [0.5, "#d9737d"], [1, "#b04855"]], { x1: "0", x2: "1", y1: "0", y2: "0" });
+      var somb = sombraFiltro(d, pr + "sb", 5);
+      el("ellipse", { cx: 200, cy: 205, rx: 182, ry: 174, fill: gLab }, fundo);
+      var cp = el("clipPath", { id: pr + "boca" }, d); el("ellipse", { cx: 200, cy: 205, rx: 152, ry: 146 }, cp);
+      var g = el("g", { "clip-path": "url(#" + pr + "boca)" }, fundo);
+      el("rect", { x: 0, y: 0, width: 400, height: 400, fill: gCav }, g);
+      el("path", { d: "M114 330 C108 240 128 150 200 138 C272 150 292 240 286 330 Z", fill: "#2a060c", opacity: 0.6, filter: somb }, g);
+      V.parede = "M118 330 C112 240 130 150 200 140 C270 150 288 240 282 330 Z";
+      el("path", { d: V.parede, fill: gPar }, g);
+      for (var i = 0; i < 26; i++) {
+        var x = 150 + rnd(i) * 100, y = 185 + rnd(i + 40) * 120;
+        el("ellipse", { cx: f1(x), cy: f1(y), rx: f1(3 + rnd(i + 9) * 4), ry: f1(2.5 + rnd(i + 3) * 3), fill: "#e08088", opacity: 0.55 }, g);
+      }
+      for (i = 0; i < 6; i++) {
+        var x0 = 140 + i * 24 + rnd(i) * 8;
+        el("path", { d: "M" + f1(x0) + " 160 C" + f1(x0 + 10) + " 210 " + f1(x0 - 8) + " 250 " + f1(x0 + 6) + " 320", fill: "none", stroke: COR.vaso, "stroke-width": 1, opacity: 0.3 }, g);
+      }
+      // pilares posteriores (palatofaríngeos)
+      var ppE = "M152 160 C141 200 137 252 140 330 L156 330 C153 258 156 206 166 166 Z";
+      el("path", { d: ppE, fill: gPP }, g);
+      el("path", { d: cr(espelha([[152, 160], [141, 220], [140, 330], [156, 330], [154, 240], [166, 166]]), true), fill: gPP }, g);
+      // estruturas animadas
+      var da = el("defs", null, anim);
+      V.gAm = grad(da, pr + "am", "r", [[0, "#f6b3b4"], [0.45, "#e0848b"], [0.85, "#c25a68"], [1, "#9c3b4b"]], { cx: "62%", cy: "38%", r: "70%", fx: "66%", fy: "32%" });
+      var ga = el("g", { "clip-path": "url(#" + pr + "boca)" }, anim);
+      V.am = [0, 1].map(function () {
+        var gg = el("g", null, ga);
+        return { somb: el("path", { fill: "#2a060c", opacity: 0.35 }, gg), corpo: el("path", { fill: V.gAm, stroke: "#a54252", "stroke-width": 1 }, gg),
+          lobos: el("path", { fill: "none", stroke: "#b3505f", "stroke-width": 1.1, "stroke-linecap": "round", opacity: 0.5 }, gg),
+          bordas: el("path", { fill: "none", stroke: "#fbd0d1", "stroke-width": 1.1, "stroke-linecap": "round", opacity: 0.8 }, gg),
+          criptas: el("path", { fill: "none", stroke: "#7a2132", "stroke-width": 1.9, "stroke-linecap": "round" }, gg),
+          poros: el("path", { fill: "#7a2132" }, gg),
+          brilho: el("ellipse", { fill: "#fff", opacity: 0.16 }, gg) };
+      });
+      // frente: palato, úvula, pilares anteriores, língua, dentes, lábios
+      var df = el("defs", null, frente);
+      var gPal = grad(df, pr + "pal", "l", [[0, "#f1b0ae"], [0.7, "#e7949a"], [1, "#d27a83"]], { x1: "0", x2: "0", y1: "0", y2: "1" });
+      var gUv = grad(df, pr + "uv", "l", [[0, "#d46c77"], [0.5, "#ef9ea2"], [1, "#d06873"]], { x1: "0", x2: "1", y1: "0", y2: "0" });
+      var gPA = grad(df, pr + "pa", "l", [[0, "#c25866"], [0.45, "#e48d94"], [0.8, "#eda0a5"], [1, "#d06e79"]], { x1: "0", x2: "1", y1: "0", y2: "0.25" });
+      var gLi = grad(df, pr + "li", "r", [[0, "#f19ca0"], [0.6, "#df7d86"], [1, "#b94c5b"]], { cx: "50%", cy: "15%", r: "90%" });
+      var gDe = grad(df, pr + "de", "l", [[0, "#fffdf6"], [1, "#e6dcc6"]], { x1: "0", x2: "0", y1: "0", y2: "1" });
+      var sbf = sombraFiltro(df, pr + "sbf", 4);
+      var gf = el("g", { "clip-path": "url(#" + pr + "boca)" }, frente);
+      var pal = "M40 20 H360 V210 C338 200 320 186 302 172 C272 150 240 138 214 144 L186 144 C160 138 128 150 98 172 C80 186 62 200 40 210 Z";
+      el("path", { d: pal, fill: "#3a0a12", opacity: 0.45, filter: sbf, transform: "translate(0 5)" }, gf);
+      el("path", { d: pal, fill: gPal }, gf);
+      el("path", { d: "M98 172 C128 150 160 138 186 144 M214 144 C240 138 272 150 302 172", fill: "none", stroke: "#b85866", "stroke-width": 2, opacity: 0.6 }, gf);
+      el("path", { d: "M200 60 V138", stroke: "#c97680", "stroke-width": 1.5, opacity: 0.4 }, gf);
+      for (i = 0; i < 4; i++) el("path", { d: "M" + (150 - i * 6) + " " + (78 + i * 13) + " C175 " + (72 + i * 13) + " 225 " + (72 + i * 13) + " " + (250 + i * 6) + " " + (78 + i * 13), fill: "none", stroke: "#d98990", "stroke-width": 2.5, opacity: 0.35 }, gf);
+      // pilares anteriores (palatoglossos)
+      var paE = [[96, 170], [114, 205], [124, 250], [130, 312], [104, 318], [98, 250], [88, 205], [76, 186]];
+      el("path", { d: cr(paE, true), fill: "#3a0a12", opacity: 0.3, filter: sbf, transform: "translate(4 3)" }, gf);
+      el("path", { d: cr(paE, true), fill: gPA }, gf);
+      el("path", { d: cr(espelha(paE), true), fill: "#3a0a12", opacity: 0.3, filter: sbf, transform: "translate(-4 3)" }, gf);
+      el("path", { d: cr(espelha(paE), true), fill: gPA }, gf);
+      [paE, espelha(paE)].forEach(function (pp, k) {
+        var borda = k ? [pp[0], pp[1], pp[2], pp[3]] : [pp[0], pp[1], pp[2], pp[3]];
+        el("path", { d: cr(borda, false), fill: "none", stroke: "#f7c1c3", "stroke-width": 2.2, opacity: 0.75, "stroke-linecap": "round" }, gf);
+      });
+      vasos(gf, ["M70 60 C110 80 140 70 170 96", "M330 60 C290 80 260 70 230 96", "M120 120 C140 110 160 118 178 112", "M280 120 C260 110 240 118 222 112"], "#b84a5a", 0.3);
+      // úvula
+      var uv = "M189 140 C188 160 185 182 186 198 C187 212 193 220 200 220 C207 220 213 212 214 198 C215 182 212 160 211 140 Z";
+      el("path", { d: uv, fill: "#3a0a12", opacity: 0.4, filter: sbf, transform: "translate(0 4)" }, gf);
+      V.uvula = uv;
+      el("path", { d: uv, fill: gUv }, gf);
+      el("path", { d: "M200 146 C199 170 200 196 200 212", fill: "none", stroke: "#c4606c", "stroke-width": 1, opacity: 0.45 }, gf);
+      el("ellipse", { cx: 195, cy: 196, rx: 3.2, ry: 12, fill: "#fff", opacity: 0.28 }, gf);
+      el("ellipse", { cx: 196, cy: 210, rx: 2, ry: 3, fill: "#fff", opacity: 0.45 }, gf);
+      // língua
+      V.lingua = "M40 400 V306 C72 286 122 262 200 258 C278 262 328 286 360 306 V400 Z";
+      el("path", { d: V.lingua, fill: "#3a0a12", opacity: 0.45, filter: sbf, transform: "translate(0 -5)" }, gf);
+      el("path", { d: V.lingua, fill: gLi }, gf);
+      el("path", { d: "M200 268 C198 300 201 340 200 400", fill: "none", stroke: "#b24a59", "stroke-width": 2.2, opacity: 0.5 }, gf);
+      for (i = 0; i < 70; i++) {
+        var px = 70 + rnd(i + 100) * 260, py = 275 + rnd(i + 200) * 110;
+        if (Math.abs(px - 200) > 140 - (py - 270) * 0.1) continue;
+        el("circle", { cx: f1(px), cy: f1(py), r: f1(1 + rnd(i) * 1.3), fill: "#f6b0b2", opacity: 0.5 }, gf);
+      }
+      el("path", { d: "M80 296 C130 270 270 270 320 296", fill: "none", stroke: "#fff", "stroke-width": 3, opacity: 0.12 }, gf);
+      // dentes
+      function dentes(a0, a1, n, sup) {
+        for (var k = 0; k < n; k++) {
+          var a = a0 + (a1 - a0) * (k + 0.5) / n, cx = 200 + 150 * Math.cos(a), cy = 205 + 144 * Math.sin(a);
+          var ang = a * 180 / Math.PI + 90, w = 26 - Math.abs(k - (n - 1) / 2) * 1.6;
+          el("rect", { x: f1(-w / 2), y: sup ? -4 : -22, width: f1(w - 2), height: 26, rx: 6, fill: gDe, stroke: "#d6cbb2", "stroke-width": 1, transform: "translate(" + f1(cx) + " " + f1(cy) + ") rotate(" + f1(ang) + ")" }, gf);
+        }
+      }
+      dentes(Math.PI * 1.18, Math.PI * 1.82, 10, true);
+      dentes(Math.PI * 0.22, Math.PI * 0.78, 10, false);
+      // lábios por cima
+      el("path", { d: "M18 205 A182 174 0 1 0 382 205 A182 174 0 1 0 18 205 Z M48 205 A152 146 0 1 1 352 205 A152 146 0 1 1 48 205 Z", fill: gLab, "fill-rule": "evenodd" }, frente);
+      el("ellipse", { cx: 200, cy: 205, rx: 152, ry: 146, fill: "none", stroke: "#8e3443", "stroke-width": 3, opacity: 0.55 }, frente);
+    };
+    function blobT(cx, cy, rx, ry, fase) {
+      var pts = [];
+      for (var i = 0; i < 30; i++) {
+        var th = i / 30 * 6.2832, c = Math.cos(th), s = Math.sin(th);
+        var m = 1 + 0.045 * Math.sin(4 * th + fase) + 0.03 * Math.sin(7 * th + fase * 2) + 0.015 * Math.sin(11 * th + fase);
+        var kx = c < 0 ? 0.6 : 1;   // lado lateral achatado (dentro da loja)
+        pts.push([cx + rx * c * m * kx, cy + ry * s * m]);
+      }
+      return pts;
+    }
+    // criptas: [x, y, ângulo, comprimento] em coordenadas normalizadas da amígdala
+    var CRIPTAS = [[0.05, -0.55, 0.3, 0.28], [0.42, -0.32, -0.5, 0.24], [-0.12, -0.18, 0.9, 0.2], [0.3, 0.02, 0.2, 0.3], [0.62, 0.22, -0.9, 0.18], [0.0, 0.3, -0.3, 0.26], [0.36, 0.52, 0.6, 0.22], [-0.2, 0.6, 0.1, 0.16], [0.68, -0.12, 1.2, 0.14], [0.15, 0.75, -0.6, 0.15]];
+    var POROS = [[0.2, -0.42], [0.55, -0.05], [-0.05, 0.08], [0.45, 0.35], [0.12, 0.55], [0.6, 0.6], [-0.15, -0.4]];
+    V.atualiza = function (p) {
+      var xm = 132 + 66 * p, yT = 192 - 24 * p, yB = 296 + 16 * p, cx = (108 + xm) / 2, rx = (xm - 108) / 2 + 2, cy = (yT + yB) / 2, ry = (yB - yT) / 2;
+      var lados = [blobT(cx, cy, rx, ry, 0.7), espelha(blobT(cx, cy, rx, ry, 2.1))];
+      V.bloq = [];
+      var vis = clamp((rx - 7) / 16, 0, 1);
+      lados.forEach(function (pp, k) {
+        var o = V.am[k], dd = cr(pp, true), sx = k ? -1 : 1, cxx = k ? 400 - cx : cx;
+        o.corpo.setAttribute("d", dd); V.bloq.push(dd);
+        o.somb.setAttribute("d", dd); o.somb.setAttribute("transform", "translate(" + (4 * sx) + " 6)");
+        var cri = "", bor = "", por = "", lob = "";
+        CRIPTAS.forEach(function (c) {
+          var x = cxx + c[0] * rx * sx * 0.95, y = cy + c[1] * ry * 0.9, L = c[3] * rx * 1.1 + 1.5, a = c[2] * sx;
+          var dx = Math.cos(a) * L / 2, dy = Math.sin(a) * L / 2, qx = -dy * 0.35, qy = dx * 0.35;
+          cri += "M" + f1(x - dx) + " " + f1(y - dy) + "Q" + f1(x + qx) + " " + f1(y + qy) + " " + f1(x + dx) + " " + f1(y + dy);
+          bor += "M" + f1(x - dx) + " " + f1(y - dy - 1.6) + "Q" + f1(x + qx) + " " + f1(y + qy - 1.6) + " " + f1(x + dx) + " " + f1(y + dy - 1.6);
+        });
+        POROS.forEach(function (c) { var x = cxx + c[0] * rx * sx * 0.95, y = cy + c[1] * ry * 0.9, r = 0.9 + rx * 0.045; por += "M" + f1(x - r) + " " + f1(y) + "a" + f1(r) + " " + f1(r * 0.8) + " 0 1 0 " + f1(2 * r) + " 0a" + f1(r) + " " + f1(r * 0.8) + " 0 1 0 " + f1(-2 * r) + " 0"; });
+        // sulcos entre os lobos
+        [[-0.1, -0.05, 0.75], [0.25, -0.3, 0.6], [0.2, 0.32, 0.55]].forEach(function (c) { var x = cxx + c[0] * rx * sx, y = cy + c[1] * ry; lob += "M" + f1(x) + " " + f1(y) + "q" + f1(c[2] * rx * 0.5 * sx) + " " + f1(-ry * 0.06) + " " + f1(c[2] * rx * sx) + " " + f1(ry * 0.04); });
+        o.criptas.setAttribute("d", cri); o.bordas.setAttribute("d", bor); o.poros.setAttribute("d", por); o.lobos.setAttribute("d", lob);
+        o.criptas.setAttribute("opacity", f1(vis * 0.75)); o.bordas.setAttribute("opacity", f1(vis * 0.7)); o.poros.setAttribute("opacity", f1(vis * 0.6)); o.lobos.setAttribute("opacity", f1(vis * 0.5));
+        o.brilho.setAttribute("cx", f1(cxx + rx * 0.3 * sx)); o.brilho.setAttribute("cy", f1(cy - ry * 0.45));
+        o.brilho.setAttribute("rx", f1(Math.max(1, rx * 0.28))); o.brilho.setAttribute("ry", f1(ry * 0.1));
+      });
+      V.bloq.push(V.uvula, V.lingua);
+      V.centro = [cx + rx * 0.2, cy];
+    };
+    V.regiao = function () { return { d: V.parede, box: [118, 140, 282, 330] }; };
+    V.pontos = [
+      { nome: "Palato mole", desc: "parte de trás do céu da boca, que se move ao engolir e falar.", x: 262, y: 156 },
+      { nome: "Úvula", desc: "a “campainha”, que pende do meio do palato mole.", x: 200, y: 198 },
+      { nome: "Pilar anterior", desc: "prega (arco palatoglosso) que fica na frente da amígdala.", x: 104, y: 232 },
+      { nome: "Pilar posterior", desc: "prega (arco palatofaríngeo) atrás da amígdala.", x: 254, y: 300 },
+      { nome: "Amígdala palatina", desc: "tecido de defesa que fica entre os dois pilares, em cada lado.", x: function () { return V.centro[0]; }, y: function () { return V.centro[1]; } },
+      { nome: "Orofaringe", desc: "o espaço no fundo da garganta por onde o ar passa; as amígdalas grandes estreitam este espaço.", x: 200, y: 245 },
+      { nome: "Língua", desc: "quando a língua fica alta, pode esconder parte das amígdalas no exame.", x: 200, y: 330 }
+    ];
+    V.leitura = function (v) {
+      var vr = Math.round(v), g = vr < 5 ? 0 : vr <= 25 ? 1 : vr <= 50 ? 2 : vr <= 75 ? 3 : 4;
+      var T = [
+        "As amígdalas ficam dentro da loja, entre os pilares, e quase não aparecem.",
+        "Ocupam menos de um quarto da largura da garganta. O ar passa com folga.",
+        "Ocupam de um quarto à metade da largura. Ainda há boa passagem de ar.",
+        "Ocupam mais da metade da largura: a passagem fica estreita e pode contribuir para ronco.",
+        "Ocupam mais de três quartos e quase se tocam no meio (“amígdalas que se beijam”)."
+      ];
+      return { faixa: g, grau: "Grau " + g, escala: "escala de Brodsky", pct: v, pctRotulo: "da largura da orofaringe ocupada", texto: T[g],
+        medidores: [{ rotulo: "Passagem de ar na garganta", obst: v / 100 }],
+        valuetext: Math.round(v) + "% da largura da orofaringe; grau " + g + " de Brodsky" };
+    };
+    return V;
+  }
+
+  /* =====================================================================
+     VISTAS 2 e 5 — CORTE SAGITAL MEDIANO (adenoide e ronco)
+     Mesma anatomia de base; a aba Adenoide mostra a rinofaringe ampliada.
+     ===================================================================== */
+  function texturaFiltro(defs, id, forca) {
+    var f = el("filter", { id: id, x: "0", y: "0", width: "100%", height: "100%", "color-interpolation-filters": "sRGB" }, defs);
+    el("feTurbulence", { type: "fractalNoise", baseFrequency: "0.85", numOctaves: "2", seed: "7", result: "n" }, f);
+    el("feColorMatrix", { "in": "n", type: "matrix", values: "0 0 0 0 0.35  0 0 0 0 0.08  0 0 0 0 0.12  0 0 0 " + (forca || 0.5) + " -0.18", result: "c" }, f);
+    el("feComposite", { "in": "c", in2: "SourceGraphic", operator: "in", result: "t" }, f);
+    var m = el("feMerge", null, f); el("feMergeNode", { "in": "SourceGraphic" }, m); el("feMergeNode", { "in": "t" }, m);
+    return "url(#" + id + ")";
+  }
+  function padraoEsponjoso(defs, id, cor) {
+    var p = el("pattern", { id: id, width: 11, height: 11, patternUnits: "userSpaceOnUse", patternTransform: "rotate(17)" }, defs);
+    [[2, 3, 1.6, 1.1], [7.5, 2, 1.1, 1.5], [5, 7.5, 1.8, 1.2], [9.5, 8.5, 0.9, 0.9], [1, 9, 0.8, 1]].forEach(function (c) {
+      el("ellipse", { cx: c[0], cy: c[1], rx: c[2] * 0.8, ry: c[3] * 0.8, fill: "none", stroke: cor || "#d8c39a", "stroke-width": 0.6 }, p);
+    });
+    return "url(#" + id + ")";
+  }
+  /* osso com cortical, medular esponjosa e sombra interna */
+  function osso(pai, d, gOs, esp, extra) {
+    var at = { d: d, fill: gOs, stroke: "#cdb489", "stroke-width": 2.2, "stroke-linejoin": "round" };
+    for (var k in extra || {}) at[k] = extra[k];
+    el("path", at, pai);
+    el("path", { d: d, fill: esp, opacity: 0.4 }, pai);
+  }
+  function vasos(pai, lista, cor, op) {
+    lista.forEach(function (d) { el("path", { d: d, fill: "none", stroke: cor || "#b2404f", "stroke-width": 0.8, opacity: op || 0.28, "stroke-linecap": "round" }, pai); });
+  }
+
+  function desenhaSagital(fundo, pr) {
+    var d = el("defs", null, fundo);
+    var gTec = grad(d, pr + "tec", "l", [[0, "#f1c9b6"], [0.5, "#e8b6a3"], [1, "#dba193"]], { x1: "0", x2: "1", y1: "0", y2: "0.4" });
+    var gOs = grad(d, pr + "os", "l", [[0, "#faf3e4"], [0.55, "#f0e2c4"], [1, "#e0caa1"]], { x1: "0", x2: "0.3", y1: "0", y2: "1" });
+    var gCer = grad(d, pr + "cer", "r", [[0, "#f1e8ee"], [0.7, "#e3d5df"], [1, "#d4c2d0"]], { cx: "65%", cy: "20%", r: "80%" });
+    var gLum = grad(d, pr + "lum", "l", [[0, "#f0cdc9"], [0.45, "#fcf0ed"], [1, "#efc8c4"]], { gradientUnits: "userSpaceOnUse", x1: "214", y1: "0", x2: "292", y2: "0" });
+    var gPar = grad(d, pr + "par", "l", [[0, "#f8d2cf"], [0.5, "#f1b9b9"], [1, "#e7a2a6"]], { x1: "0", x2: "0", y1: "0", y2: "1" });
+    var gCo = grad(d, pr + "co", "l", [[0, "#f9c6c5"], [0.3, "#efa3a7"], [0.75, "#d9808a"], [1, "#bb5c6b"]], { x1: "0", x2: "0", y1: "0", y2: "1" });
+    var gMus = grad(d, pr + "mus", "l", [[0, "#d98a8d"], [0.5, "#cc7a80"], [1, "#bf6c75"]], { x1: "0", x2: "1", y1: "0", y2: "0" });
+    var gCart = grad(d, pr + "cart", "l", [[0, "#f6fafb"], [0.6, "#dde8ed"], [1, "#c3d4dc"]], { x1: "0", x2: "1", y1: "0", y2: "1" });
+    var gDis = grad(d, pr + "dis", "l", [[0, "#dfe6f1"], [0.5, "#c7d2e6"], [1, "#dfe6f1"]], { x1: "0", x2: "1", y1: "0", y2: "0" });
+    var gMed = grad(d, pr + "med", "l", [[0, "#efe6e0"], [0.5, "#f8f2ec"], [1, "#e8ddd6"]], { x1: "0", x2: "1", y1: "0", y2: "0" });
+    var gDente = grad(d, pr + "de", "l", [[0, "#efe4cb"], [0.55, "#fbf8f0"], [1, "#ffffff"]], { x1: "0", x2: "0", y1: "0", y2: "1" });
+    var gBrilho = grad(d, pr + "bri", "l", [[0, "#fff", 0.55], [1, "#fff", 0]], { x1: "0", x2: "0", y1: "0", y2: "1" });
+    var tx = texturaFiltro(d, pr + "tx", 0.45), esp = padraoEsponjoso(d, pr + "esp"), sb = sombraFiltro(d, pr + "sb", 3), sb2 = sombraFiltro(d, pr + "sb2", 1.6);
+    el("rect", { x: 0, y: 0, width: 400, height: 400, fill: "transparent" }, fundo);
+    var g = el("g", { filter: tx }, fundo);
+    // silhueta (pele e tecidos moles) — perfil genérico, sem traços identificáveis
+    var perfil = [[56, -4], [50, 22], [47, 44], [37, 66], [25, 92], [13, 116], [7, 128], [10, 138], [20, 143], [31, 150], [27, 164], [23, 178], [27, 190], [33, 197], [27, 204], [23, 215], [29, 228], [38, 238], [32, 252], [27, 268], [31, 284], [44, 296], [70, 308], [110, 318], [150, 326], [190, 336], [212, 350], [218, 372], [220, 404]];
+    var sil = cr(perfil, false) + " L404 404 L404 -4 Z";
+    el("path", { d: sil, fill: gTec }, g);
+    el("path", { d: cr(perfil, false), fill: "none", stroke: "#d9a08c", "stroke-width": 3 }, g);
+    el("path", { d: cr(perfil.map(function (p) { return [p[0] + 4, p[1]]; }), false), fill: "none", stroke: "#f6dccd", "stroke-width": 3, opacity: 0.8 }, g);
+    // encéfalo (região do crânio acima da base)
+    var BR = cr([[74, -4], [404, -4], [404, 146], [380, 147], [378, 151], [357, 151], [352, 145], [326, 139], [305, 108], [285, 70], [267, 34], [258, 32], [249, 46], [235, 48], [223, 40], [205, 40], [165, 42], [130, 43], [98, 44], [86, 32], [78, 14]], true);
+    el("path", { d: BR, fill: gCer }, g);
+    // tronco encefálico (ponte e bulbo) seguindo o clivo até o canal vertebral
+    el("path", { d: cr([[270, 24], [300, 18], [318, 52], [324, 92], [336, 124], [358, 140], [362, 160], [376, 160], [380, 136], [404, 124], [404, -4], [262, -4]], true), fill: "#e7d6df", opacity: 0.9 }, g);
+    vasos(g, ["M300 22 C318 56 322 96 338 126", "M110 20 C140 10 170 30 196 18", "M120 34 C150 28 180 38 210 30", "M230 12 C250 20 262 8 284 10"], "#b896ad", 0.5);
+    // ossos: frontal e ossos nasais
+    osso(g, cr([[61, -4], [56, 22], [52, 44], [42, 64], [31, 87], [38, 89], [49, 72], [62, 59], [80, 52], [98, 46], [86, 33], [78, 15], [72, -4]], true), gOs, esp);
+    el("ellipse", { cx: 67, cy: 25, rx: 6.5, ry: 12, fill: gLum, stroke: "#dc8a91", "stroke-width": 1.5 }, g); // seio frontal
+    // cartilagens do nariz (lateral e alar)
+    el("path", { d: "M32 88 C26 100 19 112 13 124 C10 131 12 137 18 140", fill: "none", stroke: "#d4e1e7", "stroke-width": 4.5, "stroke-linecap": "round" }, g);
+    // base do crânio: lâmina cribriforme, esfenoide e clivo
+    var BASE = cr([[98, 46], [130, 45], [165, 44], [205, 42], [222, 42], [234, 50], [248, 48], [258, 34], [267, 36], [284, 72], [304, 110], [324, 140], [318, 148], [300, 132], [280, 114], [256, 100], [232, 95], [215, 99], [211, 84], [202, 62], [165, 51], [130, 52], [98, 53]], true);
+    osso(g, BASE, gOs, esp);
+    el("ellipse", { cx: 237, cy: 72, rx: 19, ry: 14, fill: gLum, stroke: "#dc8a91", "stroke-width": 2 }, g); // seio esfenoidal
+    el("ellipse", { cx: 241, cy: 43, rx: 7, ry: 4.5, fill: "#ecc9a8", stroke: "#d8ab83", "stroke-width": 1 }, g); // hipófise
+    // parede lateral do nariz (septo removido)
+    var NC = cr([[34, 146], [36, 124], [44, 100], [54, 78], [63, 64], [80, 57], [98, 54], [130, 53], [165, 52], [198, 60], [207, 80], [212, 100], [214, 120], [214, 166], [160, 165], [110, 165], [56, 162], [42, 158]], true);
+    el("path", { d: NC, fill: gPar, stroke: "#df9097", "stroke-width": 2.5 }, g);
+    vasos(g, ["M60 140 C90 132 120 140 150 134 C170 130 190 136 210 132", "M70 96 C100 90 130 98 160 92", "M110 70 C140 66 170 72 196 70", "M50 156 C90 160 140 158 210 160"], "#c0505f", 0.25);
+    // conchas (cornetos) superior, média e inferior com sombra do meato
+    var CS = cr([[150, 77], [176, 70], [200, 75], [209, 86], [192, 89], [160, 87]], true);
+    var CM = cr([[95, 106], [108, 93], [150, 89], [190, 97], [210, 109], [208, 120], [172, 118], [130, 116], [104, 119], [93, 113]], true);
+    var CI = cr([[48, 142], [66, 128], [110, 123], [160, 127], [200, 134], [213, 142], [209, 152], [170, 151], [120, 149], [76, 151], [54, 151]], true);
+    [CS, CM, CI].forEach(function (c) {
+      el("path", { d: c, fill: "#8f3a48", opacity: 0.38, filter: sb, transform: "translate(0 5)" }, g);
+      el("path", { d: c, fill: gCo, stroke: "#c0626f", "stroke-width": 1 }, g);
+      el("path", { d: c, fill: gBrilho, opacity: 0.55, transform: "translate(0 -1) scale(1 0.98)" }, g);
+    });
+    // palato duro (maxila) com mucosa oral e rugas
+    var PAL = cr([[38, 152], [52, 160], [110, 164], [160, 164], [201, 167], [200, 175], [160, 178], [110, 179], [72, 180], [60, 190], [56, 202], [48, 203], [42, 192], [36, 170]], true);
+    osso(g, PAL, gOs, esp);
+    el("path", { d: "M62 182 C110 181 160 180 200 177", fill: "none", stroke: "#e49aa0", "stroke-width": 3.2 }, g);
+    [70, 82, 94].forEach(function (x) { el("path", { d: "M" + x + " 183 q4 3 8 0", fill: "none", stroke: "#cf7d86", "stroke-width": 1.4 }, g); });
+    // lábios (orbicular da boca) e dentes incisivos
+    el("path", { d: cr([[28, 152], [38, 156], [44, 172], [42, 196], [34, 198], [27, 190], [23, 178], [27, 164]], true), fill: "#d7848b" }, g);
+    el("path", { d: cr([[33, 200], [40, 204], [44, 222], [40, 238], [30, 232], [24, 218], [27, 206]], true), fill: "#d7848b" }, g);
+    el("path", { d: "M33 198 L41 199", stroke: "#7d2b38", "stroke-width": 1.4 }, g);
+    var DS = cr([[45, 166], [51, 171], [52, 190], [48, 212], [41, 213], [40, 196], [41, 177]], true);
+    var DI = cr([[47, 250], [51, 236], [48, 221], [44, 211], [39, 212], [38, 226], [41, 243]], true);
+    [DS, DI].forEach(function (c) { el("path", { d: c, fill: gDente, stroke: "#d4c6a6", "stroke-width": 1 }, g); });
+    el("path", { d: "M46 172 L46 196 M44 246 L43 226", stroke: "#e4b9a4", "stroke-width": 1.4 }, g);
+    // mandíbula (sínfise) com cortical espessa
+    var MAND = cr([[37, 240], [46, 232], [54, 236], [61, 248], [70, 262], [76, 277], [72, 292], [60, 304], [44, 306], [32, 296], [28, 276], [30, 256]], true);
+    osso(g, MAND, gOs, esp, { "stroke-width": 3.2 });
+    el("path", { d: DI, fill: gDente, stroke: "#d4c6a6", "stroke-width": 1 }, g);
+    // músculos do assoalho da boca: genio-hióideo e milo-hióideo
+    el("path", { d: cr([[72, 279], [140, 299], [206, 315], [210, 326], [140, 312], [70, 291]], true), fill: gMus }, g);
+    el("path", { d: cr([[58, 300], [140, 318], [203, 330], [199, 338], [140, 326], [55, 308]], true), fill: "#d08288" }, g);
+    for (var i = 0; i < 6; i++) el("path", { d: "M" + (84 + i * 20) + " " + (285 + i * 5) + " l18 4.5", stroke: "#a94b5a", "stroke-width": 0.8, opacity: 0.5 }, g);
+    // osso hioide
+    el("ellipse", { cx: 212, cy: 322, rx: 10, ry: 6.5, fill: gOs, stroke: "#cdb489", "stroke-width": 2, transform: "rotate(-25 212 322)" }, g);
+    // músculos pré-vertebrais entre a base do crânio e a faringe
+    el("path", { d: cr([[214, 99], [233, 95], [257, 99], [281, 112], [301, 130], [318, 148], [306, 166], [307, 210], [306, 404], [290, 404], [290, 172], [288, 142], [279, 118], [257, 104], [233, 103], [214, 105]], true), fill: gMus }, g);
+    for (i = 0; i < 9; i++) el("path", { d: "M" + (294 + (i % 3) * 4) + " " + (150 + i * 28) + " l2 24", stroke: "#9b4456", "stroke-width": 0.8, opacity: 0.45 }, g);
+    // luz da faringe e da laringe (parede lateral ao fundo)
+    var LUM = cr([[214, 105], [236, 103], [258, 104], [279, 119], [288, 142], [290, 172], [290, 250], [290, 328], [292, 346], [288, 356], [281, 357], [280, 404], [248, 404], [247, 372], [246, 350], [250, 340], [246, 312], [244, 270], [238, 236], [222, 210], [208, 192], [214, 176]], true);
+    el("path", { d: LUM, fill: gLum }, g);
+    // relevos da parede lateral: tórus tubário, óstio da tuba, recesso faríngeo, pregas e pilares
+    el("path", { d: "M249 122 C262 120 268 132 262 146 C256 156 246 154 244 144 C242 134 244 124 249 122 Z", fill: "#c87d86", opacity: 0.45, filter: sb2 }, g); // recesso faríngeo (sombra)
+    el("path", { d: "M228 126 C240 118 252 124 252 138 C252 150 244 158 236 156 C232 150 236 140 228 136 Z", fill: "#eaa7ac", stroke: "#cf7f88", "stroke-width": 1 }, g); // tórus tubário
+    el("path", { d: "M233 128 C242 125 248 131 247 138", fill: "none", stroke: "#fff", "stroke-width": 2, opacity: 0.45 }, g);
+    el("ellipse", { cx: 228, cy: 140, rx: 4.5, ry: 7, fill: "#8d3846", opacity: 0.8 }, g); // óstio da tuba auditiva
+    el("path", { d: "M242 156 C250 176 256 196 262 214", fill: "none", stroke: "#e2a0a6", "stroke-width": 4, "stroke-linecap": "round", opacity: 0.8 }, g); // prega salpingofaríngea
+    el("path", { d: "M228 206 C236 224 242 240 246 256", fill: "none", stroke: "#dc949b", "stroke-width": 5, "stroke-linecap": "round", opacity: 0.7 }, g); // arco palatoglosso
+    el("path", { d: "M252 214 C262 240 272 268 278 300", fill: "none", stroke: "#dc949b", "stroke-width": 5, "stroke-linecap": "round", opacity: 0.7 }, g); // arco palatofaríngeo
+    vasos(g, ["M268 180 C276 200 272 226 280 250", "M276 260 C282 280 278 300 284 320", "M258 300 C266 318 262 336 270 350"], "#c0505f", 0.3);
+    // pregas da laringe (vestibular e vocal) e ventrículo
+    el("path", { d: "M248 352 C262 349 272 349 281 352", fill: "none", stroke: "#e2a2a7", "stroke-width": 4, "stroke-linecap": "round" }, g);
+    el("path", { d: "M249 358 C262 356 272 356 280 358", fill: "none", stroke: "#a9505d", "stroke-width": 1.6, opacity: 0.7 }, g);
+    el("path", { d: "M248 364 C262 361 272 361 281 364", fill: "none", stroke: "#f1ced0", "stroke-width": 3.4, "stroke-linecap": "round" }, g);
+    el("path", { d: LUM, fill: "none", stroke: "#d98790", "stroke-width": 2.6 }, g);
+    // cartilagens: tireoide, cricoide (arco e lâmina), aritenoide, anel traqueal
+    el("path", { d: cr([[224, 330], [232, 326], [240, 330], [242, 350], [240, 372], [232, 376], [228, 360], [226, 345]], true), fill: gCart, stroke: "#b5c8d1", "stroke-width": 1.4 }, g);
+    el("ellipse", { cx: 240, cy: 384, rx: 7, ry: 6, fill: gCart, stroke: "#b5c8d1", "stroke-width": 1.4 }, g);
+    el("ellipse", { cx: 242, cy: 399, rx: 5, ry: 3.6, fill: gCart, stroke: "#b5c8d1", "stroke-width": 1.2 }, g);
+    el("path", { d: cr([[281, 352], [291, 350], [292, 395], [283, 397]], true), fill: gCart, stroke: "#b5c8d1", "stroke-width": 1.4 }, g);
+    el("path", { d: "M281 350 L284 333 L289 337 L291 350 Z", fill: gCart, stroke: "#b5c8d1", "stroke-width": 1.2 }, g);
+    // esôfago (colabado) atrás da cricoide
+    el("path", { d: "M292 358 C294 372 296 388 296 404", fill: "none", stroke: "#b65a68", "stroke-width": 5 }, g);
+    el("path", { d: "M292 358 C294 372 296 388 296 404", fill: "none", stroke: "#f3d3d0", "stroke-width": 1.2 }, g);
+    // coluna cervical: arco anterior do atlas, dente e corpo do áxis, C3–C5, discos
+    el("path", { d: "M326 196 L326 154 C326 142 346 142 346 154 L346 200 Z", fill: gOs, stroke: "#cdb489", "stroke-width": 2 }, g);
+    el("path", { d: "M326 196 L326 154 C326 142 346 142 346 154 L346 200 Z", fill: esp, opacity: 0.4 }, g);
+    [[306, 197, 352, 252], [306, 262, 350, 298], [306, 308, 350, 342], [306, 352, 350, 386], [306, 396, 350, 430]].forEach(function (v) {
+      var dv = "M" + (v[0] + 7) + " " + v[1] + " H" + (v[2] - 6) + " Q" + v[2] + " " + v[1] + " " + v[2] + " " + (v[1] + 6) + " V" + (v[3] - 6) + " Q" + v[2] + " " + v[3] + " " + (v[2] - 6) + " " + v[3] + " H" + (v[0] + 7) + " Q" + (v[0] - 2) + " " + ((v[1] + v[3]) / 2) + " " + (v[0] + 7) + " " + v[1] + " Z";
+      osso(g, dv, gOs, esp, { "stroke-width": 2.4 });
+    });
+    [253, 299, 343, 387].forEach(function (y) { el("rect", { x: 307, y: y + 1, width: 42, height: 8, rx: 3.5, fill: gDis, stroke: "#b8c4da", "stroke-width": 0.8 }, g); el("ellipse", { cx: 330, cy: y + 5, rx: 8, ry: 2.4, fill: "#aab8d2", opacity: 0.7 }, g); });
+    el("ellipse", { cx: 314, cy: 177, rx: 8, ry: 11, fill: gOs, stroke: "#cdb489", "stroke-width": 2 }, g);
+    el("path", { d: "M349 158 L352 192", stroke: "#e5d9c4", "stroke-width": 4, "stroke-linecap": "round" }, g); // ligamento transverso
+    // canal vertebral: dura-máter e medula
+    el("rect", { x: 356, y: 150, width: 24, height: 260, rx: 8, fill: "#e9dfe8", stroke: "#cdbdcc", "stroke-width": 1.2 }, g);
+    el("rect", { x: 360, y: 146, width: 16, height: 264, rx: 7, fill: gMed }, g);
+    el("path", { d: "M368 150 V404", stroke: "#d8c8d0", "stroke-width": 1 }, g);
+    // arcos posteriores
+    el("ellipse", { cx: 394, cy: 174, rx: 9, ry: 9, fill: gOs, stroke: "#cdb489", "stroke-width": 2 }, g);
+    [[200, 246], [262, 298], [308, 342], [352, 386]].forEach(function (v) { osso(g, "M384 " + v[0] + " H404 V" + v[1] + " H384 Q380 " + ((v[0] + v[1]) / 2) + " 384 " + v[0] + " Z", gOs, esp); });
+    // narina
+    el("ellipse", { cx: 21, cy: 141.5, rx: 6.5, ry: 2.6, fill: "#7a2f3b", opacity: 0.75, transform: "rotate(12 21 141.5)" }, g);
+    return { conchas: [CS, CM, CI] };
+  }
+
+  function vistaSagital(pr, modo) {
+    var ronco = modo === "ronco";
+    var V = { tipoFluxo: "caminho", tempo: ronco, ad: 0.12, pal: 0.12, lin: 0.1, amg: 0.12 };
+    if (!ronco) V.vb = [118, 34, 236, 236];
+    var W0 = [214, 105], W1 = [257, 99], W2 = [287, 119], W3 = [290, 170], CAD = [222, 178];
+    V.monta = function (fundo, anim) {
+      V.base = desenhaSagital(fundo, pr);
+      var da = el("defs", null, anim);
+      var gAd = grad(da, pr + "ad", "r", [[0, "#f6c0c4"], [0.45, "#e898a4"], [0.8, "#cf7084"], [1, "#b2566d"]], { cx: "70%", cy: "25%", r: "85%" });
+      var gPm = grad(da, pr + "pm", "l", [[0, "#f5b8ba"], [0.4, "#e8969d"], [0.8, "#d27581"], [1, "#bd5d6c"]], { x1: "0", x2: "0.35", y1: "0", y2: "1" });
+      var gLi = grad(da, pr + "li", "l", [[0, "#f3aeb0"], [0.08, "#e58e95"], [0.35, "#cf6c76"], [1, "#b04e5e"]], { gradientUnits: "userSpaceOnUse", x1: "0", x2: "0", y1: "182", y2: "320" });
+      var gAm = grad(da, pr + "am", "r", [[0, "#f7bcbe", 0.95], [0.6, "#df8590", 0.9], [1, "#b9556a", 0.85]], { cx: "60%", cy: "35%", r: "70%" });
+      var gEp = grad(da, pr + "ep", "l", [[0, "#f7d6d3"], [1, "#e6aeae"]], { x1: "0", x2: "1", y1: "0", y2: "0" });
+      var gBr = grad(da, pr + "bri", "r", [[0, "#fff", 0.5], [1, "#fff", 0]], { cx: "50%", cy: "50%", r: "50%" });
+      V.adS = el("path", { fill: "#6d2233", opacity: 0.22 }, anim);
+      V.adEl = el("path", { fill: gAd, stroke: "#a94b60", "stroke-width": 1 }, anim);
+      V.adSul = el("path", { fill: "none", stroke: "#9a3c52", "stroke-width": 1.2, "stroke-linecap": "round", opacity: 0.55 }, anim);
+      V.adBr = el("path", { fill: "none", stroke: "#fff", "stroke-width": 2.2, "stroke-linecap": "round", opacity: 0.35 }, anim);
+      V.li = el("path", { fill: gLi, stroke: "#a94a5a", "stroke-width": 1 }, anim);
+      V.liFib = el("path", { fill: "none", stroke: "#a14757", "stroke-width": 0.9, opacity: 0.4 }, anim);
+      V.liMuc = el("path", { fill: "none", stroke: "#f2b0b3", "stroke-width": 3.2, "stroke-linecap": "round" }, anim);
+      V.liBr = el("path", { fill: "none", stroke: "#fff", "stroke-width": 2.4, "stroke-linecap": "round", opacity: 0.3 }, anim);
+      V.am = el("path", { fill: gAm, opacity: 0.85, stroke: "#b04d60", "stroke-width": 1, "stroke-dasharray": "3 2" }, anim);
+      V.amCr = el("path", { fill: "none", stroke: "#8f3141", "stroke-width": 1.3, "stroke-linecap": "round", opacity: 0.6 }, anim);
+      V.palS = el("path", { fill: "#4a1420", opacity: 0.2 }, anim);
+      V.palEl = el("path", { fill: gPm, stroke: "#b35565", "stroke-width": 1 }, anim);
+      V.palM = el("path", { fill: "none", stroke: "#b85d6c", "stroke-width": 2, opacity: 0.45, "stroke-linecap": "round" }, anim);
+      V.palBr = el("path", { fill: "none", stroke: "#fff", "stroke-width": 1.8, opacity: 0.4, "stroke-linecap": "round" }, anim);
+      V.ep = el("path", { fill: gEp, stroke: "#c98c90", "stroke-width": 1.1 }, anim);
+      V.epC = el("path", { fill: "none", stroke: "#eef4f6", "stroke-width": 1.6, "stroke-linecap": "round" }, anim);
+      V.ae = el("path", { fill: "none", stroke: "#e7a6aa", "stroke-width": 3.5, "stroke-linecap": "round", opacity: 0.75 }, anim);
+      V.brilhoUv = el("ellipse", { fill: gBr }, anim);
+    };
+    function faixa(R, c1, c2, T, larg, n, vib) {
+      var sup = [], inf = [], cen = [];
+      for (var i = 0; i <= n; i++) {
+        var u = i / n, p = bez(R, c1, c2, T, u), q = bez(R, c1, c2, T, Math.min(1, u + 0.01)), r = bez(R, c1, c2, T, Math.max(0, u - 0.01));
+        var tx = q[0] - r[0], ty = q[1] - r[1], L = Math.sqrt(tx * tx + ty * ty) || 1, nx = -ty / L, ny = tx / L;
+        var desl = (vib || 0) * u * u, w = larg(u) / 2, cx = p[0] + nx * desl, cy = p[1] + ny * desl;
+        sup.push([cx - nx * w, cy - ny * w]); inf.push([cx + nx * w, cy + ny * w]); cen.push([cx, cy]);
+      }
+      return { sup: sup, inf: inf, cen: cen };
+    }
+    V.atualiza = function (p, t, vib) {
+      if (ronco) { if (!V.manual) { V.pal = p; V.lin = p; V.amg = p; } V.ad = 0.1 + 0.55 * V.amg; }
+      else { V.ad = p; V.pal = 0.12; V.lin = 0.1; V.amg = 0.12; }
+      var ad = V.ad, pal = V.pal, lin = V.lin, amg = V.amg, i, u;
+      var abre = ronco ? 0 : suave(0.45, 0.95, ad) * 12;   // respiração pela boca quando a adenoide é grande
+      // amígdala (lateral, vista por transparência)
+      var rx = 5 + 15 * amg, ry = 12 + 12 * amg, cxA = 270 - 4 * amg, cyA = 252;
+      var dAm = cr(blob(cxA, cyA, rx, ry, 18, 0.9, 0), true); V.am.setAttribute("d", dAm);
+      var crs = ""; [[-0.3, -0.4], [0.2, -0.15], [-0.25, 0.2], [0.25, 0.45], [0, 0.05]].forEach(function (c) { var x = cxA + c[0] * rx, y = cyA + c[1] * ry, L = rx * 0.28; crs += "M" + f1(x - L) + " " + f1(y) + "q" + f1(L) + " " + f1(-L * 0.5) + " " + f1(2 * L) + " 0"; });
+      V.amCr.setAttribute("d", crs); V.amCr.setAttribute("opacity", f1(clamp((rx - 7) / 14, 0, 0.7)));
+      // adenoide sobre a parede posterossuperior da rinofaringe
+      var ext = [], inn = [], sul = "", kmax = 0.05 + 0.9 * ad;
+      for (i = 0; i <= 18; i++) {
+        u = i / 18;
+        var w = bez(W0, W1, W2, W3, u), tg = bez([213, 110], [203, 172], [250, 197], [289, 180], u);
+        var dx = tg[0] - w[0], dy = tg[1] - w[1], L = Math.sqrt(dx * dx + dy * dy) || 1;
+        var k = Math.pow(Math.sin(Math.PI * u), 0.35) * kmax, lob = (0.8 + 2.6 * ad) * Math.sin(u * 30) * Math.sin(Math.PI * u);
+        var ip = [w[0] + dx * k + dx / L * lob, w[1] + dy * k + dy / L * lob];
+        ext.push([w[0] - dx / L * 2, w[1] - dy / L * 2]); inn.push(ip);
+        if (i % 2 === 1 && i < 18 && k > 0.06) sul += "M" + f1(ip[0]) + " " + f1(ip[1]) + "L" + f1(ip[0] - dx * k * 0.45) + " " + f1(ip[1] - dy * k * 0.45);
+      }
+      var dAd = cr(ext.concat(inn.slice().reverse()), true);
+      V.adEl.setAttribute("d", dAd); V.adS.setAttribute("d", dAd); V.adS.setAttribute("transform", "translate(-2 4)"); V.adSul.setAttribute("d", sul);
+      V.adBr.setAttribute("d", cr(inn.slice(4, 12).map(function (q) { return [q[0] + 2, q[1] - 2]; }), false));
+      V.centroAd = [(inn[9][0] + ext[9][0]) / 2, (inn[9][1] + ext[9][1]) / 2];
+      // língua (dorso, base, valécula) com fibras do genioglosso
+      var xb = 251 + 34 * lin;
+      var D = [[47, 208], [58, 200 + abre * 0.3], [90, 186 + abre], [130, 183 + abre], [170, 182 + abre], [205, 187 + abre * 0.6], [226 + 8 * lin, 203 + abre * 0.4], [xb - 8, 228], [xb, 256], [xb + 1, 284], [xb - 2, 302]];
+      var B = [[xb - 6, 309], [xb - 14, 311], [236, 318], [214, 314], [160, 300], [110, 286], [80, 272], [66, 256], [56, 236], [48, 220]];
+      var dLi = cr(D.concat(B), true); V.li.setAttribute("d", dLi);
+      V.liMuc.setAttribute("d", cr(D, false)); V.liBr.setAttribute("d", cr(D.slice(1, 7).map(function (q) { return [q[0], q[1] + 4]; }), false));
+      var fib = "", O = [77, 270];
+      for (i = 1; i < D.length - 1; i++) { var Dq = D[i]; fib += "M" + O[0] + " " + O[1] + "Q" + f1((O[0] + Dq[0]) / 2 - 6) + " " + f1((O[1] + Dq[1]) / 2 + 10) + " " + f1(Dq[0] - 2) + " " + f1(Dq[1] + 6); }
+      V.liFib.setAttribute("d", fib);
+      // palato mole e úvula
+      var T = [246 + 40 * pal, 228 + 18 * pal], th = 17 + 9 * pal;
+      var F = faixa([201, 171], [226, 172], [T[0] - 12, T[1] - 30], T, function (u) { return th * (0.62 + 0.38 * Math.sin(Math.PI * Math.min(u * 1.1, 1) * 0.5 + 0.55)) * (u > 0.82 ? 1.12 : 1); }, 14, vib);
+      var tip = [T[0] + 5, T[1] + 7 + (vib || 0)];
+      var dPal = cr(F.sup.concat([tip], F.inf.slice().reverse()), true);
+      V.palEl.setAttribute("d", dPal); V.palS.setAttribute("d", dPal); V.palS.setAttribute("transform", "translate(2 4)");
+      V.palM.setAttribute("d", cr(F.cen.slice(2, 14), false)); V.palBr.setAttribute("d", cr(F.sup.slice(2, 11).map(function (q) { return [q[0] - 1, q[1] + 2]; }), false));
+      V.brilhoUv.setAttribute("cx", f1(T[0] - 2)); V.brilhoUv.setAttribute("cy", f1(T[1] - 4)); V.brilhoUv.setAttribute("rx", f1(th * 0.3)); V.brilhoUv.setAttribute("ry", f1(th * 0.5));
+      // epiglote e prega ariepiglótica
+      var etip = [Math.min(xb + 17, 287), 284 + 4 * lin];
+      var E = faixa([251, 344], [246, 322], [etip[0] - 7, etip[1] + 14], etip, function (u) { return 5.5 * Math.sin(Math.PI * (0.15 + 0.8 * u)); }, 10, 0);
+      var dEp = cr(E.sup.concat(E.inf.slice().reverse()), true); V.ep.setAttribute("d", dEp); V.epC.setAttribute("d", cr(E.cen.slice(1, 9), false));
+      V.ae.setAttribute("d", "M" + f1(etip[0]) + " " + f1(etip[1]) + " Q" + f1(etip[0] + 10) + " 316 285 334");
+      V.bloq = [dAd, dPal, dLi, dEp, dAm];
+      if (ronco) {
+        V.oVel = clamp(pal * 0.88 + amg * 0.12, 0, 1);
+        V.oOro = clamp(1 - (1 - lin * 0.9) * (1 - amg * 0.55), 0, 1);
+        var mx = Math.max(V.oVel, V.oOro), mn = Math.min(V.oVel, V.oOro);
+        V.obst = clamp(mx + 0.3 * mn * (1 - mx), 0, 1);
+      } else { V.obst = ad; V.oVel = 0.1; V.oOro = 0.08; }
+      V.abre = abre;
+      V.pts = { pal: [T[0] - 6, T[1] - 6], lin: [xb - 12, 268], am: [cxA, cyA], ad: V.centroAd, ep: [etip[0] - 3, etip[1] + 8] };
+    };
+    V.caminhos = function (p) {
+      var oV = V.oVel, oO = V.oOro;
+      if (!ronco) {
+        var a = V.abre / 12, cauda = [[256, 168], [270, 196], [274, 228], [274, 262], [274, 292]];
+        return [
+          { pts: [[110, 150], [150, 150], [190, 151], [214, 150]].concat([[236, 152]], cauda), w: [12, 12, 12, 14, 4 + 26 * (1 - p), 4 + 22 * (1 - p), 24, 26, 26, 26], peso: 0.55 * (1 - p * 0.92) },
+          { pts: [[110, 120], [150, 116], [190, 118], [214, 128]].concat([[236, 146]], cauda), w: [10, 10, 10, 12, 4 + 22 * (1 - p), 4 + 22 * (1 - p), 24, 26, 26, 26], peso: 0.45 * (1 - p * 0.92) },
+          { pts: [[110, 182 + 6 * a], [150, 184 + 9 * a], [190, 186 + 9 * a], [214, 196 + 5 * a], [236, 218], [256, 238], [272, 262], [274, 292]], w: [3 + 6 * a, 3 + 7 * a, 3 + 7 * a, 4 + 6 * a, 10, 18, 24, 24], peso: suave(0.45, 0.9, p) * 0.8 }
+        ];
+      }
+      var cauda2 = [[246, 160], [264, 182], [274, 212], [274, 242], [273, 272], [270, 300], [266, 326], [263, 350], [263, 376], [263, 404]];
+      var wc = [16, 2 + 22 * (1 - oV), 2 + 24 * (1 - oV), 2 + 26 * (1 - oO), 2 + 26 * (1 - oO), 2 + 22 * (1 - oO * 0.7), 14, 10, 12, 12];
+      return [
+        { pts: [[18, 144], [40, 146], [70, 154], [120, 156], [170, 156], [205, 154], [226, 154]].concat(cauda2), w: [4, 7, 7, 7, 7, 8, 10].concat(wc), peso: 0.55 },
+        { pts: [[40, 141], [80, 126], [120, 120], [165, 121], [205, 124], [226, 134]].concat(cauda2), w: [4, 6, 6, 6, 7, 10].concat(wc), peso: 0.45 }
+      ];
+    };
+    V.pontos = ronco ? [
+      { nome: "Palato mole e úvula", desc: "relaxam no sono; quando longos ou espessos, vibram com a passagem do ar.", x: function () { return V.pts.pal[0]; }, y: function () { return V.pts.pal[1]; } },
+      { nome: "Base da língua", desc: "pode recuar ao dormir de barriga para cima e estreitar a garganta.", x: function () { return V.pts.lin[0]; }, y: function () { return V.pts.lin[1]; } },
+      { nome: "Amígdala", desc: "fica na parede lateral (aqui vista em transparência); quando grande, estreita a garganta dos lados.", x: function () { return V.pts.am[0]; }, y: function () { return V.pts.am[1]; } },
+      { nome: "Adenoide", desc: "no alto, atrás do nariz; costuma ser maior em crianças.", x: function () { return V.pts.ad[0]; }, y: function () { return V.pts.ad[1]; } },
+      { nome: "Epiglote e valécula", desc: "a epiglote é a “tampa” da laringe; a valécula é o recesso entre ela e a base da língua.", x: function () { return V.pts.ep[0]; }, y: function () { return V.pts.ep[1]; } },
+      { nome: "Laringe e pregas vocais", desc: "por onde o ar entra na traqueia; aqui ficam as pregas vocais.", x: 264, y: 360 },
+      { nome: "Cavidade nasal e cornetos", desc: "o caminho natural do ar durante o sono, com os três cornetos na parede lateral.", x: 130, y: 136 },
+      { nome: "Coluna cervical", desc: "vértebras do pescoço (C1 a C5), atrás da faringe.", x: 328, y: 280 },
+      { nome: "Mandíbula e osso hioide", desc: "a língua se prende à mandíbula e ao hioide; se a mandíbula recua no sono, a língua recua junto.", x: 52, y: 270 }
+    ] : [
+      { nome: "Adenoide", desc: "tecido de defesa no alto da garganta, atrás do nariz (tonsila faríngea).", x: function () { return V.centroAd[0]; }, y: function () { return V.centroAd[1]; } },
+      { nome: "Coana", desc: "a abertura de trás do nariz, por onde o ar passa para a garganta.", x: 212, y: 158 },
+      { nome: "Tuba auditiva (óstio e tórus)", desc: "abertura do canal que liga a garganta ao ouvido médio; o tórus tubário é a saliência ao redor.", x: 236, y: 140 },
+      { nome: "Cornetos médio e inferior", desc: "saliências da parede do nariz que aquecem e umedecem o ar.", x: 168, y: 138 },
+      { nome: "Seio esfenoidal", desc: "cavidade com ar dentro do osso esfenoide, logo acima da rinofaringe.", x: 237, y: 72 },
+      { nome: "Palato duro", desc: "o céu da boca, de osso, que separa o nariz da boca.", x: 150, y: 172 },
+      { nome: "Palato mole e úvula", desc: "continuação móvel do céu da boca; fecha o nariz ao engolir.", x: 238, y: 206 },
+      { nome: "Atlas (C1) e áxis (C2)", desc: "as duas primeiras vértebras do pescoço, atrás da garganta.", x: 330, y: 222 },
+      { nome: "Língua", desc: "", x: 170, y: 230 }
+    ];
+    V.leitura = ronco ? function () {
+      var v = V.obst * 100, g = v < 20 ? 0 : v < 45 ? 1 : v < 70 ? 2 : v < 90 ? 3 : 4;
+      var nomes = ["Via aérea aberta", "Estreitamento leve", "Estreitamento moderado", "Estreitamento importante", "Fechamento quase completo"];
+      var Tx = [
+        "O ar passa sem dificuldade: respiração silenciosa.",
+        "O ar acelera no ponto mais estreito e o palato mole começa a vibrar: ronco leve.",
+        "A vibração fica mais intensa e o fluxo, turbulento: ronco alto.",
+        "O fluxo de ar diminui (o que se chama hipopneia) e o ronco fica irregular.",
+        "A garganta quase fecha: o ar pode parar por alguns segundos (apneia), até a pessoa despertar parcialmente e voltar a respirar."
+      ];
+      return { faixa: g, grau: nomes[g], escala: "ilustração; não é diagnóstico", pct: v, pctRotulo: "de estreitamento no ponto mais apertado", texto: Tx[g],
+        medidores: [{ rotulo: "Passagem de ar no sono", obst: V.obst }], valuetext: Math.round(v) + "% de estreitamento: " + nomes[g].toLowerCase() };
+    } : function (v) {
+      var vr = Math.round(v), g = vr <= 25 ? 1 : vr <= 50 ? 2 : vr <= 75 ? 3 : 4;
+      var Tx = [, "Ocupa pouco espaço: o ar passa livre do nariz para a garganta.",
+        "Ocupa parte da passagem atrás do nariz. Muitas vezes não causa sintomas importantes.",
+        "Reduz bastante a passagem: pode favorecer nariz entupido, ronco e respiração pela boca.",
+        "Quase fecha a saída do nariz: a respiração tende a ser pela boca."];
+      var notas = [];
+      if (v >= 45) notas.push("Nesse tamanho, pode encostar na abertura da tuba auditiva, o que se relaciona a otites e líquido no ouvido.");
+      if (v >= 88) notas.push("Encosta no palato mole.");
+      return { faixa: g, grau: "Grau " + g, escala: "faixas de obstrução", pct: v, pctRotulo: "da rinofaringe obstruída", texto: Tx[g] + (notas.length ? " " + notas.join(" ") : ""),
+        medidores: [{ rotulo: "Passagem de ar pelo nariz", obst: v / 100 }], valuetext: Math.round(v) + "% de obstrução da rinofaringe; grau " + g };
+    };
+    return V;
+  }
+
+  /* =====================================================================
+     VISTAS 3 e 4 — CORNETOS e SEPTO (corte coronal, como numa tomografia)
+     Imagem à esquerda = lado direito (D) do paciente.
+     ===================================================================== */
+  function vistaCoronal(pr, modo) {
+    var V = { tipoFluxo: "prof", lado: 1 };
+    var AR = "M188 50 C185 90 183 120 179 146 C161 168 147 200 137 236 C132 256 131 276 132 290 C134 300 138 305 144 306 L256 306 C262 305 266 300 268 290 C269 276 268 256 263 236 C253 200 239 168 221 146 C217 120 215 90 212 50 Z";
+    function cavidade(g, d, id, ar, larguraOsso, mucosa, defs) {
+      el("path", { d: d, fill: "none", stroke: "#e9d7b3", "stroke-width": larguraOsso, "stroke-linejoin": "round" }, g);
+      el("path", { d: d, fill: "none", stroke: "#cfb68a", "stroke-width": 1.2, transform: "", opacity: 0.0 }, g);
+      el("path", { d: d, fill: ar }, g);
+      if (mucosa) {
+        var cp = el("clipPath", { id: id }, defs); el("path", { d: d }, cp);
+        el("path", { d: d, fill: "none", stroke: "#e48f97", "stroke-width": mucosa * 2, "clip-path": "url(#" + id + ")" }, g);
+        el("path", { d: d, fill: "none", stroke: "#c9606c", "stroke-width": 0.9, opacity: 0.6 }, g);
+      }
+    }
+    V.monta = function (fundo, anim, frente) {
+      var d = el("defs", null, fundo);
+      var gTec = grad(d, pr + "tec", "r", [[0, "#f0c7b4"], [0.7, "#e6b09e"], [1, "#d89a8b"]], { cx: "50%", cy: "45%", r: "65%" });
+      var gOs = grad(d, pr + "os", "r", [[0, "#faf2e1"], [0.7, "#efdfbf"], [1, "#e1cba3"]], { cx: "50%", cy: "40%", r: "70%" });
+      var gGo = grad(d, pr + "go", "r", [[0, "#fdeec4"], [0.7, "#f3d58f"], [1, "#e6c06e"]], { cx: "45%", cy: "40%", r: "65%" });
+      var gAr = grad(d, pr + "ar", "r", [[0, "#fffaf7"], [0.75, "#fbefea"], [1, "#f4dcd6"]], { cx: "50%", cy: "45%", r: "70%" });
+      var gCer = grad(d, pr + "cer", "l", [[0, "#ddcdd9"], [1, "#efe6ec"]], { x1: "0", x2: "0", y1: "0", y2: "1" });
+      var gMc = grad(d, pr + "mc", "r", [[0, "#f7bcbd"], [0.55, "#e48c94"], [1, "#c6626f"]], { cx: "40%", cy: "30%", r: "80%" });
+      var gLi = grad(d, pr + "li", "l", [[0, "#f0a3a6"], [0.3, "#de818a"], [1, "#bf5c6a"]], { x1: "0", x2: "0", y1: "0", y2: "1" });
+      var gDe = grad(d, pr + "de", "l", [[0, "#f2e8d2"], [0.5, "#fdfaf2"], [1, "#ffffff"]], { x1: "0", x2: "0", y1: "0", y2: "1" });
+      var gMu = grad(d, pr + "mu", "l", [[0, "#c86a72"], [1, "#a9505f"]], { x1: "0", x2: "1", y1: "0", y2: "0" });
+      var tx = texturaFiltro(d, pr + "tx", 0.4), esp = padraoEsponjoso(d, pr + "esp"), sb = sombraFiltro(d, pr + "sb", 2.5);
+      V.gMc = gMc;
+      var g = el("g", { filter: tx }, fundo);
+      // contorno do rosto (tecidos moles) e encéfalo no alto
+      el("path", { d: "M26 -4 H374 C392 80 397 180 391 262 C385 330 360 380 328 404 H72 C40 380 15 330 9 262 C3 180 8 80 26 -4 Z", fill: gTec, stroke: "#d9a08c", "stroke-width": 3 }, g);
+      el("path", { d: "M58 -4 H342 C344 14 332 30 300 34 C262 38 230 36 214 44 L200 40 L186 44 C170 36 138 38 100 34 C68 30 56 14 58 -4 Z", fill: gCer }, g);
+      vasos(g, ["M80 8 C110 18 140 6 170 16", "M230 16 C260 6 290 18 320 8", "M120 26 C150 22 170 30 190 26"], "#b896ad", 0.5);
+      // massa óssea da face (maxila, zigoma, etmoide, palato e processo alveolar)
+      var FACE = "M34 40 C70 34 140 40 200 46 C260 40 330 34 366 40 C378 110 384 170 378 232 C372 270 360 300 346 330 C320 350 290 352 270 340 L260 322 H140 L130 340 C110 352 80 350 54 330 C40 300 28 270 22 232 C16 170 22 110 34 40 Z";
+      el("path", { d: FACE, fill: gOs, stroke: "#cdb489", "stroke-width": 2.2 }, g);
+      el("path", { d: FACE, fill: esp, opacity: 0.35 }, g);
+      // órbitas: gordura lobulada, músculos extraoculares e nervo óptico
+      [88, 312].forEach(function (cx, k) {
+        var med = k ? -1 : 1;
+        el("ellipse", { cx: cx, cy: 100, rx: 56, ry: 52, fill: "#e9d6ae", stroke: "#cdb489", "stroke-width": 3 }, g);
+        el("ellipse", { cx: cx, cy: 100, rx: 52, ry: 48, fill: gGo }, g);
+        for (var i = 0; i < 26; i++) {
+          var an = i * 2.39996, rr = 6 + Math.sqrt(i) * 8.2;
+          if (rr > 44) continue;
+          el("circle", { cx: f1(cx + Math.cos(an) * rr), cy: f1(100 + Math.sin(an) * rr * 0.9), r: f1(5.5 + rnd(i + k * 30) * 2.5), fill: "none", stroke: "#dcb15f", "stroke-width": 0.8, opacity: 0.55 }, g);
+        }
+        [[0, -40, 17, 6.5, 0], [0, 40, 17, 6.5, 0], [44 * med, 0, 6.5, 17, 0], [-44 * med, 0, 6.5, 17, 0], [30 * med, -30, 7, 5, 30 * med]].forEach(function (m) {
+          el("ellipse", { cx: f1(cx + m[0]), cy: f1(100 + m[1]), rx: m[2], ry: m[3], fill: gMu, stroke: "#9d4859", "stroke-width": 0.8, transform: "rotate(" + m[4] + " " + f1(cx + m[0]) + " " + f1(100 + m[1]) + ")" }, g);
+        });
+        el("circle", { cx: cx + 5 * med, cy: 102, r: 6.5, fill: "#f6ead0", stroke: "#cfae6c", "stroke-width": 1.4 }, g);
+        el("circle", { cx: cx + 5 * med, cy: 102, r: 2.2, fill: "#d6a7a7" }, g);
+      });
+      // células etmoidais (favo de mel com septos ósseos finos)
+      [0, 1].forEach(function (k) {
+        var cells = [[[147, 58], [163, 54], [170, 62], [166, 76], [150, 78]], [[171, 56], [183, 56], [183, 76], [171, 74]], [[146, 82], [162, 80], [166, 96], [156, 108], [145, 102]], [[168, 80], [182, 80], [182, 100], [170, 104]], [[160, 110], [170, 107], [181, 108], [181, 122], [166, 124]], [[146, 108], [157, 112], [160, 126], [148, 130]], [[150, 134], [166, 128], [180, 128], [179, 141], [162, 145]]];
+        cells.forEach(function (c, j) {
+          var pts = k ? espelha(c) : c, dd = cr(pts, true);
+          cavidade(g, dd, pr + "et" + k + j, gAr, 3, 1.2, d);
+        });
+      });
+      // seios maxilares com mucosa, óstio e raízes dos molares no assoalho
+      var SM = [[44, 188], [62, 166], [96, 156], [126, 158], [139, 170], [141, 198], [132, 232], [126, 264], [122, 290], [108, 300], [90, 296], [70, 278], [52, 250], [42, 220]];
+      [SM, espelha(SM)].forEach(function (pts, k) {
+        cavidade(g, cr(pts, true), pr + "sm" + k, gAr, 8, 2.5, d);
+        var ox = k ? 400 - 140 : 140;
+        el("path", { d: "M" + ox + " 184 Q" + (k ? 400 - 150 : 150) + " 180 " + (k ? 400 - 157 : 157) + " 186", fill: "none", stroke: "#fbefea", "stroke-width": 3.4, "stroke-linecap": "round" }, g); // óstio/infundíbulo
+      });
+      // cavidade nasal (ar) com mucosa de revestimento
+      cavidade(g, AR, pr + "nc", gAr, 7, 3, d);
+      vasos(g, ["M140 270 C138 250 142 230 150 210", "M262 270 C264 250 260 230 252 210"], "#c0505f", 0.35);
+      // conchas médias: lamela óssea em espiral envolvida por mucosa
+      var cmE = [[183, 148], [188, 168], [186, 196], [176, 212], [163, 210], [161, 196], [164, 178], [168, 160]];
+      var cmO = "M184 146 C186 170 184 192 174 205 C168 211 164 206 167 198";
+      [0, 1].forEach(function (k) {
+        var pts = k ? espelha(cmE) : cmE, dd = cr(pts, true);
+        el("path", { d: dd, fill: "#7a2a36", opacity: 0.3, filter: sb, transform: "translate(0 3)" }, g);
+        el("path", { d: dd, fill: gMc, stroke: "#c26872", "stroke-width": 1 }, g);
+        el("path", { d: cmO, fill: "none", stroke: "#efe2c6", "stroke-width": 2.6, "stroke-linecap": "round", transform: k ? "matrix(-1 0 0 1 400 0)" : "" }, g);
+      });
+      V.cm = [cr(cmE, true), cr(espelha(cmE), true)];
+      // palato duro, processos alveolares, molares, boca e língua
+      el("path", { d: "M136 306 H264 L268 320 H132 Z", fill: gOs, stroke: "#cdb489", "stroke-width": 1.6 }, g);
+      el("path", { d: "M132 320 H268", stroke: "#e49aa0", "stroke-width": 3 }, g);
+      el("path", { d: "M54 330 C80 352 112 352 132 340 L132 360 C108 372 76 368 58 352 Z M346 330 C320 352 288 352 268 340 L268 360 C292 372 324 368 342 352 Z", fill: "#e5a3a5" }, g);
+      [[66, 300], [96, 304], [304, 304], [334, 300]].forEach(function (m) {
+        el("path", { d: "M" + (m[0] - 2) + " " + (m[1] + 8) + " C" + (m[0] - 4) + " " + (m[1] + 22) + " " + (m[0] - 10) + " " + (m[1] + 34) + " " + (m[0] - 12) + " " + (m[1] + 44) + " L" + (m[0] + 14) + " " + (m[1] + 44) + " C" + (m[0] + 12) + " " + (m[1] + 34) + " " + (m[0] + 8) + " " + (m[1] + 22) + " " + (m[0] + 6) + " " + (m[1] + 8) + " Z", fill: gDe, stroke: "#d4c6a6", "stroke-width": 1 }, g);
+        el("path", { d: "M" + (m[0] - 13) + " " + (m[1] + 44) + " h28 v12 q-14 6 -28 0 Z", fill: gDe, stroke: "#d4c6a6", "stroke-width": 1 }, g);
+      });
+      el("path", { d: "M132 324 C150 322 250 322 268 324 L270 404 H130 Z", fill: "#7d2b38", opacity: 0.55 }, g);
+      el("path", { d: "M118 404 C112 360 140 332 200 330 C260 332 288 360 282 404 Z", fill: gLi, stroke: "#b04e5d", "stroke-width": 1.2 }, g);
+      el("path", { d: "M200 334 V404", stroke: "#b14d5c", "stroke-width": 1.6, opacity: 0.5 }, g);
+      for (var i = 0; i < 36; i++) { var px = 130 + rnd(i + 60) * 140, py = 340 + rnd(i + 90) * 60; el("circle", { cx: f1(px), cy: f1(py), r: f1(0.9 + rnd(i) * 1.1), fill: "#f6b4b6", opacity: 0.55 }, g); }
+      // músculo bucinador e bochechas
+      el("path", { d: "M30 300 C40 330 56 350 70 360 M370 300 C360 330 344 350 330 360", fill: "none", stroke: gMu, "stroke-width": 7, "stroke-linecap": "round", opacity: 0.8 }, g);
+      // anim: cornetos inferiores e septo
+      var da = el("defs", null, anim);
+      var gCi = grad(da, pr + "ci", "r", [[0, "#f8c2c2"], [0.4, "#ea9aa0"], [0.8, "#d27581"], [1, "#b65466"]], { cx: "55%", cy: "30%", r: "80%" });
+      var gSp = grad(da, pr + "sp", "l", [[0, "#efe1c4"], [0.5, "#fbf5e8"], [1, "#efe1c4"]], { x1: "0", x2: "1", y1: "0", y2: "0" });
+      V.ci = [0, 1].map(function () {
+        return {
+          somb: el("path", { fill: "#7a2a36", opacity: 0.25 }, anim),
+          corpo: el("path", { fill: gCi, stroke: "#b65461", "stroke-width": 1 }, anim),
+          cong: el("path", { fill: "#b8324a", opacity: 0 }, anim),
+          seios: el("path", { fill: "#9c3346", opacity: 0.35 }, anim),
+          osso: el("path", { fill: "none", stroke: "#f1e4c8", "stroke-width": 3.4, "stroke-linecap": "round", "stroke-linejoin": "round" }, anim),
+          ossoC: el("path", { fill: "none", stroke: "#cdb489", "stroke-width": 0.8, opacity: 0.8 }, anim),
+          brilho: el("path", { fill: "none", stroke: "#fff", "stroke-width": 2.2, "stroke-linecap": "round", opacity: 0.35 }, anim)
+        };
+      });
+      V.sepMuc = el("path", { fill: "#e5959b", stroke: "#c96571", "stroke-width": 0.8 }, anim);
+      V.sep = el("path", { fill: gSp, stroke: "#cdb489", "stroke-width": 1 }, anim);
+      V.sepCart = el("path", { fill: "none", stroke: "#dfe9ee", "stroke-width": 2, opacity: 0.8 }, anim);
+      var t1 = el("text", { x: 30, y: 392, class: "atlas-rot" }, frente); t1.textContent = "D";
+      var t2 = el("text", { x: 370, y: 392, class: "atlas-rot", "text-anchor": "end" }, frente); t2.textContent = "E";
+    };
+    function septoX(y, dev) { return 200 + dev * Math.exp(-Math.pow((y - 228) / 58, 2)); }
+    V.sepX = function (y) { return septoX(y, V.dev || 0); };
+    function corneto(k, q, limite) {
+      // k=0: lado esquerdo da imagem (direito do paciente). A mucosa incha; o osso (concha) não muda.
+      var base = 134, xm = base + 12 + (limite + 3 - base - 12) * q;
+      var cx = (base + xm) / 2, rx = (xm - base) / 2 + 3, cy = 260, ry = 24 + 14 * q;
+      var pts = blob(cx, cy, rx, ry, 22, 1.3 + k, -1);
+      var bx = base + 2;
+      var osso = [[bx - 2, 236], [bx + 10, 230], [bx + 20, 238], [bx + 23, 256], [bx + 19, 274], [bx + 10, 284], [bx + 4, 280]];
+      var sx = [];
+      [[-0.2, -0.45], [0.35, -0.3], [0.55, 0.1], [0.2, 0.5], [-0.1, 0.25], [0.6, -0.55], [0.75, 0.35], [-0.35, 0.6]].forEach(function (c) { sx.push([cx + c[0] * rx, cy + c[1] * ry, 1.2 + 1.6 * q]); });
+      var brilho = [[cx - rx * 0.1, cy - ry * 0.75], [cx + rx * 0.35, cy - ry * 0.85], [cx + rx * 0.7, cy - ry * 0.55]];
+      if (k) { pts = espelha(pts); osso = espelha(osso); sx = sx.map(function (s) { return [400 - s[0], s[1], s[2]]; }); brilho = espelha(brilho); }
+      var seios = sx.map(function (s) { return "M" + f1(s[0] - s[2]) + " " + f1(s[1]) + "a" + f1(s[2]) + " " + f1(s[2] * 0.7) + " 0 1 0 " + f1(2 * s[2]) + " 0a" + f1(s[2]) + " " + f1(s[2] * 0.7) + " 0 1 0 " + f1(-2 * s[2]) + " 0"; }).join("");
+      return { d: cr(pts, true), osso: cr(osso, false), seios: seios, brilho: cr(brilho, false), centro: [k ? 400 - cx : cx, cy], medial: k ? 400 - xm : xm };
+    }
+    V.atualiza = function (p) {
+      var dev = modo === "septo" ? V.lado * 52 * p : 0; V.dev = dev;
+      var sxL = function (y) { return septoX(y, dev) - 4; }, sxR = function (y) { return septoX(y, dev) + 4; };
+      var qE, qD;
+      if (modo === "septo") { qE = 0.22 + 0.4 * p * (V.lado > 0 ? 1 : 0); qD = 0.22 + 0.4 * p * (V.lado < 0 ? 1 : 0); }
+      else { qE = qD = p; }
+      var limE = sxL(258) - 6, limD = 400 - (sxR(258) + 6);
+      var cE = corneto(0, qE, limE), cD = corneto(1, qD, limD);
+      var ladoEsq = [], ladoDir = [], mE = [], mD = [], y;
+      for (y = 44; y <= 306; y += 6) { ladoEsq.push([sxL(y), y]); ladoDir.push([sxR(y), y]); mE.push([sxL(y) - 3.5, y]); mD.push([sxR(y) + 3.5, y]); }
+      // crista maxilar: base do septo mais larga
+      mE[mE.length - 1][0] -= 4; mD[mD.length - 1][0] += 4;
+      var sep = cr(ladoEsq.concat(ladoDir.slice().reverse()), true), muc = cr(mE.concat(mD.slice().reverse()), true);
+      V.sepMuc.setAttribute("d", muc); V.sep.setAttribute("d", sep);
+      var cart = []; for (y = 150; y <= 270; y += 10) cart.push([septoX(y, dev), y]); V.sepCart.setAttribute("d", cr(cart, false));
+      [[cE, qE], [cD, qD]].forEach(function (cc, k) {
+        var c = cc[0], o = V.ci[k];
+        o.corpo.setAttribute("d", c.d); o.somb.setAttribute("d", c.d); o.somb.setAttribute("transform", "translate(0 5)");
+        o.cong.setAttribute("d", c.d); o.cong.setAttribute("opacity", f1(cc[1] * 0.28 * 100) / 100);
+        o.seios.setAttribute("d", c.seios); o.osso.setAttribute("d", c.osso); o.ossoC.setAttribute("d", c.osso); o.brilho.setAttribute("d", c.brilho);
+      });
+      V.bloq = [cE.d, cD.d, V.cm[0], V.cm[1], muc];
+      var livre0 = (196 - 3.5) - (134 + 12 + (190 + 3 - 134 - 12) * 0.22);
+      // imagem à esquerda = lado direito (D) do paciente, como na tomografia
+      var livreImgEsq = (sxL(258) - 3.5) - cE.medial, livreImgDir = cD.medial - (sxR(258) + 3.5);
+      V.med = { D: livreImgEsq, E: livreImgDir, ref: livre0 };
+      if (modo === "septo") { V.oL = clamp(1 - livreImgEsq / livre0, 0, 1); V.oR = clamp(1 - livreImgDir / livre0, 0, 1); }
+      else { V.oL = V.oR = p; }
+      V.obst = Math.max(V.oL, V.oR);
+      V.cE = cE.centro; V.cD = cD.centro; V.sepPt = [septoX(228, dev), 228];
+    };
+    V.obstEm = function (x, y) { return x < septoX(y, V.dev || 0) ? V.oL : V.oR; };
+    V.regiao = function () { return { d: AR, box: [131, 50, 269, 305] }; };
+    V.pontos = modo === "septo" ? [
+      { nome: "Septo nasal", desc: "parede de cartilagem e osso que divide o nariz em dois lados.", x: function () { return V.sepPt[0]; }, y: function () { return V.sepPt[1]; } },
+      { nome: "Corneto inferior", desc: "pode aumentar do lado mais largo, para compensar o desvio.", x: function () { return V.cE[0]; }, y: function () { return V.cE[1]; } },
+      { nome: "Corneto médio", desc: "lâmina óssea curva coberta por mucosa; abaixo dele drenam os seios.", x: 174, y: 186 },
+      { nome: "Seio maxilar", desc: "cavidade com ar no osso da face, revestida por mucosa; drena pelo óstio no meato médio.", x: 86, y: 238 },
+      { nome: "Órbita", desc: "cavidade do olho: gordura, músculos e nervo óptico, em corte.", x: 312, y: 64 },
+      { nome: "Palato duro", desc: "assoalho do nariz e céu da boca.", x: 236, y: 313 }
+    ] : [
+      { nome: "Corneto inferior", desc: "lâmina óssea em espiral coberta por mucosa com vasos (tecido erétil) que incha com rinite, frio, ao deitar e no ciclo nasal.", x: function () { return V.cE[0]; }, y: function () { return V.cE[1]; } },
+      { nome: "Corneto médio", desc: "lâmina óssea curva coberta por mucosa; abaixo dele drenam os seios.", x: 174, y: 186 },
+      { nome: "Septo nasal", desc: "parede que divide o nariz em dois lados.", x: 200, y: 140 },
+      { nome: "Espaço aéreo", desc: "por onde o ar passa; diminui quando os cornetos incham.", x: function () { return (V.cD[0] + 204) / 2 + 6; }, y: 290 },
+      { nome: "Seio maxilar", desc: "cavidade com ar no osso da face, revestida por mucosa; drena pelo óstio no meato médio.", x: 86, y: 238 },
+      { nome: "Células etmoidais", desc: "pequenas cavidades com ar entre o nariz e os olhos, separadas por paredes ósseas finas.", x: 236, y: 96 },
+      { nome: "Órbita", desc: "cavidade do olho: gordura, músculos e nervo óptico, em corte.", x: 88, y: 64 }
+    ];
+    V.leitura = function (v) {
+      if (modo === "septo") {
+        var m = V.med, estE = clamp(1 - m.E / m.ref, 0, 1), estD = clamp(1 - m.D / m.ref, 0, 1);
+        var est = Math.max(estE, estD), pc = Math.round(est * 100);
+        var g = pc < 25 ? 0 : pc < 50 ? 1 : pc < 75 ? 2 : 3, nomes = ["Leve", "Moderado", "Acentuado", "Muito acentuado"];
+        var lado = V.lado > 0 ? "esquerdo" : "direito", outro = V.lado > 0 ? "direito" : "esquerdo";
+        var T = [
+          "Desvio pequeno, muito comum. Em geral não atrapalha a respiração.",
+          "O lado " + lado + " fica mais estreito. Pode haver nariz entupido de um lado, principalmente com rinite.",
+          "O lado " + lado + " fica bem estreito; o corneto do lado " + outro + " tende a crescer para ocupar o espaço livre.",
+          "O lado " + lado + " fica quase fechado. A obstrução costuma ser constante desse lado."
+        ];
+        if (v < 4) return { faixa: 0, grau: "Septo centralizado", escala: "intensidade ilustrativa", pct: pc, pctRotulo: "de diferença entre os lados", texto: "Septo reto, no meio: os dois lados do nariz têm espaço parecido. Arraste a barra para ver um desvio.",
+          medidores: [{ rotulo: "Lado direito (D)", obst: estD }, { rotulo: "Lado esquerdo (E)", obst: estE }], valuetext: "Septo centralizado, sem desvio: 0%" };
+        return { faixa: g, grau: nomes[g], escala: "intensidade ilustrativa", pct: pc, pctRotulo: "de estreitamento do lado " + lado, texto: T[g],
+          medidores: [{ rotulo: "Lado direito (D)", obst: estD }, { rotulo: "Lado esquerdo (E)", obst: estE }],
+          valuetext: "Desvio " + nomes[g].toLowerCase() + ": lado " + lado + " " + pc + "% mais estreito" };
+      }
+      var vg = Math.round(v), gg = vg <= 25 ? 1 : vg <= 50 ? 2 : vg <= 75 ? 3 : 4;
+      var TT = [, "Corneto de tamanho habitual: o ar passa com folga.",
+        "Ocupa até metade do espaço: o nariz pode parecer entupido em alguns momentos.",
+        "Ocupa a maior parte do espaço: nariz entupido com frequência, pior ao deitar.",
+        "Quase encosta no septo: a passagem de ar fica muito reduzida."];
+      return { faixa: gg, grau: "Grau " + gg, escala: "classificação de Camacho", pct: v, pctRotulo: "do espaço aéreo ocupado pelo corneto", texto: TT[gg],
+        medidores: [{ rotulo: "Passagem de ar no nariz", obst: v / 100 }],
+        valuetext: Math.round(v) + "% do espaço aéreo ocupado; grau " + gg };
+    };
+    return V;
+  }
+
+  /* =====================================================================
+     Fluxo de ar (canvas)
+     ===================================================================== */
+  var CORES_FLUXO = [[47, 191, 113], [240, 164, 41], [224, 70, 60]];
+  function corObst(o) { var k = clamp(o, 0, 1) * 2, a = Math.min(1, Math.floor(k)), f = k - a; var A = CORES_FLUXO[a], B = CORES_FLUXO[Math.min(2, a + 1)]; return [A[0] + (B[0] - A[0]) * f, A[1] + (B[1] - A[1]) * f, A[2] + (B[2] - A[2]) * f]; }
+  /* ciclo respiratório (igual para a animação e para o som) */
+  function ciclo(t, obst) {
+    var c = (t % 4.6) / 4.6, resp = 0, sentido = 1, pausa = false, retomada = false;
+    if (c < 0.45) { resp = Math.sin(Math.PI * c / 0.45); sentido = 1; }
+    else if (c > 0.5 && c < 0.95) { resp = 0.7 * Math.sin(Math.PI * (c - 0.5) / 0.45); sentido = -1; }
+    if (obst > 0.9) { var ap = t % 13; if (ap < 6) { pausa = true; resp *= 0.04; } else if (ap < 7.4) retomada = true; }
+    return { resp: resp, sentido: sentido, pausa: pausa, retomada: retomada, fluxo: resp * (1 - suave(0.7, 1, obst) * 0.75) };
+  }
+  function Fluxo(cv) {
+    var ctx = cv.getContext("2d"), parts = [], esc = 1, W = 0, k = 1, ox = 0, oy = 0;
+    function ajusta(V) {
+      var w = cv.clientWidth; if (!w) return;
+      if (w !== W) { W = w; var dpr = Math.min(window.devicePixelRatio || 1, 1.5); cv.width = Math.round(w * dpr); cv.height = Math.round(w * dpr); esc = cv.width / 400; }
+      var vb = V.vb || [0, 0, 400, 400], s = 400 / vb[2];
+      k = esc * s; ox = -vb[0] * k; oy = -vb[1] * k;
+    }
+    function dentro(path, x, y) { return ctx.isPointInPath(path, x * k + ox, y * k + oy); }
+    function prep(caminho) {
+      var c = [0]; for (var i = 1; i < caminho.pts.length; i++) { var a = caminho.pts[i - 1], b = caminho.pts[i]; c.push(c[i - 1] + Math.hypot(b[0] - a[0], b[1] - a[1])); }
+      caminho.cum = c; caminho.tot = c[c.length - 1]; return caminho;
+    }
+    function ponto(cm, s) {
+      var L = s * cm.tot, i = 1; while (i < cm.cum.length - 1 && cm.cum[i] < L) i++;
+      var a = cm.pts[i - 1], b = cm.pts[i], q = (L - cm.cum[i - 1]) / ((cm.cum[i] - cm.cum[i - 1]) || 1);
+      var dx = b[0] - a[0], dy = b[1] - a[1], l = Math.hypot(dx, dy) || 1;
+      return { x: a[0] + dx * q, y: a[1] + dy * q, nx: -dy / l, ny: dx / l, w: cm.w[i - 1] + (cm.w[i] - cm.w[i - 1]) * q };
+    }
+    var rgba = function (c, a) { return "rgba(" + (c[0] | 0) + "," + (c[1] | 0) + "," + (c[2] | 0) + "," + a.toFixed(3) + ")"; };
+    return {
+      limpa: function () { parts = []; ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.clearRect(0, 0, cv.width, cv.height); },
+      passo: function (V, dt, t, estatico) {
+        ajusta(V); if (!W) return;
+        ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.clearRect(0, 0, cv.width, cv.height); ctx.setTransform(k, 0, 0, k, ox, oy);
+        var bloq = (V.bloq || []).map(function (d) { return new Path2D(d); });
+        var obst = V.obst != null ? V.obst : V.valor / 100, cor = corObst(obst);
+        var livre = function (x, y) { for (var i = 0; i < bloq.length; i++) if (dentro(bloq[i], x, y)) return false; return true; };
+        if (V.tipoFluxo === "prof") {
+          var R = V.regiao(), reg = new Path2D(R.d), b = R.box;
+          var alvo = estatico ? 46 : 60, oMin = V.obstEm ? Math.min(V.oL, V.oR) : obst;
+          var nascer = estatico ? Math.round(alvo * (1 - oMin * 0.85)) : 70 * (1 - oMin * 0.85) * dt;
+          if (estatico) parts = [];
+          for (var n = 0; n < nascer + (Math.random() < nascer % 1 ? 1 : 0) && parts.length < alvo; n++) {
+            for (var tent = 0; tent < 14; tent++) {
+              var x = b[0] + Math.random() * (b[2] - b[0]), y = b[1] + Math.random() * (b[3] - b[1]);
+              if (dentro(reg, x, y) && livre(x, y)) {
+                var oL = V.obstEm ? V.obstEm(x, y) : obst;
+                // menos ar passa do lado mais estreito
+                if (V.obstEm && Math.random() > (1 - oL * 0.85) / (1 - oMin * 0.85)) break;
+                parts.push({ x: x, y: y, v: estatico ? 0.5 : 0, d: 1 + Math.random() * 0.8, c: corObst(oL) }); break;
+              }
+            }
+          }
+          for (var i = parts.length - 1; i >= 0; i--) {
+            var p = parts[i]; if (!estatico) p.v += dt / (1.3 * p.d);
+            if (p.v >= 1 || !livre(p.x, p.y)) { parts.splice(i, 1); continue; }
+            if (V.obstEm) p.c = corObst(V.obstEm(p.x, p.y));
+            var a = Math.sin(Math.PI * p.v), c = p.c || cor;
+            ctx.fillStyle = rgba(c, a * 0.85);
+            ctx.beginPath(); ctx.arc(p.x, p.y, 1 + 3.2 * p.v, 0, 6.2832); ctx.fill();
+            ctx.strokeStyle = "rgba(255,255,255," + (a * 0.55).toFixed(3) + ")"; ctx.lineWidth = 0.8; ctx.stroke();
+          }
+          return;
+        }
+        // caminho (vistas sagitais)
+        var cams = V.caminhos(V.valor / 100).map(prep);
+        var er = V.tempo ? ciclo(t, obst) : { resp: 1, sentido: 1, pausa: false, fluxo: 1 };
+        var resp = er.fluxo, sentido = er.sentido;
+        V.estadoResp = er;
+        var lw = 2.2 * (V.vb ? V.vb[2] / 400 : 1);
+        ctx.lineCap = "round";
+        cams.forEach(function (cm, ci) {
+          var N = Math.round((estatico ? 36 : 54) * cm.peso);
+          var lista = parts[ci] = parts[ci] || [];
+          while (lista.length < N) lista.push({ s: Math.random(), o: Math.random() - 0.5, f: Math.random() * 6.28, r: 0.6 + Math.random() * 0.8 });
+          lista.length = N;
+          for (var j = 0; j < lista.length; j++) {
+            var q = lista[j], A = ponto(cm, q.s), vel = (0.16 + 0.1 * q.r) * (18 / Math.max(6, A.w)) * (V.tempo ? resp : 0.8);
+            if (!estatico) { q.s += vel * dt * sentido; if (q.s > 1) q.s -= 1; if (q.s < 0) q.s += 1; }
+            var turb = V.tempo ? obst * obst * 0.6 * Math.sin(t * 40 * q.r + q.f) : 0;
+            var x = A.x + A.nx * (q.o + turb) * A.w, y = A.y + A.ny * (q.o + turb) * A.w;
+            if (!livre(x, y)) continue;
+            var B = ponto(cm, clamp(q.s - 0.02 * sentido * (0.4 + vel * 4), 0, 1));
+            var x2 = B.x + B.nx * (q.o + turb) * B.w, y2 = B.y + B.ny * (q.o + turb) * B.w;
+            if ((x2 - x) * (x2 - x) + (y2 - y) * (y2 - y) > 400) continue;
+            var al = (V.tempo ? 0.25 + 0.7 * resp : 0.85) * Math.min(1, cm.peso * 1.5);
+            ctx.strokeStyle = "rgba(255,255,255," + (al * 0.55).toFixed(3) + ")"; ctx.lineWidth = lw * 1.75; ctx.beginPath(); ctx.moveTo(x2, y2); ctx.lineTo(x, y); ctx.stroke();
+            ctx.strokeStyle = rgba(cor, al); ctx.lineWidth = lw; ctx.stroke();
+          }
+        });
+      }
+    };
+  }
+
+  /* =====================================================================
+     Som (Web Audio, 100% sintetizado; desligado por padrão, nunca toca sozinho)
+     ===================================================================== */
+  var SOM = (function () {
+    var AC = window.AudioContext || window.webkitAudioContext;
+    function ruidoRosa(ctx, seg) {
+      var n = Math.round(ctx.sampleRate * seg), buf = ctx.createBuffer(1, n, ctx.sampleRate), d = buf.getChannelData(0);
+      var b0 = 0, b1 = 0, b2 = 0, b3 = 0, b4 = 0, b5 = 0, b6 = 0;
+      for (var i = 0; i < n; i++) {
+        var w = Math.random() * 2 - 1;
+        b0 = 0.99886 * b0 + w * 0.0555179; b1 = 0.99332 * b1 + w * 0.0750759; b2 = 0.969 * b2 + w * 0.153852;
+        b3 = 0.8665 * b3 + w * 0.3104856; b4 = 0.55 * b4 + w * 0.5329522; b5 = -0.7616 * b5 - w * 0.016898;
+        d[i] = (b0 + b1 + b2 + b3 + b4 + b5 + b6 + w * 0.5362) * 0.11; b6 = w * 0.115926;
+      }
+      // emenda suave para o laço
+      for (i = 0; i < 2000; i++) { var k = i / 2000; d[n - 2000 + i] = d[n - 2000 + i] * (1 - k) + d[i] * k; }
+      var pico = 0; for (i = 0; i < n; i++) pico = Math.max(pico, Math.abs(d[i]));
+      for (i = 0; i < n; i++) d[i] /= pico || 1;
+      return buf;
+    }
+    /* Grafo: respiração (ruído em banda), sopro abafado (passa-baixa), assobio nasal (banda estreita + seno),
+       ronco (ruído grave modulado pelo “flutter” do palato) e tom áspero da vibração. */
+    function grafo(ctx, saida) {
+      var G = { ctx: ctx }, buf = ruidoRosa(ctx, 3.3);
+      function fonte(ofs) { var s = ctx.createBufferSource(); s.buffer = buf; s.loop = true; s.start(0, ofs || 0); return s; }
+      function filtro(tipo, f, q) { var b = ctx.createBiquadFilter(); b.type = tipo; b.frequency.value = f; b.Q.value = q || 0.7; return b; }
+      function ganho(v) { var g = ctx.createGain(); g.gain.value = v || 0; return g; }
+      G.mix = ganho(9);
+      var r1 = fonte(0), r2 = fonte(1.1), r3 = fonte(2.2);
+      G.bpR = filtro("bandpass", 1000, 0.9); G.gR = ganho(); r1.connect(G.bpR); G.bpR.connect(G.gR); G.gR.connect(G.mix);
+      G.lpO = filtro("lowpass", 700, 0.6); G.gO = ganho(); r1.connect(G.lpO); G.lpO.connect(G.gO); G.gO.connect(G.mix);
+      G.bpA = filtro("bandpass", 2600, 22); G.gA = ganho(); r2.connect(G.bpA); G.bpA.connect(G.gA); G.gA.connect(G.mix);
+      G.osA = ctx.createOscillator(); G.osA.type = "sine"; G.osA.frequency.value = 2700; G.gAo = ganho(); G.osA.connect(G.gAo); G.gAo.connect(G.mix);
+      G.vibA = ctx.createOscillator(); G.vibA.frequency.value = 5.3; G.vibAg = ganho(18); G.vibA.connect(G.vibAg); G.vibAg.connect(G.osA.frequency);
+      // ronco
+      G.lpS = filtro("lowpass", 650, 3); G.bpS = filtro("peaking", 260, 1.2); G.bpS.gain.value = 9;
+      G.amS = ganho(0.55); G.gS = ganho();
+      r3.connect(G.lpS); G.lpS.connect(G.bpS); G.bpS.connect(G.amS); G.amS.connect(G.gS); G.gS.connect(G.mix);
+      G.flut = ctx.createOscillator(); G.flut.type = "sawtooth"; G.flut.frequency.value = 40; G.flutG = ganho(0.4);
+      G.flut.connect(G.flutG); G.flutG.connect(G.amS.gain);
+      G.tom = ctx.createOscillator(); G.tom.type = "sawtooth"; G.tom.frequency.value = 80;
+      G.lpT = filtro("lowpass", 420, 2); G.amT = ganho(0.5); G.gT = ganho();
+      G.tom.connect(G.lpT); G.lpT.connect(G.amT); G.amT.connect(G.gT); G.gT.connect(G.mix); G.flutG.connect(G.amT.gain);
+      [G.osA, G.vibA, G.flut, G.tom].forEach(function (o) { o.start(0); });
+      G.comp = ctx.createDynamicsCompressor(); G.comp.threshold.value = -18; G.comp.knee.value = 8; G.comp.ratio.value = 8; G.comp.attack.value = 0.005; G.comp.release.value = 0.2;
+      G.mestre = ganho(0);
+      G.mix.connect(G.comp); G.comp.connect(G.mestre); G.mestre.connect(saida);
+      return G;
+    }
+    /* Alvos de cada parâmetro a partir da aba, da obstrução e do ciclo respiratório. */
+    function alvo(id, o, t, aleat) {
+      var rnd = aleat || Math.random, P = { gR: 0, fR: 1000, qR: 0.9, gO: 0, fO: 700, gA: 0, fA: 2600, gAo: 0, fAo: 2700, gS: 0, gT: 0, fFl: 40, dFl: 0.4, fS: 650, qS: 3 };
+      var er = ciclo(t, id === "ronco" ? o : 0), A = er.resp, insp = er.sentido > 0;
+      var env = insp ? A : A * 0.75;
+      if (id === "ronco") {
+        var s = suave(0.12, 0.7, o), rough = suave(0.4, 1, o);
+        P.gR = 0.055 * env * (1 - 0.6 * s); P.fR = 1150; P.qR = 1.1;
+        var amt = s * env * (insp ? 1 : 0.22) * (0.85 + 0.3 * rnd() * rough);
+        if (er.retomada) amt *= 1.35;
+        P.gS = 0.62 * amt * (0.55 + 0.45 * o); P.gT = 0.2 * amt * (0.3 + 0.7 * o);
+        P.fFl = 46 - 20 * o + (rnd() - 0.5) * (2 + 10 * rough); P.dFl = 0.3 + 0.25 * o;
+        P.fS = 760 - 340 * o; P.qS = 2 + 4 * o;
+        P.gO = 0.05 * env * s;  P.fO = 500;
+        if (er.pausa) { P.gS = P.gT = P.gR = P.gO = 0; }
+      } else if (id === "amigdalas") {
+        P.gR = 0.16 * env * (0.6 + 0.5 * o); P.fR = 680 - 230 * o; P.qR = 0.8 + 2.4 * o;
+        P.gO = 0.08 * env; P.fO = 420;
+        var rr = suave(0.6, 1, o); P.gS = 0.22 * rr * env * (insp ? 1 : 0.3); P.gT = 0.05 * rr * env; P.fFl = 34 + (rnd() - 0.5) * 4; P.fS = 520; P.dFl = 0.35;
+      } else if (id === "adenoide") {
+        P.gR = 0.15 * env * Math.pow(1 - o, 1.5); P.fR = 1450; P.qR = 1.2;
+        P.gO = 0.13 * env * (0.25 + 0.95 * o); P.fO = 900 - 520 * o;
+        var sn = suave(0.75, 1, o); P.gS = 0.14 * sn * env * (insp ? 1 : 0.2); P.fFl = 42; P.fS = 600; P.dFl = 0.3;
+      } else {   // cornetos e septo: sopro nasal que vira assobio quando a passagem estreita
+        var forte = id === "septo" ? 1.2 : 1;
+        P.gR = 0.15 * env * (1 - 0.45 * o); P.fR = 1100 + 950 * o; P.qR = 0.9 + 4.5 * o;
+        var as = suave(0.3, 0.85, o) * (1 - suave(0.93, 1, o) * 0.6);
+        P.gA = 0.9 * forte * as * env; P.fA = 2300 + 800 * o;
+        P.gAo = 0.018 * forte * suave(0.5, 0.92, o) * env * (insp ? 1 : 0.5); P.fAo = 2500 + 700 * o;
+      }
+      P.pausa = er.pausa;
+      return P;
+    }
+    function aplica(G, P, quando, tc) {
+      tc = tc || 0.035;
+      var st = function (param, v) { param.setTargetAtTime(v, quando, tc); };
+      st(G.gR.gain, P.gR); st(G.bpR.frequency, P.fR); st(G.bpR.Q, P.qR);
+      st(G.gO.gain, P.gO); st(G.lpO.frequency, P.fO);
+      st(G.gA.gain, P.gA); st(G.bpA.frequency, P.fA);
+      st(G.gAo.gain, P.gAo); st(G.osA.frequency, P.fAo);
+      st(G.gS.gain, P.gS); st(G.gT.gain, P.gT);
+      st(G.flut.frequency, Math.max(14, P.fFl)); st(G.tom.frequency, Math.max(28, P.fFl * 2)); st(G.flutG.gain, P.dFl);
+      st(G.lpS.frequency, P.fS); st(G.lpS.Q, P.qS);
+    }
+    var ctx = null, G = null, audioEl = null, timer = null, ligado = false, fonte = null, VOL = 0.55;
+    var iOS = /iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+    function cria() {
+      ctx = new AC();
+      try { if (navigator.audioSession) navigator.audioSession.type = "playback"; } catch (e) {}
+      var destino = ctx.destination;
+      // iPhone: Web Audio fica mudo com a chave de silêncio; passando por um <audio>, toca como mídia.
+      if (iOS && ctx.createMediaStreamDestination) {
+        try {
+          var msd = ctx.createMediaStreamDestination(); audioEl = document.createElement("audio");
+          audioEl.setAttribute("playsinline", ""); audioEl.setAttribute("aria-hidden", "true"); audioEl.srcObject = msd.stream; destino = msd;
+        } catch (e) { audioEl = null; destino = ctx.destination; }
+      }
+      G = grafo(ctx, destino);
+    }
+    function tique() {
+      if (!ligado || !fonte) return;
+      var P = alvo(fonte.id, fonte.obst(), performance.now() / 1000);
+      aplica(G, P, ctx.currentTime);
+    }
+    return {
+      ok: !!AC, grafo: grafo, alvo: alvo, aplica: aplica,
+      ligado: function () { return ligado; },
+      liga: function (f) {
+        if (!AC) return false;
+        fonte = f;
+        if (!ctx) cria();
+        ctx.resume && ctx.resume();
+        if (audioEl) { var pr = audioEl.play(); if (pr && pr.catch) pr.catch(function () { /* se o <audio> recusar, usa a saída direta */ try { G.mestre.disconnect(); G.mestre.connect(ctx.destination); } catch (e) {} }); }
+        ligado = true; tique();
+        G.mestre.gain.cancelScheduledValues(ctx.currentTime); G.mestre.gain.setTargetAtTime(VOL, ctx.currentTime, 0.12);
+        clearInterval(timer); timer = setInterval(tique, 40);
+        return true;
+      },
+      troca: function (f) { fonte = f; },
+      desliga: function () {
+        if (!ligado) return; ligado = false; clearInterval(timer);
+        G.mestre.gain.cancelScheduledValues(ctx.currentTime); G.mestre.gain.setTargetAtTime(0, ctx.currentTime, 0.06);
+        setTimeout(function () { if (!ligado) { if (audioEl) audioEl.pause(); ctx.suspend && ctx.suspend(); } }, 350);
+      }
+    };
+  })();
+
+  /* =====================================================================
+     Montagem dos painéis
+     ===================================================================== */
+  var FABRICAS = { amigdalas: vistaAmigdalas, adenoide: function (p) { return vistaSagital(p, "adenoide"); }, cornetos: function (p) { return vistaCoronal(p, "cornetos"); }, septo: function (p) { return vistaCoronal(p, "septo"); }, ronco: function (p) { return vistaSagital(p, "ronco"); } };
+  var INICIAL = { amigdalas: 35, adenoide: 40, cornetos: 30, septo: 30, ronco: 25 };
+  var ROTULO_SLIDER = { amigdalas: "Tamanho das amígdalas", adenoide: "Tamanho da adenoide", cornetos: "Inchaço dos cornetos inferiores", septo: "Intensidade do desvio do septo", ronco: "Estreitamento da garganta no sono" };
+  app.classList.add("atlas-js");
+  var abas = $$(".atlas-aba", app), paineis = $$(".atlas-painel", app), vistas = {}, ativa = null;
+
+  function medidorHTML(i) {
+    return '<div class="atlas-medidor"><div class="am-topo"><span class="am-rot"></span><span class="am-est"></span></div><div class="am-barra"><span class="am-marca"></span></div></div>';
+  }
+  paineis.forEach(function (pn) {
+    var id = pn.getAttribute("data-vista"), V = FABRICAS[id]("at-" + id + "-");
+    V.id = id; V.painel = pn; V.valor = INICIAL[id]; V.alvo = V.valor; V.mostrado = -1;
+    var fig = document.createElement("div"); fig.className = "atlas-figura";
+    fig.innerHTML = '<div class="atlas-palco"></div><div class="atlas-sob"><p class="atlas-legenda" aria-live="polite">Toque nos pontos <span class="pt-mini" aria-hidden="true"></span> para ver o nome de cada estrutura.</p>' +
+      (SOM.ok ? '<button type="button" class="atlas-som" aria-pressed="false" title="Som sintetizado e ilustrativo"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="alto" d="M4 9v6h4l5 4V5L8 9H4z"/><path class="ondas" d="M16 8.5a5 5 0 0 1 0 7M18.6 6a8.5 8.5 0 0 1 0 12" fill="none"/><path class="x" d="M16.5 9.5l5 5m0-5l-5 5" fill="none"/></svg><span>Ouvir</span></button>' : '') + '</div>';
+    var palco = $(".atlas-palco", fig);
+    var fundo = camadaSVG(palco, "fundo"), cv = document.createElement("canvas"); cv.className = "atlas-camada fluxo"; cv.setAttribute("aria-hidden", "true"); palco.appendChild(cv);
+    var anim = camadaSVG(palco, "anim"), frente = camadaSVG(palco, "frente");
+    if (V.vb) [fundo, anim, frente].forEach(function (sv) { sv.setAttribute("viewBox", V.vb.join(" ")); });
+    V.monta(fundo, anim, frente); V.fluxo = Fluxo(cv); V.atualiza(V.valor / 100, 0, 0);
+    if (id === "ronco") {
+      var onda = document.createElement("div"); onda.className = "atlas-onda";
+      onda.innerHTML = '<canvas aria-hidden="true"></canvas><span class="onda-rot">Representação visual do som do ronco · sem áudio</span><span class="onda-pausa" hidden>pausa</span>';
+      fig.appendChild(onda); V.ondaCv = $("canvas", onda); V.ondaPausa = $(".onda-pausa", onda); V.amostras = [];
+    }
+    // pontos
+    var balao = document.createElement("div"); balao.className = "atlas-balao"; balao.hidden = true; palco.appendChild(balao);
+    var leg = $(".atlas-legenda", fig);
+    V.botoes = V.pontos.map(function (pt, i) {
+      var b = document.createElement("button"); b.type = "button"; b.className = "atlas-ponto";
+      b.setAttribute("aria-label", pt.nome); b.setAttribute("aria-pressed", "false");
+      b.addEventListener("click", function () {
+        var ja = b.getAttribute("aria-pressed") === "true";
+        V.botoes.forEach(function (o) { o.setAttribute("aria-pressed", "false"); });
+        if (ja) { balao.hidden = true; leg.textContent = "Toque nos pontos para ver o nome de cada estrutura."; return; }
+        b.setAttribute("aria-pressed", "true"); balao.textContent = pt.nome; balao.hidden = false; V.pontoAtivo = i; posBalao(V);
+        leg.innerHTML = "<strong>" + pt.nome + "</strong>" + (pt.desc ? ": " + pt.desc : "");
+      });
+      palco.appendChild(b); return b;
+    });
+    V.balao = balao;
+    var bs = $(".atlas-som", fig); if (bs) bs.addEventListener("click", alternaSom);
+    var ctr = $(".atlas-controles", pn);
+    var bloco = document.createElement("div"); bloco.className = "atlas-interativo";
+    bloco.innerHTML =
+      '<div class="atlas-leitura"><div class="al-grau"><strong></strong><small></small></div><div class="al-pct"><strong><span class="al-num"></span>%</strong><small></small></div></div>' +
+      '<div class="atlas-slider"><label for="sl-' + id + '">' + ROTULO_SLIDER[id] + '</label>' +
+      '<div class="as-linha"><button type="button" class="as-passo" data-d="-5" aria-label="Diminuir">−</button>' +
+      '<div class="as-trilho"><input type="range" id="sl-' + id + '" min="0" max="100" step="any" value="' + V.valor + '"><div class="as-marcas" aria-hidden="true"><span>0</span><span>25</span><span>50</span><span>75</span><span>100%</span></div></div>' +
+      '<button type="button" class="as-passo" data-d="5" aria-label="Aumentar">+</button></div></div>' +
+      V.leitura(V.valor).medidores.map(medidorHTML).join("") +
+      '<p class="atlas-explica" aria-live="polite"></p>';
+    ctr.insertBefore(bloco, $(".atlas-texto", ctr));
+    pn.insertBefore(fig, ctr);
+    if (id === "ronco") {
+      var det = document.createElement("details"); det.className = "atlas-ajuste";
+      det.innerHTML = "<summary>Ajustar cada estrutura</summary>" + [["pal", "Palato mole e úvula"], ["lin", "Base da língua"], ["amg", "Amígdalas e adenoide"]].map(function (c) {
+        return '<label class="aj-linha"><span>' + c[1] + '</span><input type="range" min="0" max="100" step="any" data-k="' + c[0] + '" value="' + V.valor + '"></label>';
+      }).join("");
+      bloco.insertBefore(det, $(".atlas-explica", bloco));
+      $$("input", det).forEach(function (inp) {
+        inp.addEventListener("input", function () {
+          V.manual = true; V[inp.getAttribute("data-k")] = inp.value / 100;
+          var media = (V.pal + V.lin + V.amg) / 3 * 100; V.slider.value = media; V.alvo = media; V.valor = media; V.sujo = true; atualizaTexto(V); pintaSlider(V);
+        });
+      });
+      V.ajustes = $$("input", det);
+    }
+    if (id === "septo") {
+      var inv = document.createElement("button"); inv.type = "button"; inv.className = "btn btn-contorno btn-p atlas-inverte"; inv.textContent = "Trocar o lado do desvio";
+      inv.addEventListener("click", function () { V.lado *= -1; V.sujo = true; atualizaTexto(V); });
+      bloco.insertBefore(inv, $(".atlas-explica", bloco));
+    }
+    V.slider = $("input[type=range]", bloco); V.bloco = bloco; V.palco = palco;
+    V.medEls = $$(".atlas-medidor", bloco);
+    V.slider.addEventListener("input", function () {
+      V.alvo = parseFloat(V.slider.value);
+      if (V.manual && V.ajustes) { V.manual = false; V.ajustes.forEach(function (a) { a.value = V.alvo; }); }
+      else if (V.ajustes) V.ajustes.forEach(function (a) { a.value = V.alvo; });
+      if (reduz) V.valor = V.alvo;
+      atualizaTexto(V); pintaSlider(V); acorda();
+    });
+    // arraste por toque/mouse em toda a faixa do controle (sem prender a rolagem vertical)
+    var trilho = $(".as-trilho", bloco), arrastando = false;
+    function deX(e) { var r = V.slider.getBoundingClientRect(), pad = 18; return clamp((e.clientX - r.left - pad) / (r.width - pad * 2), 0, 1) * 100; }
+    trilho.addEventListener("pointerdown", function (e) {
+      if (e.button) return; arrastando = true; trilho.setPointerCapture(e.pointerId);
+      V.slider.focus({ preventScroll: true }); V.slider.value = deX(e); V.slider.dispatchEvent(new Event("input", { bubbles: true })); e.preventDefault();
+    });
+    trilho.addEventListener("pointermove", function (e) { if (!arrastando) return; V.slider.value = deX(e); V.slider.dispatchEvent(new Event("input", { bubbles: true })); });
+    var solta = function () { arrastando = false; };
+    trilho.addEventListener("pointerup", solta); trilho.addEventListener("pointercancel", solta);
+    $$(".as-passo", bloco).forEach(function (b) {
+      b.addEventListener("click", function () { V.slider.value = clamp(parseFloat(V.slider.value) + parseFloat(b.getAttribute("data-d")), 0, 100); V.slider.dispatchEvent(new Event("input", { bubbles: true })); });
+    });
+    vistas[id] = V;
+    V.atualiza(V.valor / 100, 0, 0); atualizaTexto(V); pintaSlider(V); posPontos(V);
+  });
+
+  function mapa(V, x, y) { var vb = V.vb; return vb ? [(x - vb[0]) / vb[2] * 100, (y - vb[1]) / vb[3] * 100] : [x / 4, y / 4]; }
+  /* botões de som */
+  function obstSom(V) { return V.obst != null ? V.obst : V.valor / 100; }
+  function botoesSom() {
+    var on = SOM.ligado();
+    $$(".atlas-som", app).forEach(function (b) { b.setAttribute("aria-pressed", String(on)); b.classList.toggle("ligado", on); $("span", b).textContent = on ? "Parar som" : "Ouvir"; });
+  }
+  function alternaSom() {
+    if (SOM.ligado()) SOM.desliga();
+    else if (ativa) { var V = ativa; SOM.liga({ id: V.id, obst: function () { return obstSom(V); } }); }
+    botoesSom();
+  }
+  function paraSom() { if (SOM.ligado()) { SOM.desliga(); botoesSom(); } }
+  document.addEventListener("visibilitychange", function () { if (document.hidden) paraSom(); });
+  function pintaSlider(V) { V.slider.style.setProperty("--v", V.slider.value + "%"); }
+  function posPontos(V) {
+    V.pontos.forEach(function (pt, i) {
+      var x = typeof pt.x === "function" ? pt.x() : pt.x, y = typeof pt.y === "function" ? pt.y() : pt.y;
+      var m = mapa(V, x, y); V.botoes[i].style.left = m[0] + "%"; V.botoes[i].style.top = m[1] + "%";
+      pt._x = x; pt._y = y;
+    });
+    posBalao(V);
+  }
+  function posBalao(V) {
+    if (V.balao.hidden || V.pontoAtivo == null) return;
+    var pt = V.pontos[V.pontoAtivo];
+    var m = mapa(V, pt._x, pt._y);
+    V.balao.style.left = clamp(m[0], 14, 86) + "%"; V.balao.style.top = m[1] + "%";
+    V.balao.classList.toggle("abaixo", m[1] < 17);
+  }
+  function rotuloFluxo(o) { return o < 0.2 ? "livre" : o < 0.45 ? "um pouco reduzida" : o < 0.7 ? "reduzida" : o < 0.88 ? "muito reduzida" : "quase fechada"; }
+  function atualizaTexto(V) {
+    if (V.id === "ronco" || V.id === "septo") V.atualiza(V.valor / 100, 0, 0);
+    var L = V.leitura(V.valor);
+    var g = $(".al-grau strong", V.bloco), sm = $(".al-grau small", V.bloco);
+    g.textContent = L.grau; sm.textContent = L.escala;
+    $(".al-num", V.bloco).textContent = Math.round(L.pct); $(".al-pct small", V.bloco).textContent = L.pctRotulo;
+    V.bloco.setAttribute("data-faixa", L.faixa);
+    if (V.faixaTexto !== L.texto) { V.faixaTexto = L.texto; $(".atlas-explica", V.bloco).textContent = L.texto; }
+    V.slider.setAttribute("aria-valuetext", L.valuetext);
+    L.medidores.forEach(function (m, i) {
+      var me = V.medEls[i]; if (!me) return;
+      $(".am-rot", me).textContent = m.rotulo; $(".am-est", me).textContent = "Passagem " + rotuloFluxo(m.obst);
+      me.style.setProperty("--o", (m.obst * 100).toFixed(1) + "%");
+      var c = corObst(m.obst); me.style.setProperty("--oc", "rgb(" + (c[0] | 0) + "," + (c[1] | 0) + "," + (c[2] | 0) + ")");
+    });
+  }
+
+  /* Abas */
+  function seleciona(id, foco) {
+    abas.forEach(function (a) {
+      var on = a.getAttribute("data-vista") === id;
+      a.setAttribute("aria-selected", String(on)); a.tabIndex = on ? 0 : -1;
+      if (on && foco) a.focus();
+      if (on && a.scrollIntoView && a.parentNode.scrollWidth > a.parentNode.clientWidth) {
+        var pai = a.parentNode; pai.scrollTo({ left: a.offsetLeft - (pai.clientWidth - a.offsetWidth) / 2, behavior: reduz ? "auto" : "smooth" });
+      }
+    });
+    if (ativa && ativa.id !== id) paraSom();
+    paineis.forEach(function (p) { p.hidden = p.getAttribute("data-vista") !== id; });
+    if (ativa) ativa.fluxo.limpa();
+    ativa = vistas[id]; ativa.sujo = true; posPontos(ativa); acorda();
+  }
+  abas.forEach(function (a, i) {
+    a.addEventListener("click", function () { seleciona(a.getAttribute("data-vista")); });
+    a.addEventListener("keydown", function (e) {
+      var k = e.key, j = -1;
+      if (k === "ArrowRight") j = (i + 1) % abas.length; else if (k === "ArrowLeft") j = (i - 1 + abas.length) % abas.length; else if (k === "Home") j = 0; else if (k === "End") j = abas.length - 1;
+      if (j >= 0) { e.preventDefault(); seleciona(abas[j].getAttribute("data-vista"), true); }
+    });
+  });
+  // links do tipo #atlas-amigdalas (ganchos nas cenas)
+  function pelaHash() {
+    var m = location.hash.match(/^#atlas-(\w+)$/);
+    if (m && vistas[m[1]]) { seleciona(m[1]); var sec = document.getElementById("atlas"); sec && sec.scrollIntoView({ behavior: reduz ? "auto" : "smooth" }); }
+  }
+  window.addEventListener("hashchange", pelaHash);
+
+  /* Laço de animação (só a aba ativa, só com a seção visível) */
+  var visivel = false, rodando = false, ultimo = 0;
+  function acorda() { if (!rodando) { rodando = true; ultimo = performance.now(); requestAnimationFrame(quadro); } }
+  function quadro(agora) {
+    var V = ativa, dt = Math.min(0.05, (agora - ultimo) / 1000); ultimo = agora;
+    var t = agora / 1000, mudou = false;
+    if (Math.abs(V.alvo - V.valor) > 0.05) { V.valor = reduz ? V.alvo : V.valor + (V.alvo - V.valor) * Math.min(1, dt * 14); mudou = true; }
+    else if (V.valor !== V.alvo) { V.valor = V.alvo; mudou = true; }
+    var vib = 0;
+    if (V.id === "ronco" && !reduz) {
+      var er = V.estadoResp || { fluxo: 0, sentido: 1 }, amp = suave(0.15, 0.55, V.obst || 0) * (V.obst > 0.9 ? 0.5 : 1);
+      vib = Math.sin(t * 6.2832 * 7) * 5 * amp * (er.sentido > 0 ? er.fluxo : er.fluxo * 0.3);
+    }
+    if (mudou || V.sujo || V.id === "ronco") {
+      V.atualiza(V.valor / 100, t, vib); posPontos(V);
+      if (mudou || V.sujo) atualizaTexto(V);
+      V.sujo = false;
+    }
+    if (V.ondaCv) desenhaOnda(V, t);
+    V.fluxo.passo(V, dt, t, reduz);
+    if (visivel && !reduz) requestAnimationFrame(quadro);
+    else if (Math.abs(V.alvo - V.valor) > 0.05) requestAnimationFrame(quadro);
+    else rodando = false;
+  }
+  function desenhaOnda(V, t) {
+    var cv = V.ondaCv, w = cv.clientWidth, h = cv.clientHeight; if (!w) return;
+    var dpr = Math.min(window.devicePixelRatio || 1, 2);
+    if (cv.width !== Math.round(w * dpr)) { cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr); }
+    var c = cv.getContext("2d"); c.setTransform(dpr, 0, 0, dpr, 0, 0); c.clearRect(0, 0, w, h);
+    var er = V.estadoResp || { fluxo: 0.5, sentido: 1, pausa: false }, o = V.obst || 0;
+    var ronco = suave(0.15, 0.6, o) * (er.sentido > 0 ? 1 : 0.25);
+    var amp = reduz ? 0.2 + ronco * 0.6 : er.fluxo * (0.1 + 0.9 * ronco) * (0.55 + 0.45 * Math.random());
+    if (!reduz || !V.amostras.length) { V.amostras.push(amp); var max = Math.ceil(w / 3); while (V.amostras.length > max) V.amostras.shift(); }
+    if (reduz && V.amostras.length < Math.ceil(w / 3)) { while (V.amostras.length < Math.ceil(w / 3)) V.amostras.push((0.2 + ronco * 0.6) * Math.abs(Math.sin(V.amostras.length * 0.25))); }
+    var cor = corObst(o); c.fillStyle = "rgb(" + (cor[0] | 0) + "," + (cor[1] | 0) + "," + (cor[2] | 0) + ")";
+    var n = V.amostras.length;
+    for (var i = 0; i < n; i++) { var a = V.amostras[i] * (h / 2 - 3); c.globalAlpha = 0.35 + 0.65 * (i / n); c.fillRect(w - (n - i) * 3, h / 2 - a - 0.5, 2, a * 2 + 1); }
+    c.globalAlpha = 1;
+    V.ondaPausa.hidden = !er.pausa;
+  }
+  new IntersectionObserver(function (es) { visivel = es[0].isIntersecting; if (visivel) acorda(); else paraSom(); }, { rootMargin: "0px" }).observe(app);
+  window.addEventListener("resize", function () { if (ativa) { ativa.sujo = true; acorda(); } });
+
+  seleciona((location.hash.match(/^#atlas-(\w+)$/) || [])[1] && vistas[location.hash.slice(7)] ? location.hash.slice(7) : "amigdalas");
+  if (/^#atlas-\w+$/.test(location.hash)) setTimeout(pelaHash, 300);
+  // ganchos: links de agendamento dentro do atlas
+  $$("[data-link]", app).forEach(function (a) { var u = S[a.getAttribute("data-link")]; if (u) a.href = u; });
+  window.ATLAS = { vistas: vistas, seleciona: seleciona, som: SOM, ciclo: ciclo,
+    estadoSom: function () { return { id: ativa.id, o: obstSom(ativa), on: SOM.ligado(), tc: performance.now() / 1000 }; } };
+})();
+
+</script>
+</body>
+</html>

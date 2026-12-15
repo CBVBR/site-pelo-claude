@@ -10,6 +10,7 @@ Site do Dr. Crysthian de Brida, otorrinolaringologista em Tangará da Serra (MT)
 - `img/marca/`: o logo (símbolo em cor e em branco, e a versão horizontal)
 - `img/fotos/`: fotos do centro cirúrgico, do laser Fotona e dos cursos
 - `jogos/`: os 8 jogos educativos para pacientes (epistaxe, espinha, lavagem nasal, miçanga, NightLase, ouvido, splint e tubo de ventilação). Abra `jogos/index.html` para ver todos.
+- `atlas/`: atlas interativo (amígdalas, adenoide, cornetos, desvio de septo e ronco), trazido do site antigo com as cores da marca. Abre em janela pela seção "Atlas interativo" da página inicial; `atlas/index.html` também funciona sozinho. Em `site-completo.html` ele vai dentro do bloco `jogosInline`, na chave `atlas`.
 
 ## Como ver o site no seu computador
 

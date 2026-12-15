@@ -144,12 +144,13 @@ td.n{text-align:right;font-variant-numeric:tabular-nums;font-weight:600;white-sp
 .jg h3{margin:0}.jg p{margin:0;color:var(--soft);font-size:15px}
 .jg .go{margin-top:auto;padding-top:8px;font-weight:600;font-size:15px;color:var(--gold2)}
 .jnote{margin-top:22px;font-size:14px;color:var(--soft)}
+.atl{grid-template-columns:repeat(5,minmax(0,1fr))}@media(max-width:1100px){.atl{grid-template-columns:repeat(3,minmax(0,1fr))}}
 .jmodal{position:fixed;inset:0;z-index:45;background:var(--bg);display:none;flex-direction:column}
 .jmodal.on{display:flex}
 .jmodal .rbar{position:static}
 .jmodal iframe{flex:1;width:100%;border:0;background:var(--bg)}
-@media(max-width:980px){.jgs{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:600px){.jgs{grid-template-columns:1fr}}
+@media(max-width:980px){.jgs,.atl{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.jgs,.atl{grid-template-columns:1fr}}
 /* leitor */
 .reader{position:fixed;inset:0;z-index:40;background:var(--bg);overflow-y:auto;display:none}
 .reader.on{display:block}
@@ -372,7 +373,7 @@ footer b{font-weight:500}
 
 <header><div class="top">
   <a class="logo" href="#inicio"><img src="img/marca/simbolo-cor.png" alt="" width="26" height="47"><span><b>Dr. Crysthian de Brida Vieira</b><small>Otorrinolaringologista</small></span></a>
-  <nav><a href="#sobre">Sobre</a><a href="#areas">Áreas</a><a href="#exames">Exames</a><a href="#procedimentos">Cirurgias</a><a href="#atualizacoes">Atualizações</a><a href="#convenios">Convênios</a><a href="#artigos">Artigos</a><a href="#jogos">Jogos</a><a href="#contato">Contato</a></nav>
+  <nav><a href="#sobre">Sobre</a><a href="#areas">Áreas</a><a href="#exames">Exames</a><a href="#procedimentos">Cirurgias</a><a href="#atualizacoes">Atualizações</a><a href="#convenios">Convênios</a><a href="#artigos">Artigos</a><a href="#atlas">Atlas</a><a href="#jogos">Jogos</a><a href="#contato">Contato</a></nav>
   <a class="btn b-gold" data-book href="#"><svg><use href="#i-cal"/></svg>Agendar</a>
 </div></header>
 
@@ -567,6 +568,14 @@ footer b{font-weight:500}
   <div class="arts" id="arts"><p class="note">Carregando artigos…</p></div>
 </div></section>
 
+<section class="band" id="atlas"><div class="wrap">
+  <div class="kick">Atlas interativo</div>
+  <h2>O que cresce e o que entope</h2>
+  <p class="lead">Arraste a barra para aumentar ou diminuir cada estrutura e veja quanto da passagem do ar ela ocupa. Toque nos pontos do desenho para ver o nome de cada parte.</p>
+  <div class="jgs atl" id="atlasList"></div>
+  <p class="jnote">Ilustrações educativas e simplificadas, com proporções aproximadas. Não servem para diagnóstico: a avaliação do seu caso é feita na consulta com o otorrino.</p>
+</div></section>
+
 <section class="band" id="jogos" style="background:var(--aqua)"><div class="wrap">
   <div class="kick">Jogos educativos</div>
   <h2>Aprenda brincando</h2>
@@ -706,6 +715,13 @@ const JOGOS=[
 ['espinha','Espinha de peixe','Garganta','i-throat','Abaixe a língua, procure com a luz e retire a espinha presa na amígdala.'],
 ['nightlase','Laser e ronco','Sono','i-moon','Veja por que o palato mole vibra e causa ronco, e como o laser age no tecido.']];
 document.getElementById('jogoList').innerHTML=JOGOS.map(([id,t,tag,ic,d])=>`<button type="button" class="jg" data-jogo="${esc(id)}"><span class="ji"><svg><use href="#${ic}"/></svg></span><span class="tag">${esc(tag)}</span><h3>${esc(t)}</h3><p>${esc(d)}</p><span class="go">Jogar →</span></button>`).join('');
+const ATLAS=[
+['amigdalas','Amígdalas','Garganta','i-throat','Veja as amígdalas do grau 0 ao 4 e quanto da largura da garganta elas ocupam.'],
+['adenoide','Adenoide','Nariz e garganta','i-kid','Atrás do nariz e invisível com a boca aberta: veja quanto ela fecha a passagem do ar.'],
+['cornetos','Cornetos','Nariz','i-nose','Incham com rinite, frio e ao deitar. Veja quanto do espaço do ar eles tomam em cada grau.'],
+['septo','Desvio de septo','Nariz','i-nose','Veja o desvio estreitar um lado do nariz e o corneto do outro lado crescer.'],
+['ronco','Ronco no sono','Sono','i-moon','Por que a garganta vibra no sono e quando o estreitamento vira pausa na respiração.']];
+document.getElementById('atlasList').innerHTML=ATLAS.map(([id,t,tag,ic,d])=>`<button type="button" class="jg" data-atlas="${esc(id)}"><span class="ji"><svg><use href="#${ic}"/></svg></span><span class="tag">${esc(tag)}</span><h3>${esc(t)}</h3><p>${esc(d)}</p><span class="go">Explorar →</span></button>`).join('');
 const jm=document.getElementById('jmodal'),jf=document.getElementById('jframe');
 let jInl=null,jUrl='',jVolta=null;
 try{const el=document.getElementById('jogosInline');if(el)jInl=JSON.parse(el.textContent)}catch(e){}
@@ -716,6 +732,13 @@ function abreJogo(id,btn){
   else jf.src='jogos/'+id+'/index.html?embed=1';
   jm.setAttribute('aria-label',j[1]);jm.classList.add('on');document.body.style.overflow='hidden';document.getElementById('jclose').focus();
 }
+function abreAtlas(id,btn){
+  const a=ATLAS.find(x=>x[0]===id);if(!a)return;jVolta=btn;
+  if(jUrl){URL.revokeObjectURL(jUrl);jUrl=''}
+  if(jInl&&jInl.atlas){jUrl=URL.createObjectURL(new Blob([jInl.atlas],{type:'text/html'}));jf.src=jUrl+'#atlas-'+id}
+  else jf.src='atlas/index.html?embed=1#atlas-'+id;
+  jm.setAttribute('aria-label','Atlas interativo: '+a[1]);jm.classList.add('on');document.body.style.overflow='hidden';document.getElementById('jclose').focus();
+}
 function fechaJogo(){
   if(!jm.classList.contains('on'))return;
   jm.classList.remove('on');jf.src='about:blank';document.body.style.overflow='';
@@ -723,6 +746,7 @@ function fechaJogo(){
   if(jVolta)jVolta.focus();
 }
 document.getElementById('jogoList').addEventListener('click',e=>{const b=e.target.closest('[data-jogo]');if(b)abreJogo(b.dataset.jogo,b)});
+document.getElementById('atlasList').addEventListener('click',e=>{const b=e.target.closest('[data-atlas]');if(b)abreAtlas(b.dataset.atlas,b)});
 document.getElementById('jclose').addEventListener('click',fechaJogo);
 addEventListener('keydown',e=>{if(e.key==='Escape')fechaJogo()});
 links();
