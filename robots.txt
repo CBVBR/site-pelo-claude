@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /site-completo.html
+
+Sitemap: https://drcrysthianbrida.com.br/sitemap.xml
